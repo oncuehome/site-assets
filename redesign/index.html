@@ -80,14 +80,34 @@
 .oc .tile b{font-size:17px;font-weight:600;letter-spacing:-.01em}
 .oc .tile[aria-selected="true"]{background:var(--ink);color:#fff;transform:translateY(-4px);box-shadow:0 18px 40px rgba(0,0,0,.22)}
 .oc .tile[aria-selected="true"] svg{stroke:var(--orange-2)}
-.oc .panel{text-align:left;max-width:1080px;margin:14px auto 0;background:#fff;border-radius:28px;padding:clamp(28px,5vw,64px);display:grid;grid-template-columns:1fr 1.3fr;gap:clamp(24px,5vw,64px);align-items:start;min-height:360px;box-shadow:0 0 0 1px rgba(0,0,0,.04)}
-@media(max-width:820px){.oc .panel{grid-template-columns:1fr}}
+.oc .panel{text-align:left;max-width:1080px;margin:14px auto 0;background:#fff;border-radius:28px;padding:clamp(28px,5vw,64px);display:grid;grid-template-columns:1fr 1.25fr minmax(0,230px);gap:clamp(24px,5vw,64px);align-items:start;min-height:360px;box-shadow:0 0 0 1px rgba(0,0,0,.04)}
+@media(max-width:820px){.oc .panel{grid-template-columns:1fr}.oc .panel .shot{max-width:220px;margin:0 auto}}
+.oc .panel .shot{animation:oc-in .6s both cubic-bezier(.2,.7,.2,1)}
+.oc .panel .shot img{width:100%;height:auto;display:block;mix-blend-mode:multiply}
 .oc .panel h3{font-size:clamp(34px,5vw,56px);font-weight:700;letter-spacing:-.03em}
 .oc .panel .tag{margin-top:14px;font-size:19px;color:var(--ink-2);font-weight:500;line-height:1.3}
 .oc .panel ul{list-style:none;margin:0;padding:0;display:grid;gap:0}
 .oc .panel li{padding:15px 0;border-bottom:1px solid #e5e5ea;font-size:18px;line-height:1.35;font-weight:500;letter-spacing:-.005em;animation:oc-in .5s both cubic-bezier(.2,.7,.2,1)}
 .oc .panel li:last-child{border:0}
 @keyframes oc-in{from{opacity:0;transform:translateX(14px)}to{opacity:1;transform:none}}
+
+/* phone showcase */
+.oc .phones{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(8px,2vw,28px);max-width:1080px;margin:70px auto 0;align-items:start}
+.oc .ph{will-change:transform}
+.oc .ph:nth-child(even){margin-top:64px}
+.oc .ph figure{margin:0}
+.oc .ph img{width:100%;height:auto;display:block;mix-blend-mode:multiply}
+.oc .ph figcaption{margin-top:6px;font-size:15px;font-weight:600;color:var(--ink-2)}
+@media(max-width:820px){
+  .oc .phones{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:6px;margin:48px -22px 0;padding:0 22px 8px;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+  .oc .phones::-webkit-scrollbar{display:none}
+  .oc .ph{flex:0 0 64%;scroll-snap-align:center}.oc .ph:nth-child(even){margin-top:0}
+}
+.oc .photo{position:relative;border-radius:28px;overflow:hidden;margin-top:16px;aspect-ratio:21/9;background:#ddd}
+.oc .photo img{width:100%;height:100%;object-fit:cover;display:block;transform:scale(1.08);transition:transform 1.6s cubic-bezier(.2,.7,.2,1)}
+.oc .photo.in img{transform:scale(1)}
+.oc .photo p{position:absolute;left:0;right:0;bottom:0;padding:60px clamp(22px,4vw,48px) clamp(22px,3.5vw,40px);background:linear-gradient(transparent,rgba(0,0,0,.62));color:#fff;font-size:clamp(20px,3vw,34px);font-weight:700;letter-spacing:-.025em;line-height:1.15;text-align:left}
+@media(max-width:600px){.oc .photo{aspect-ratio:4/3}}
 
 /* problems */
 .oc .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:64px}
@@ -112,9 +132,10 @@
 .oc .brands span.more{background:transparent;color:var(--ink-2);box-shadow:none}
 
 /* cta */
-.oc .cta-sec{background:var(--dark);color:#f5f5f7;text-align:center;overflow:hidden}
-.oc .cta-sec::before{content:"";position:absolute;left:50%;bottom:-40%;width:min(1000px,150vw);aspect-ratio:1;transform:translateX(-50%);background:radial-gradient(circle,rgba(247,153,23,.35),transparent 62%)}
+.oc .cta-sec{background:#000 url(https://images.squarespace-cdn.com/content/v1/69d25b37a4854e48eb6451d5/a12831ea-807e-4189-9f53-3b0e5ba5c40a/IMG_7905.jpeg?format=2500w) center/cover no-repeat;color:#f5f5f7;text-align:center;overflow:hidden;padding-top:clamp(120px,18vw,240px);padding-bottom:clamp(120px,18vw,240px)}
+.oc .cta-sec::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.88) 0%,rgba(0,0,0,.45) 55%,rgba(0,0,0,.72) 100%)}
 .oc .cta-sec .wrap{position:relative}
+.oc .cta-sec .lede{color:#f5f5f7;text-shadow:0 1px 18px rgba(0,0,0,.6)}
 .oc .foot{background:#000;color:#6e6e73;font-size:12px;text-align:center;padding:22px;border-top:1px solid #1d1d1f}
 .oc .foot a{color:#a1a1a6;margin:0 10px}.oc .foot a:hover{text-decoration:underline}
 </style>
@@ -124,6 +145,7 @@
   <nav class="nav" aria-label="Primary">
     <a class="brand" href="/"><span class="dot"></span>On Cue Home</a>
     <ul>
+      <li><a href="#oc-app">The app</a></li>
       <li><a href="#oc-can">What it does</a></li>
       <li><a href="#oc-why">Why it works</a></li>
       <li><a href="#oc-us">Why On Cue</a></li>
@@ -144,6 +166,15 @@
       </div>
     </div>
   </header>
+
+  <section id="oc-app">
+    <div class="wrap center">
+      <p class="eyebrow" data-r>One home, one app</p>
+      <h2 class="h2" data-r>Every device.<br><span class="grad">One Home app.</span></h2>
+      <p class="lede" data-r>Lights, locks, cameras, climate, music and more, together on the iPhone you already own — set up and supported by On Cue.</p>
+      <div class="phones"><div class="ph" data-p=".04"><figure data-r style="--d:0s"><img src="https://images.squarespace-cdn.com/content/v1/69d25b37a4854e48eb6451d5/cf260054-bccc-4c95-b952-51651b9a2c90/on_cue_home_iphone_941_1164w.jpeg?format=1000w" srcset="https://images.squarespace-cdn.com/content/v1/69d25b37a4854e48eb6451d5/cf260054-bccc-4c95-b952-51651b9a2c90/on_cue_home_iphone_941_1164w.jpeg?format=500w 500w,https://images.squarespace-cdn.com/content/v1/69d25b37a4854e48eb6451d5/cf260054-bccc-4c95-b952-51651b9a2c90/on_cue_home_iphone_941_1164w.jpeg?format=750w 750w,https://images.squarespace-cdn.com/content/v1/69d25b37a4854e48eb6451d5/cf260054-bccc-4c95-b952-51651b9a2c90/on_cue_home_iphone_941_1164w.jpeg?format=1000w 1000w" sizes="(max-width:820px) 60vw,260px" alt="On Cue Home app: Home" loading="lazy" decoding="async"><figcaption>Home</figcaption></figure></div><div class="ph" data-p="-.05"><figure data-r style="--d:.08s"><img src="https://images.squarespace-cdn.com/content/v1/69d25b37a4854e48eb6451d5/bd7169de-794a-489d-881e-ac08cd1c9358/oncue_entryway.jpeg?format=1000w" srcset="https://images.squarespace-cdn.com/content/v1/69d25b37a4854e48eb6451d5/bd7169de-794a-489d-881e-ac08cd1c9358/oncue_entryway.jpeg?format=500w 500w,https://images.squarespace-cdn.com/content/v1/69d25b37a4854e48eb6451d5/bd7169de-794a-489d-881e-ac08cd1c9358/oncue_entryway.jpeg?format=750w 750w,https://images.squarespace-cdn.com/content/v1/69d25b37a4854e48eb6451d5/bd7169de-794a-489d-881e-ac08cd1c9358/oncue_entryway.jpeg?format=1000w 1000w" sizes="(max-width:820px) 60vw,260px" alt="On Cue Home app: Entryway" loading="lazy" decoding="async"><figcaption>Entryway</figcaption></figure></div><div class="ph" data-p=".06"><figure data-r style="--d:.16s"><img src="https://images.squarespace-cdn.com/content/v1/69d25b37a4854e48eb6451d5/aa2707fb-268f-4dea-b3d9-cc2dc5a13a7a/oncue_garden.jpeg?format=1000w" srcset="https://images.squarespace-cdn.com/content/v1/69d25b37a4854e48eb6451d5/aa2707fb-268f-4dea-b3d9-cc2dc5a13a7a/oncue_garden.jpeg?format=500w 500w,https://images.squarespace-cdn.com/content/v1/69d25b37a4854e48eb6451d5/aa2707fb-268f-4dea-b3d9-cc2dc5a13a7a/oncue_garden.jpeg?format=750w 750w,https://images.squarespace-cdn.com/content/v1/69d25b37a4854e48eb6451d5/aa2707fb-268f-4dea-b3d9-cc2dc5a13a7a/oncue_garden.jpeg?format=1000w 1000w" sizes="(max-width:820px) 60vw,260px" alt="On Cue Home app: Garden" loading="lazy" decoding="async"><figcaption>Garden</figcaption></figure></div><div class="ph" data-p="-.03"><figure data-r style="--d:.24s"><img src="https://images.squarespace-cdn.com/content/v1/69d25b37a4854e48eb6451d5/3a5f4fea-aef6-4067-a2dd-921245a5e6c8/oncue_living.jpeg?format=1000w" srcset="https://images.squarespace-cdn.com/content/v1/69d25b37a4854e48eb6451d5/3a5f4fea-aef6-4067-a2dd-921245a5e6c8/oncue_living.jpeg?format=500w 500w,https://images.squarespace-cdn.com/content/v1/69d25b37a4854e48eb6451d5/3a5f4fea-aef6-4067-a2dd-921245a5e6c8/oncue_living.jpeg?format=750w 750w,https://images.squarespace-cdn.com/content/v1/69d25b37a4854e48eb6451d5/3a5f4fea-aef6-4067-a2dd-921245a5e6c8/oncue_living.jpeg?format=1000w 1000w" sizes="(max-width:820px) 60vw,260px" alt="On Cue Home app: Living" loading="lazy" decoding="async"><figcaption>Living</figcaption></figure></div></div>
+    </div>
+  </section>
 
   <section class="grey" id="oc-can">
     <div class="wrap center">
@@ -178,6 +209,7 @@
         <div class="step" style="--i:2" data-r><span class="big grad">Private.</span><p>It runs on Apple Home, designed with privacy and security in mind.</p></div>
         <div class="step" style="--i:3" data-r><span class="big grad">Supported.</span><p>Should things go wrong, technicians are at hand to make things right.</p></div>
       </div>
+      <div class="photo" data-r><img src="https://images.squarespace-cdn.com/content/v1/69d25b37a4854e48eb6451d5/5fdfa60a-9f5b-429f-b3c6-5f4310211ec8/IMG_7928.jpeg?format=1000w" srcset="https://images.squarespace-cdn.com/content/v1/69d25b37a4854e48eb6451d5/5fdfa60a-9f5b-429f-b3c6-5f4310211ec8/IMG_7928.jpeg?format=500w 500w,https://images.squarespace-cdn.com/content/v1/69d25b37a4854e48eb6451d5/5fdfa60a-9f5b-429f-b3c6-5f4310211ec8/IMG_7928.jpeg?format=750w 750w,https://images.squarespace-cdn.com/content/v1/69d25b37a4854e48eb6451d5/5fdfa60a-9f5b-429f-b3c6-5f4310211ec8/IMG_7928.jpeg?format=1000w 1000w" sizes="(max-width:1100px) 100vw,1080px" alt="A kitchen with hidden, seamless smart home technology" loading="lazy" decoding="async"><p>Technology that disappears into the home.</p></div>
     </div>
   </section>
 
@@ -195,7 +227,7 @@
 
   <section class="cta-sec">
     <div class="wrap">
-      <h2 class="h2" data-r>Ready when you are.</h2>
+      <h2 class="h2" data-r>Designed for your home.<br>Ready when you are.</h2>
       <p class="lede" data-r>Get in touch for a free consultation.</p>
       <div class="btns" data-r><a class="btn primary" href="/contact">Get in touch</a></div>
     </div>
@@ -221,6 +253,9 @@
     Water:'<path d="M12 3s6 6.500 6 11a6 6 0 01-12 0c0-4.500 6-11 6-11z"/>',
     Appliances:'<rect x="5" y="3" width="14" height="18" rx="2"/><circle cx="12" cy="14" r="4"/><path d="M8 7h.01M11 7h.01"/>'
   };
+  var B='https://images.squarespace-cdn.com/content/v1/69d25b37a4854e48eb6451d5/',IM={home:'cf260054-bccc-4c95-b952-51651b9a2c90/on_cue_home_iphone_941_1164w.jpeg',entry:'bd7169de-794a-489d-881e-ac08cd1c9358/oncue_entryway.jpeg',garden:'aa2707fb-268f-4dea-b3d9-cc2dc5a13a7a/oncue_garden.jpeg',living:'3a5f4fea-aef6-4067-a2dd-921245a5e6c8/oncue_living.jpeg'};
+  var PH={Gates:'entry',Doors:'entry',Doorbells:'entry',Security:'garden',Lights:'living','Music & TV':'living',Climate:'living',Blinds:'home',Water:'garden',Appliances:'home'};
+  Object.keys(IM).forEach(function(k){(new Image()).src=B+IM[k]+'?format=500w'});
   var D=[
    ['Gates','Flick a switch, tap a widget, say a word.',['Flick a switch in the hallway or out in the garden.','Tap a CarPlay widget on your car’s screen.','Run a scene from your TV – “Someone’s Here” opens the gate.','Tap the gate in the Home app, from anywhere.','Ask Siri on any Apple device: “Siri, open the gate.”']],
    ['Doors','Your phone, your finger, your key.',['Tap your iPhone or Apple Watch on the keypad at the door.','Press your finger on the fingerprint reader.','Enter your personal code on the keypad.','Tap the door lock in the Home app, from anywhere.','Get notified when a door is locked or unlocked.','Use your key – a normal key still works.']],
@@ -239,7 +274,8 @@
     var d=D[i];
     [].forEach.call(tiles.children,function(t,k){t.setAttribute('aria-selected',k===i);t.tabIndex=k===i?0:-1});
     panel.innerHTML='<div><h3>'+esc(d[0])+'</h3><p class="tag">'+esc(d[1])+'</p></div><ul>'+
-      d[2].map(function(x,k){return '<li style="animation-delay:'+(k*60)+'ms">'+esc(x)+'</li>'}).join('')+'</ul>';
+      d[2].map(function(x,k){return '<li style="animation-delay:'+(k*60)+'ms">'+esc(x)+'</li>'}).join('')+'</ul>'+
+      '<div class="shot"><img src="'+B+IM[PH[d[0]]]+'?format=500w" alt="On Cue Home app: '+esc(d[0])+'" width="500" height="1031"></div>';
   }
   D.forEach(function(d,i){
     var b=document.createElement('button'); b.className='tile'; b.setAttribute('role','tab');
@@ -262,6 +298,15 @@
   if(c&&'IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion:reduce)').matches){
     var t=+c.dataset.count; c.textContent='0';
     new IntersectionObserver(function(es,o){if(es[0].isIntersecting){o.disconnect();var s=performance.now();(function f(n){var p=Math.min((n-s)/1400,1);c.textContent=Math.round(t*(1-Math.pow(1-p,4)));if(p<1)requestAnimationFrame(f)})(s)}},{threshold:.5}).observe(c);
+  }
+
+  // phone parallax
+  var pp=[].slice.call(root.querySelectorAll('[data-p]'));
+  if(pp.length&&!matchMedia('(prefers-reduced-motion:reduce)').matches){
+    var tick=false;
+    function par(){tick=false;if(innerWidth<=820){pp.forEach(function(e){e.style.transform=''});return}
+      pp.forEach(function(e){var r=e.getBoundingClientRect(),m=r.top+r.height/2-innerHeight/2;e.style.transform='translate3d(0,'+(m*parseFloat(e.dataset.p)).toFixed(1)+'px,0)'})}
+    addEventListener('scroll',function(){if(!tick){tick=true;requestAnimationFrame(par)}},{passive:true});addEventListener('resize',par);par();
   }
 
   // smooth anchors

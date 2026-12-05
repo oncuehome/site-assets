@@ -17,4 +17,5 @@ Code Blocks need a Business plan or higher.
 Notes
 - The Contact button links to `/contact`, and Privacy, Terms and Cookies to `/privacy`, `/terms` and `/cookies`; these are the existing pages.
 - Brand orange is `#F79917` (from the apple-touch-icon). Change it once, in `--orange`.
-- Add real photography or video (e.g. a Home app screenshot in the hero) via Squarespace's image blocks above or below the block for extra polish.
+- Photos and the four Home app screens are loaded from your existing Squarespace image library (`images.squarespace-cdn.com`), so nothing needs uploading. If you delete those files from Squarespace, the page images will break.
+- The phone images have white backgrounds, so they sit on light sections (blend mode `multiply`). Transparent PNGs would let them sit on dark sections too.
