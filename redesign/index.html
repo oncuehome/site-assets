@@ -151,9 +151,15 @@
 .oc .brands span.more{background:transparent;color:var(--ink-2);box-shadow:none}
 
 /* cta */
-.oc .cta-sec{background:var(--dark);color:#f5f5f7;text-align:center;overflow:hidden}
-.oc .cta-sec::before{content:"";position:absolute;left:50%;bottom:-40%;width:min(1000px,150vw);aspect-ratio:1;transform:translateX(-50%);background:radial-gradient(circle,rgba(247,153,23,.35),transparent 62%)}
+.oc .cta-sec{position:relative;color:#f5f5f7;text-align:center;overflow:hidden;padding:clamp(110px,16vw,200px) 0;background:linear-gradient(180deg,#000 0%,rgba(0,0,0,.55) 35%,rgba(0,0,0,.72) 100%),#000 url(https://images.squarespace-cdn.com/content/v1/69d25b37a4854e48eb6451d5/a12831ea-807e-4189-9f53-3b0e5ba5c40a/IMG_7905.jpeg?format=2500w) center 30%/cover no-repeat}
+.oc .cta-sec::before{content:"";position:absolute;left:50%;top:50%;width:min(1100px,150vw);aspect-ratio:1;transform:translate(-50%,-50%);background:radial-gradient(circle,rgba(247,153,23,.32),transparent 60%);animation:oc-breathe 8s ease-in-out infinite}
 .oc .cta-sec .wrap{position:relative}
+.oc .cta-sec .h2{font-size:clamp(46px,8.5vw,112px);letter-spacing:-.045em;line-height:1}
+.oc .cta-sec .lede{color:#f5f5f7;text-shadow:0 2px 18px rgba(0,0,0,.7)}
+.oc .cta-sec .btns{display:flex;gap:14px;justify-content:center;align-items:center;flex-wrap:wrap;margin-top:34px}
+.oc .cta-sec .btn.primary{font-size:19px;padding:16px 34px;box-shadow:0 10px 40px rgba(247,153,23,.45)}
+.oc .cta-sec .btn.ghost{font-size:19px}
+.oc .cta-sec .trio{margin-top:44px}
 .oc .foot{background:var(--bg-2);color:var(--ink-2);font-size:12px;text-align:center;padding:28px 22px}
 .oc .foot a{color:var(--ink-2);margin:0 10px}.oc .foot a:hover{text-decoration:underline}
 </style>
@@ -266,9 +272,10 @@
 
   <section class="cta-sec">
     <div class="wrap">
-      <h2 class="h2" data-r>Ready when you are.</h2>
+      <h2 class="h2" data-r>Ready when<br><span class="grad">you are.</span></h2>
       <p class="lede" data-r>Get in touch for a free consultation.</p>
-      <div class="btns" data-r><a class="btn primary" href="/contact">Get in touch</a></div>
+      <div class="btns" data-r><a class="btn primary" href="/contact">Get in touch</a><a class="btn ghost" href="#oc-can">See what it can do</a></div>
+      <div class="trio" data-r><span>Free consultation</span><span>Apple smart home specialists</span><span>25+ years’ experience</span></div>
     </div>
   </section>
 
