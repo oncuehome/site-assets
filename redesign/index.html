@@ -58,12 +58,10 @@
 @media(max-width:700px){.oc .nav ul{display:none}}
 
 /* hero */
-.oc .hero{position:relative;background:var(--dark);color:#f5f5f7;min-height:92vh;display:flex;align-items:center;justify-content:center;text-align:center;overflow:hidden;padding-top:60px}
+.oc .hero{position:relative;background:linear-gradient(180deg,rgba(0,0,0,.68) 0%,rgba(0,0,0,.42) 45%,rgba(0,0,0,.9) 88%,#000 100%),#000 url(https://images.squarespace-cdn.com/content/v1/69d25b37a4854e48eb6451d5/a12831ea-807e-4189-9f53-3b0e5ba5c40a/IMG_7905.jpeg?format=2500w) center 30%/cover no-repeat;color:#f5f5f7;min-height:92vh;display:flex;align-items:center;justify-content:center;text-align:center;overflow:hidden;padding-top:90px}
 .oc .hero::before{content:"";position:absolute;left:50%;top:48%;width:min(1100px,140vw);aspect-ratio:1;transform:translate(-50%,-50%);background:radial-gradient(circle,rgba(247,153,23,.38) 0%,rgba(247,153,23,.12) 32%,transparent 62%);filter:blur(10px);animation:oc-breathe 7s ease-in-out infinite}
 @keyframes oc-breathe{50%{transform:translate(-50%,-50%) scale(1.14);opacity:.8}}
 .oc .hero .inner{position:relative}
-.oc .herologo{display:inline-block;background:#fff;border-radius:30px;padding:16px 30px;margin-bottom:44px;box-shadow:0 0 0 1px rgba(255,255,255,.25),0 20px 70px rgba(247,153,23,.35)}
-.oc .herologo img{height:clamp(64px,9vw,104px);width:auto;display:block}
 .oc .hero h1{font-size:clamp(46px,9.5vw,128px);font-weight:700;letter-spacing:-.045em;line-height:.98}
 .oc .hero .sub{font-size:clamp(19px,2.6vw,30px);font-weight:500;color:#c7c7cc;margin:26px auto 0;max-width:720px;line-height:1.25}
 .oc .trio{margin-top:56px;display:flex;justify-content:center;gap:clamp(14px,4vw,56px);flex-wrap:wrap;font-size:clamp(15px,1.8vw,21px);font-weight:600;color:#e8e8ed}
@@ -102,6 +100,12 @@
 .oc .ph img{width:100%;height:auto;display:block;filter:drop-shadow(0 24px 40px rgba(0,0,0,.55));transition:transform .5s cubic-bezier(.2,.7,.2,1)}
 .oc .ph:hover img{transform:translateY(-8px)}
 .oc .ph figcaption{margin-top:10px;font-size:15px;font-weight:600;color:#a1a1a6}
+.oc .phones{position:relative}
+.oc.oc-pinned #oc-app{padding-bottom:0}
+.oc.oc-pinned .pin{position:sticky;top:64px;height:calc(100svh - 64px);display:flex;align-items:center}
+.oc.oc-pinned .phones{overflow:visible;scroll-snap-type:none;margin-top:0;padding-bottom:0;will-change:transform;pointer-events:none}
+.oc.oc-pinned .ph{flex:0 0 clamp(170px,min(calc((100svh - 64px - 110px)/2.06),74vw),340px);scroll-snap-align:none}
+.oc.oc-pinned .arrows{display:none}
 .oc .arrows{display:flex;gap:12px;justify-content:center;margin-top:8px}
 .oc .arrow{width:44px;height:44px;border-radius:50%;border:0;background:#1d1d1f;color:#f5f5f7;font:inherit;font-size:26px;line-height:1;cursor:pointer;display:grid;place-items:center;padding:0 0 3px;transition:background .25s,transform .25s}
 .oc .arrow:hover{background:#333336;transform:scale(1.06)}
@@ -134,12 +138,10 @@
 .oc .brands span.more{background:transparent;color:var(--ink-2);box-shadow:none}
 
 /* cta */
-.oc .cta-sec{background:#000 url(https://images.squarespace-cdn.com/content/v1/69d25b37a4854e48eb6451d5/a12831ea-807e-4189-9f53-3b0e5ba5c40a/IMG_7905.jpeg?format=2500w) center/cover no-repeat;color:#f5f5f7;text-align:center;overflow:hidden;padding-top:clamp(120px,18vw,240px);padding-bottom:clamp(120px,18vw,240px)}
-.oc .cta-sec::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.88) 0%,rgba(0,0,0,.45) 55%,rgba(0,0,0,.72) 100%)}
+.oc .cta-sec{background:var(--dark);color:#f5f5f7;text-align:center;overflow:hidden}
+.oc .cta-sec::before{content:"";position:absolute;left:50%;bottom:-40%;width:min(1000px,150vw);aspect-ratio:1;transform:translateX(-50%);background:radial-gradient(circle,rgba(247,153,23,.35),transparent 62%)}
 .oc .cta-sec .wrap{position:relative}
-.oc .cta-sec .lede{color:#f5f5f7;text-shadow:0 1px 18px rgba(0,0,0,.6)}
-.oc .foot{background:var(--bg-2);color:var(--ink-2);font-size:12px;text-align:center;padding:34px 22px 30px}
-.oc .foot img{height:56px;width:auto;display:block;margin:0 auto 14px}
+.oc .foot{background:var(--bg-2);color:var(--ink-2);font-size:12px;text-align:center;padding:28px 22px}
 .oc .foot a{color:var(--ink-2);margin:0 10px}.oc .foot a:hover{text-decoration:underline}
 </style>
 
@@ -158,14 +160,13 @@
 
   <header class="hero">
     <div class="inner">
-      <div class="herologo" data-r><img src="https://images.squarespace-cdn.com/content/v1/69d25b37a4854e48eb6451d5/205bea58-7215-4366-9e5f-3cac5996af53/On+Cue+Logo.png?format=750w" alt="On Cue Home" width="257" height="104"></div>
-      <h1 data-r style="--d:.1s">The ultimate<br><span class="grad">smart home.</span></h1>
-      <p class="sub" data-r style="--d:.2s">Lighting, climate, security, music&nbsp;&amp;&nbsp;TV, water and more — perfectly in sync, no matter the brand.</p>
-      <div class="btns" data-r style="--d:.3s">
+      <h1 data-r>The ultimate<br><span class="grad">smart home.</span></h1>
+      <p class="sub" data-r style="--d:.12s">Lighting, climate, security, music&nbsp;&amp;&nbsp;TV, water and more — perfectly in sync, no matter the brand.</p>
+      <div class="btns" data-r style="--d:.24s">
         <a class="btn primary" href="/contact">Free consultation</a>
         <a class="btn ghost" href="#oc-can">See what it can do</a>
       </div>
-      <div class="trio" data-r style="--d:.4s">
+      <div class="trio" data-r style="--d:.36s">
         <span>Powered by Apple</span><span>Designed for you</span><span>Supported by us</span>
       </div>
     </div>
@@ -176,9 +177,10 @@
       <p class="eyebrow" data-r>One home, one app</p>
       <h2 class="h2" data-r>Every device.<br><span class="grad">One Home app.</span></h2>
       <p class="lede" data-r>Lights, locks, cameras, climate, music and more, together on the iPhone you already own — set up and supported by On Cue.</p>
-      <div class="phones" id="oc-phones" tabindex="0" aria-label="Home app screens, scroll sideways"><figure class="ph"><img src="https://oncuehome.github.io/site-assets/home-screenshots/entryway.webp" alt="On Cue Home app: Entryway" width="640" height="1320" loading="lazy" decoding="async"><figcaption>Entryway</figcaption></figure><figure class="ph"><img src="https://oncuehome.github.io/site-assets/home-screenshots/garden.webp" alt="On Cue Home app: Garden" width="640" height="1320" loading="lazy" decoding="async"><figcaption>Garden</figcaption></figure><figure class="ph"><img src="https://oncuehome.github.io/site-assets/home-screenshots/kitchen.webp" alt="On Cue Home app: Kitchen" width="640" height="1320" loading="lazy" decoding="async"><figcaption>Kitchen</figcaption></figure><figure class="ph"><img src="https://oncuehome.github.io/site-assets/home-screenshots/living.webp" alt="On Cue Home app: Living" width="640" height="1320" loading="lazy" decoding="async"><figcaption>Living</figcaption></figure><figure class="ph"><img src="https://oncuehome.github.io/site-assets/home-screenshots/family-room.webp" alt="On Cue Home app: Family Room" width="640" height="1320" loading="lazy" decoding="async"><figcaption>Family Room</figcaption></figure><figure class="ph"><img src="https://oncuehome.github.io/site-assets/home-screenshots/staircase.webp" alt="On Cue Home app: Staircase" width="640" height="1320" loading="lazy" decoding="async"><figcaption>Staircase</figcaption></figure><figure class="ph"><img src="https://oncuehome.github.io/site-assets/home-screenshots/hallways.webp" alt="On Cue Home app: Hallways" width="640" height="1320" loading="lazy" decoding="async"><figcaption>Hallways</figcaption></figure><figure class="ph"><img src="https://oncuehome.github.io/site-assets/home-screenshots/master.webp" alt="On Cue Home app: Master" width="640" height="1320" loading="lazy" decoding="async"><figcaption>Master</figcaption></figure><figure class="ph"><img src="https://oncuehome.github.io/site-assets/home-screenshots/guest-master.webp" alt="On Cue Home app: Guest Master" width="640" height="1320" loading="lazy" decoding="async"><figcaption>Guest Master</figcaption></figure><figure class="ph"><img src="https://oncuehome.github.io/site-assets/home-screenshots/main-bathroom.webp" alt="On Cue Home app: Main Bathroom" width="640" height="1320" loading="lazy" decoding="async"><figcaption>Main Bathroom</figcaption></figure><figure class="ph"><img src="https://oncuehome.github.io/site-assets/home-screenshots/laundry.webp" alt="On Cue Home app: Laundry" width="640" height="1320" loading="lazy" decoding="async"><figcaption>Laundry</figcaption></figure><figure class="ph"><img src="https://oncuehome.github.io/site-assets/home-screenshots/gym.webp" alt="On Cue Home app: Gym" width="640" height="1320" loading="lazy" decoding="async"><figcaption>Gym</figcaption></figure></div>
-      <div class="arrows"><button class="arrow" id="oc-prev" aria-label="Previous screens">‹</button><button class="arrow" id="oc-next" aria-label="Next screens">›</button></div>
-    </div>
+      </div>
+    <div class="pinarea"><div class="pin"><div class="phones" id="oc-phones" tabindex="0" aria-label="Home app screens, scroll sideways"><figure class="ph"><img src="https://oncuehome.github.io/site-assets/home-screenshots/entryway.webp" alt="On Cue Home app: Entryway" width="640" height="1320" loading="lazy" decoding="async"><figcaption>Entryway</figcaption></figure><figure class="ph"><img src="https://oncuehome.github.io/site-assets/home-screenshots/garden.webp" alt="On Cue Home app: Garden" width="640" height="1320" loading="lazy" decoding="async"><figcaption>Garden</figcaption></figure><figure class="ph"><img src="https://oncuehome.github.io/site-assets/home-screenshots/kitchen.webp" alt="On Cue Home app: Kitchen" width="640" height="1320" loading="lazy" decoding="async"><figcaption>Kitchen</figcaption></figure><figure class="ph"><img src="https://oncuehome.github.io/site-assets/home-screenshots/living.webp" alt="On Cue Home app: Living" width="640" height="1320" loading="lazy" decoding="async"><figcaption>Living</figcaption></figure><figure class="ph"><img src="https://oncuehome.github.io/site-assets/home-screenshots/family-room.webp" alt="On Cue Home app: Family Room" width="640" height="1320" loading="lazy" decoding="async"><figcaption>Family Room</figcaption></figure><figure class="ph"><img src="https://oncuehome.github.io/site-assets/home-screenshots/staircase.webp" alt="On Cue Home app: Staircase" width="640" height="1320" loading="lazy" decoding="async"><figcaption>Staircase</figcaption></figure><figure class="ph"><img src="https://oncuehome.github.io/site-assets/home-screenshots/hallways.webp" alt="On Cue Home app: Hallways" width="640" height="1320" loading="lazy" decoding="async"><figcaption>Hallways</figcaption></figure><figure class="ph"><img src="https://oncuehome.github.io/site-assets/home-screenshots/master.webp" alt="On Cue Home app: Master" width="640" height="1320" loading="lazy" decoding="async"><figcaption>Master</figcaption></figure><figure class="ph"><img src="https://oncuehome.github.io/site-assets/home-screenshots/guest-master.webp" alt="On Cue Home app: Guest Master" width="640" height="1320" loading="lazy" decoding="async"><figcaption>Guest Master</figcaption></figure><figure class="ph"><img src="https://oncuehome.github.io/site-assets/home-screenshots/main-bathroom.webp" alt="On Cue Home app: Main Bathroom" width="640" height="1320" loading="lazy" decoding="async"><figcaption>Main Bathroom</figcaption></figure><figure class="ph"><img src="https://oncuehome.github.io/site-assets/home-screenshots/laundry.webp" alt="On Cue Home app: Laundry" width="640" height="1320" loading="lazy" decoding="async"><figcaption>Laundry</figcaption></figure><figure class="ph"><img src="https://oncuehome.github.io/site-assets/home-screenshots/gym.webp" alt="On Cue Home app: Gym" width="640" height="1320" loading="lazy" decoding="async"><figcaption>Gym</figcaption></figure></div>
+      </div></div>
+    <div class="arrows"><button class="arrow" id="oc-prev" aria-label="Previous screens">‹</button><button class="arrow" id="oc-next" aria-label="Next screens">›</button></div>
   </section>
 
   <section class="grey" id="oc-can">
@@ -232,14 +234,13 @@
 
   <section class="cta-sec">
     <div class="wrap">
-      <h2 class="h2" data-r>Designed for your home.<br>Ready when you are.</h2>
+      <h2 class="h2" data-r>Ready when you are.</h2>
       <p class="lede" data-r>Get in touch for a free consultation.</p>
       <div class="btns" data-r><a class="btn primary" href="/contact">Get in touch</a></div>
     </div>
   </section>
 
   <footer class="foot">
-    <img src="https://images.squarespace-cdn.com/content/v1/69d25b37a4854e48eb6451d5/205bea58-7215-4366-9e5f-3cac5996af53/On+Cue+Logo.png?format=500w" alt="On Cue" width="138" height="56" loading="lazy">
     © On Cue Home <a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="/cookies">Cookies</a>
   </footer>
 </div>
@@ -306,13 +307,32 @@
     new IntersectionObserver(function(es,o){if(es[0].isIntersecting){o.disconnect();var s=performance.now();(function f(n){var p=Math.min((n-s)/1400,1);c.textContent=Math.round(t*(1-Math.pow(1-p,4)));if(p<1)requestAnimationFrame(f)})(s)}},{threshold:.5}).observe(c);
   }
 
-  // phone gallery arrows
-  var ph=root.querySelector('#oc-phones');
+  // phone gallery: scroll-driven when allowed, swipeable row otherwise
+  var ph=root.querySelector('#oc-phones'),area=root.querySelector('.pinarea'),pin=area&&area.querySelector('.pin');
   if(ph){
     var step=function(d){var w=ph.querySelector('.ph').getBoundingClientRect().width+20;ph.scrollBy({left:d*w*2,behavior:'smooth'})};
     root.querySelector('#oc-prev').onclick=function(){step(-1)};
     root.querySelector('#oc-next').onclick=function(){step(1)};
     ph.addEventListener('keydown',function(e){if(e.key==='ArrowRight'){step(1)}if(e.key==='ArrowLeft'){step(-1)}});
+    var blocked=function(){for(var e=area.parentElement;e&&e!==document.documentElement;e=e.parentElement){var cs=getComputedStyle(e);if(/(hidden|auto|scroll)/.test(cs.overflowX+' '+cs.overflowY))return true}return false};
+    if(!matchMedia('(prefers-reduced-motion:reduce)').matches&&!blocked()){
+      root.classList.add('oc-pinned');
+      var maxShift=0,lastTick=false;
+      var layout=function(){
+        var last=ph.lastElementChild,pad=parseFloat(getComputedStyle(ph).paddingLeft)||0;
+        maxShift=Math.max(0,last.offsetLeft+last.offsetWidth+pad-innerWidth);
+        area.style.height=(pin.offsetHeight+maxShift*1.15)+'px';update();
+      };
+      var update=function(){
+        lastTick=false;var r=area.getBoundingClientRect(),span=area.offsetHeight-pin.offsetHeight;
+        var p=span>0?Math.min(1,Math.max(0,(64-r.top)/span)):0;
+        ph.style.transform='translate3d('+(-p*maxShift).toFixed(1)+'px,0,0)';
+      };
+      addEventListener('scroll',function(){if(!lastTick){lastTick=true;requestAnimationFrame(update)}},{passive:true});
+      addEventListener('resize',layout);addEventListener('load',layout);
+      ph.querySelectorAll('img').forEach(function(i){i.addEventListener('load',layout)});
+      layout();
+    }
   }
 
   // smooth anchors
