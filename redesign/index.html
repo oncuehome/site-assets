@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>On Cue Home — The ultimate smart home</title>
+<meta name="description" content="The ultimate smart home. Powered by Apple. Designed for you. Supported by us.">
+<!--
+  PREVIEW FILE. To publish on Squarespace, copy everything between the
+  "BEGIN ON CUE BLOCK" and "END ON CUE BLOCK" markers into ONE Code Block
+  (see ../redesign/README.md). Everything is scoped under .oc so it will not
+  fight Squarespace's own styles.
+-->
+<style>html,body{margin:0;background:#000}</style>
+</head>
+<body>
+<!-- ===================== BEGIN ON CUE BLOCK ===================== -->
+<style>
+.oc{
+  --orange:#F79917; --orange-2:#ffb54a;
+  --ink:#1d1d1f; --ink-2:#6e6e73; --bg:#fff; --bg-2:#f5f5f7; --dark:#000; --dark-2:#161617;
+  font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text","Inter","Helvetica Neue",Arial,sans-serif;
+  color:var(--ink); -webkit-font-smoothing:antialiased; text-rendering:optimizeLegibility;
+  line-height:1.1; letter-spacing:-.012em; overflow-x:clip;
+}
+.oc *,.oc *::before,.oc *::after{box-sizing:border-box}
+.oc a{color:inherit;text-decoration:none}
+.oc h1,.oc h2,.oc h3,.oc p{margin:0;font-family:inherit}
+.oc section{background:#fff;position:relative;padding:clamp(80px,12vw,160px) 22px}
+.oc .wrap{max-width:1080px;margin:0 auto}
+.oc .center{text-align:center}
+.oc .eyebrow{font-size:clamp(14px,1.6vw,19px);font-weight:600;color:var(--orange);letter-spacing:.01em;margin-bottom:14px}
+.oc .h2{font-size:clamp(34px,6vw,72px);font-weight:700;letter-spacing:-.03em;line-height:1.05}
+.oc .lede{font-size:clamp(18px,2.2vw,26px);font-weight:500;line-height:1.3;color:var(--ink-2);max-width:760px;margin:22px auto 0;letter-spacing:-.01em}
+.oc .dark{background:var(--dark);color:#f5f5f7}
+.oc .dark .lede{color:#a1a1a6}
+.oc .grey{background:var(--bg-2)}
+.oc .grad{background:linear-gradient(92deg,#ffd27a 0%,#F79917 45%,#ff6a3d 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+
+/* buttons */
+.oc .btns{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:34px}
+.oc .btn{display:inline-flex;align-items:center;font-size:17px;font-weight:500;padding:12px 24px;border-radius:980px;transition:transform .25s,background .25s,color .25s;cursor:pointer;border:0}
+.oc .btn.primary{background:var(--orange);color:#1d1d1f}
+.oc .btn.primary:hover{background:var(--orange-2);transform:scale(1.03)}
+.oc .btn.ghost{color:var(--orange);padding-left:8px;padding-right:8px}
+.oc .btn.ghost:hover{text-decoration:underline}
+.oc .btn.ghost::after{content:"›";margin-left:6px;font-size:1.3em;line-height:.8}
+
+/* nav */
+.oc .nav{position:sticky;top:0;z-index:50;height:48px;display:flex;align-items:center;justify-content:space-between;padding:0 max(22px,calc((100% - 1080px)/2));background:rgba(22,22,23,.72);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);color:#f5f5f7;font-size:13px}
+.oc .nav .brand{font-weight:600;font-size:15px;letter-spacing:-.01em;display:flex;align-items:center;gap:8px}
+.oc .nav .dot{width:14px;height:14px;border-radius:4px;background:var(--orange);display:inline-block}
+.oc .nav ul{display:flex;gap:28px;list-style:none;margin:0;padding:0}
+.oc .nav ul a{opacity:.8;transition:opacity .2s}.oc .nav ul a:hover{opacity:1}
+.oc .nav .cta{background:var(--orange);color:#1d1d1f;padding:5px 14px;border-radius:980px;font-weight:500}
+@media(max-width:700px){.oc .nav ul{display:none}}
+
+/* hero */
+.oc .hero{position:relative;background:var(--dark);color:#f5f5f7;min-height:92vh;display:flex;align-items:center;justify-content:center;text-align:center;overflow:hidden;padding-top:90px}
+.oc .hero::before{content:"";position:absolute;left:50%;top:48%;width:min(1100px,140vw);aspect-ratio:1;transform:translate(-50%,-50%);background:radial-gradient(circle,rgba(247,153,23,.38) 0%,rgba(247,153,23,.12) 32%,transparent 62%);filter:blur(10px);animation:oc-breathe 7s ease-in-out infinite}
+@keyframes oc-breathe{50%{transform:translate(-50%,-50%) scale(1.14);opacity:.8}}
+.oc .hero .inner{position:relative}
+.oc .hero h1{font-size:clamp(46px,9.5vw,128px);font-weight:700;letter-spacing:-.045em;line-height:.98}
+.oc .hero .sub{font-size:clamp(19px,2.6vw,30px);font-weight:500;color:#c7c7cc;margin:26px auto 0;max-width:720px;line-height:1.25}
+.oc .trio{margin-top:56px;display:flex;justify-content:center;gap:clamp(14px,4vw,56px);flex-wrap:wrap;font-size:clamp(15px,1.8vw,21px);font-weight:600;color:#e8e8ed}
+.oc .trio span{display:flex;align-items:center;gap:10px}
+.oc .trio span::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--orange)}
+
+/* scroll reveal */
+.oc [data-r]{opacity:0;transform:translateY(40px) scale(.985);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0s)}
+.oc [data-r].in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.oc [data-r]{opacity:1;transform:none;transition:none}.oc .hero::before{animation:none}}
+
+/* capabilities */
+.oc .tiles{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin:56px auto 0;max-width:1080px}
+@media(max-width:820px){.oc .tiles{grid-template-columns:repeat(2,1fr)}}
+.oc .tile{appearance:none;font:inherit;color:inherit;background:#fff;border:0;border-radius:22px;padding:22px 18px 20px;text-align:left;cursor:pointer;display:flex;flex-direction:column;gap:30px;min-height:130px;box-shadow:0 0 0 1px rgba(0,0,0,.04);transition:transform .35s cubic-bezier(.2,.7,.2,1),box-shadow .35s,background .35s,color .35s}
+.oc .tile:hover{transform:translateY(-4px);box-shadow:0 14px 34px rgba(0,0,0,.1)}
+.oc .tile svg{width:30px;height:30px;stroke:var(--orange);fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;transition:stroke .3s}
+.oc .tile b{font-size:17px;font-weight:600;letter-spacing:-.01em}
+.oc .tile[aria-selected="true"]{background:var(--ink);color:#fff;transform:translateY(-4px);box-shadow:0 18px 40px rgba(0,0,0,.22)}
+.oc .tile[aria-selected="true"] svg{stroke:var(--orange-2)}
+.oc .panel{text-align:left;max-width:1080px;margin:14px auto 0;background:#fff;border-radius:28px;padding:clamp(28px,5vw,64px);display:grid;grid-template-columns:1fr 1.3fr;gap:clamp(24px,5vw,64px);align-items:start;min-height:360px;box-shadow:0 0 0 1px rgba(0,0,0,.04)}
+@media(max-width:820px){.oc .panel{grid-template-columns:1fr}}
+.oc .panel h3{font-size:clamp(34px,5vw,56px);font-weight:700;letter-spacing:-.03em}
+.oc .panel .tag{margin-top:14px;font-size:19px;color:var(--ink-2);font-weight:500;line-height:1.3}
+.oc .panel ul{list-style:none;margin:0;padding:0;display:grid;gap:0}
+.oc .panel li{padding:15px 0;border-bottom:1px solid #e5e5ea;font-size:18px;line-height:1.35;font-weight:500;letter-spacing:-.005em;animation:oc-in .5s both cubic-bezier(.2,.7,.2,1)}
+.oc .panel li:last-child{border:0}
+@keyframes oc-in{from{opacity:0;transform:translateX(14px)}to{opacity:1;transform:none}}
+
+/* problems */
+.oc .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:64px}
+@media(max-width:820px){.oc .cards{grid-template-columns:1fr}}
+.oc .card{background:var(--dark-2);border-radius:28px;padding:36px 30px 40px;min-height:260px;display:flex;flex-direction:column;justify-content:space-between;gap:40px;text-align:left}
+.oc .card .n{font-size:15px;font-weight:600;color:var(--orange)}
+.oc .card h3{font-size:30px;font-weight:700;letter-spacing:-.025em;margin-bottom:12px}
+.oc .card p{font-size:17px;line-height:1.4;color:#a1a1a6;font-weight:500}
+
+/* solution: sticky stack */
+.oc .steps{display:grid;gap:16px;margin-top:64px;text-align:left}
+.oc .step{display:grid;grid-template-columns:auto 1fr;gap:28px;align-items:center;background:#fff;border-radius:28px;padding:clamp(26px,4vw,46px);box-shadow:0 0 0 1px rgba(0,0,0,.04);position:sticky;top:calc(72px + var(--i)*14px);transform-origin:top center}
+.oc .step .big{font-size:clamp(44px,7vw,88px);font-weight:700;letter-spacing:-.04em;line-height:1}
+.oc .step p{font-size:clamp(19px,2.4vw,28px);font-weight:600;letter-spacing:-.02em;line-height:1.22}
+@media(max-width:600px){.oc .step{grid-template-columns:1fr;gap:12px}}
+
+/* why */
+.oc .stat{font-size:clamp(110px,24vw,300px);font-weight:700;letter-spacing:-.06em;line-height:.9}
+.oc .stat small{font-size:.4em;letter-spacing:-.03em}
+.oc .brands{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:44px}
+.oc .brands span{padding:10px 20px;border-radius:980px;background:#fff;font-weight:600;font-size:16px;box-shadow:0 0 0 1px rgba(0,0,0,.05)}
+.oc .brands span.more{background:transparent;color:var(--ink-2);box-shadow:none}
+
+/* cta */
+.oc .cta-sec{background:var(--dark);color:#f5f5f7;text-align:center;overflow:hidden}
+.oc .cta-sec::before{content:"";position:absolute;left:50%;bottom:-40%;width:min(1000px,150vw);aspect-ratio:1;transform:translateX(-50%);background:radial-gradient(circle,rgba(247,153,23,.35),transparent 62%)}
+.oc .cta-sec .wrap{position:relative}
+.oc .foot{background:#000;color:#6e6e73;font-size:12px;text-align:center;padding:22px;border-top:1px solid #1d1d1f}
+.oc .foot a{color:#a1a1a6;margin:0 10px}.oc .foot a:hover{text-decoration:underline}
+</style>
+
+<div class="oc">
+
+  <nav class="nav" aria-label="Primary">
+    <a class="brand" href="/"><span class="dot"></span>On Cue Home</a>
+    <ul>
+      <li><a href="#oc-can">What it does</a></li>
+      <li><a href="#oc-why">Why it works</a></li>
+      <li><a href="#oc-us">Why On Cue</a></li>
+    </ul>
+    <a class="cta" href="/contact">Get in touch</a>
+  </nav>
+
+  <header class="hero">
+    <div class="inner">
+      <h1 data-r>The ultimate<br><span class="grad">smart home.</span></h1>
+      <p class="sub" data-r style="--d:.12s">Lighting, climate, security, music&nbsp;&amp;&nbsp;TV, water and more — perfectly in sync, no matter the brand.</p>
+      <div class="btns" data-r style="--d:.24s">
+        <a class="btn primary" href="/contact">Free consultation</a>
+        <a class="btn ghost" href="#oc-can">See what it can do</a>
+      </div>
+      <div class="trio" data-r style="--d:.36s">
+        <span>Powered by Apple</span><span>Designed for you</span><span>Supported by us</span>
+      </div>
+    </div>
+  </header>
+
+  <section class="grey" id="oc-can">
+    <div class="wrap center">
+      <p class="eyebrow" data-r>What On Cue can do</p>
+      <h2 class="h2" data-r>Every part of your home.<br>Your way.</h2>
+      <p class="lede" data-r>Choose a tile to see how it works. Use your iPhone, iPad, Apple Watch, Mac, voice, car or the switch on the wall — whatever suits the moment.</p>
+      <div class="tiles" role="tablist" aria-label="Home capabilities" id="oc-tiles" data-r></div>
+      <div class="panel" id="oc-panel" role="tabpanel" aria-live="polite" data-r></div>
+    </div>
+  </section>
+
+  <section class="dark" id="oc-why">
+    <div class="wrap center">
+      <p class="eyebrow" data-r>Sound familiar?</p>
+      <h2 class="h2" data-r>A smart home that's more work<br>than the one it replaced.</h2>
+      <p class="lede" data-r>Multiple apps, devices that won't talk to each other.</p>
+      <div class="cards">
+        <div class="card" data-r><span class="n">01</span><div><h3>Multiple apps</h3><p>Separate apps for the lights, the cameras, the heating — none of them talking to each other.</p></div></div>
+        <div class="card" data-r style="--d:.1s"><span class="n">02</span><div><h3>Flaky setups</h3><p>DIY installs that drop connection, need constant resetting, or never quite worked as promised.</p></div></div>
+        <div class="card" data-r style="--d:.2s"><span class="n">03</span><div><h3>No one to call</h3><p>When something breaks, you're on hold with three different manufacturers — or on your own.</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap center">
+      <p class="eyebrow" data-r>The solution</p>
+      <h2 class="h2" data-r>A smart home built around you<br>on the Apple devices you already own.</h2>
+      <div class="steps">
+        <div class="step" style="--i:0" data-r><span class="big grad">Just works.</span><p>Everything in your smart home works without you having to think about it.</p></div>
+        <div class="step" style="--i:1" data-r><span class="big grad">One app.</span><p>A single app controls everything, on the devices you know and love.</p></div>
+        <div class="step" style="--i:2" data-r><span class="big grad">Private.</span><p>It runs on Apple Home, designed with privacy and security in mind.</p></div>
+        <div class="step" style="--i:3" data-r><span class="big grad">Supported.</span><p>Should things go wrong, technicians are at hand to make things right.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="grey" id="oc-us">
+    <div class="wrap center">
+      <p class="eyebrow" data-r>Why On Cue?</p>
+      <h2 class="h2" data-r>Apple smart home specialists.</h2>
+      <div class="stat grad" data-r style="margin-top:40px"><span data-count="25">25</span><small>+ years</small></div>
+      <p class="lede" data-r>We've spent over 25 years making technology work. We know how to get everything connected, configured and ready to use — with support whenever you need it.</p>
+      <h3 class="h2" data-r style="margin-top:clamp(70px,10vw,130px);font-size:clamp(30px,5vw,56px)">We make the seemingly impossible, possible.</h3>
+      <p class="lede" data-r>We connect native and non-native accessories into your Apple Home — thousands of smart home devices, all in the Home app.</p>
+      <div class="brands" data-r><span>Ring doorbells</span><span>Google cameras</span><span>Shelly controls</span><span>Sonos</span><span class="more">and thousands more</span></div>
+    </div>
+  </section>
+
+  <section class="cta-sec">
+    <div class="wrap">
+      <h2 class="h2" data-r>Ready when you are.</h2>
+      <p class="lede" data-r>Get in touch for a free consultation.</p>
+      <div class="btns" data-r><a class="btn primary" href="/contact">Get in touch</a></div>
+    </div>
+  </section>
+
+  <footer class="foot">
+    © On Cue Home <a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="/cookies">Cookies</a>
+  </footer>
+</div>
+
+<script>
+(function(){
+  var root=document.querySelector('.oc'); if(!root||root.dataset.ready) return; root.dataset.ready=1;
+  var I={ // simple line icons
+    Gates:'<path d="M3 20V7m18 13V7M3 11h18M3 16h18M8 7v13m4-13v13m4-13v13"/>',
+    Doors:'<rect x="6" y="3" width="12" height="18" rx="1.5"/><circle cx="15" cy="12" r=".8"/>',
+    Doorbells:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/>',
+    Security:'<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/>',
+    Lights:'<path d="M9 18h6M10 21h4M12 3a6 6 0 00-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.600 1-2.100A6 6 0 0012 3z"/>',
+    'Music & TV':'<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/>',
+    Climate:'<path d="M14 14.800V5a2 2 0 10-4 0v9.800a4 4 0 104 0z"/>',
+    Blinds:'<path d="M4 4h16M4 8h16M4 12h16M4 16h16"/><path d="M12 16v4"/>',
+    Water:'<path d="M12 3s6 6.500 6 11a6 6 0 01-12 0c0-4.500 6-11 6-11z"/>',
+    Appliances:'<rect x="5" y="3" width="14" height="18" rx="2"/><circle cx="12" cy="14" r="4"/><path d="M8 7h.01M11 7h.01"/>'
+  };
+  var D=[
+   ['Gates','Flick a switch, tap a widget, say a word.',['Flick a switch in the hallway or out in the garden.','Tap a CarPlay widget on your car’s screen.','Run a scene from your TV – “Someone’s Here” opens the gate.','Tap the gate in the Home app, from anywhere.','Ask Siri on any Apple device: “Siri, open the gate.”']],
+   ['Doors','Your phone, your finger, your key.',['Tap your iPhone or Apple Watch on the keypad at the door.','Press your finger on the fingerprint reader.','Enter your personal code on the keypad.','Tap the door lock in the Home app, from anywhere.','Get notified when a door is locked or unlocked.','Use your key – a normal key still works.']],
+   ['Doorbells','See who’s there. Wherever you are.',['Get notified with a picture when someone rings the doorbell.','Hear the doorbell on every Sonos speaker in the house.','Talk to visitors on your iPhone, from anywhere.','See who’s at the door on your Apple TV, without stopping what you’re watching.']],
+   ['Security','Watching over things, quietly.',['Get notified with a picture when a camera sees movement.','Arm and disarm automatically – the alarm sets itself when everyone leaves and turns off as you arrive home.','Check any camera in the Home app, from anywhere.','Set an automation – when a camera sees someone after dark, the outside lights turn on.']],
+   ['Lights','The right light, without thinking.',['Adjust the dimmer in the Home app, from anywhere.','Ask Siri on any Apple device: “Siri, turn the bedroom lights to 50%.”','Run a scene – “Good Morning” turns on the kitchen lights.','Set a schedule – at sunset each day, the outside lights turn on.','Use a wall switch – your normal switches still work.']],
+   ['Music & TV','Everything in one place.',['Watch everything in one place – Apple TV 4K brings your TV channels and streaming apps together.','Sync your lights to the screen – the room’s lights change colour with what you’re watching, playing or listening to.','Use one remote – the Siri Remote also turns your TV on and off and sets the volume.','Play music in every room on Sonos and other AirPlay speakers.','Control the music around the house from your iPhone, iPad, Apple Watch or Mac.','Ask Siri: “Siri, play music downstairs.”','Run a scene – “Movie Night” dims the lights, closes the blinds and turns on the TV.','FaceTime on the big screen using your iPhone as the camera.']],
+   ['Climate','Comfortable before you arrive.',['Adjust the temperature in the Home app, from anywhere.','Ask Siri on any Apple device: “Siri, set the bedroom to 20 degrees.”','Set a schedule – the heating comes on at sunrise, and the gym air conditioning at 6am.','Use the thermostat in the room.','Use the remote – your air conditioning remote still works.']],
+   ['Blinds','Open, close, on schedule.',['Run a scene – “Good Morning” opens the blinds, turns on the kitchen lights and starts the coffee machine.','Set a schedule – at sunset each day, the blinds close.','Tap the blind in the Home app, from anywhere.','Ask Siri on any Apple device: “Siri, open the kitchen blind.”']],
+   ['Water','Smarter with every drop.',['Set a schedule – the sprinklers follow sunrise and sunset through the year.','Save water – watering adjusts to the weather forecast and how wet the soil is.','Ask Siri on any Apple device: “Siri, turn on the garden sprinklers.”','Turn on the sprinklers in the Home app or the irrigation app, from anywhere.','Get notified when a leak sensor finds water – and the water turns off automatically.','Turn off the water to the house in the Home app, from anywhere.']],
+   ['Appliances','Know before you walk in.',['See if the washing machine or dryer is still running in the Home app, from anywhere.','See if the dishwasher is still running in the Home app, from anywhere.','Run a scene – “Good Morning” starts the coffee machine, ready when you come down.','Ask Siri on any Apple device: “Siri, turn on the coffee machine.”','Turn appliances on or off in the Home app, from anywhere.']]
+  ];
+  var tiles=root.querySelector('#oc-tiles'), panel=root.querySelector('#oc-panel');
+  function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;')}
+  function show(i){
+    var d=D[i];
+    [].forEach.call(tiles.children,function(t,k){t.setAttribute('aria-selected',k===i);t.tabIndex=k===i?0:-1});
+    panel.innerHTML='<div><h3>'+esc(d[0])+'</h3><p class="tag">'+esc(d[1])+'</p></div><ul>'+
+      d[2].map(function(x,k){return '<li style="animation-delay:'+(k*60)+'ms">'+esc(x)+'</li>'}).join('')+'</ul>';
+  }
+  D.forEach(function(d,i){
+    var b=document.createElement('button'); b.className='tile'; b.setAttribute('role','tab');
+    b.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true">'+I[d[0]]+'</svg><b>'+esc(d[0])+'</b>';
+    b.onclick=function(){show(i)};
+    b.onkeydown=function(e){var n=e.key==='ArrowRight'?i+1:e.key==='ArrowLeft'?i-1:null;if(n!==null){n=(n+D.length)%D.length;show(n);tiles.children[n].focus()}};
+    tiles.appendChild(b);
+  });
+  show(0);
+
+  // scroll reveal
+  var els=root.querySelectorAll('[data-r]');
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.15,rootMargin:'0px 0px -6% 0px'});
+    els.forEach(function(e){io.observe(e)});
+  } else els.forEach(function(e){e.classList.add('in')});
+
+  // count-up
+  var c=root.querySelector('[data-count]');
+  if(c&&'IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion:reduce)').matches){
+    var t=+c.dataset.count; c.textContent='0';
+    new IntersectionObserver(function(es,o){if(es[0].isIntersecting){o.disconnect();var s=performance.now();(function f(n){var p=Math.min((n-s)/1400,1);c.textContent=Math.round(t*(1-Math.pow(1-p,4)));if(p<1)requestAnimationFrame(f)})(s)}},{threshold:.5}).observe(c);
+  }
+
+  // smooth anchors
+  root.querySelectorAll('a[href^="#"]').forEach(function(a){a.addEventListener('click',function(e){var t=document.querySelector(a.getAttribute('href'));if(t){e.preventDefault();t.scrollIntoView({behavior:'smooth'})}})});
+})();
+</script>
+<!-- ====================== END ON CUE BLOCK ====================== -->
+</body>
+</html>
