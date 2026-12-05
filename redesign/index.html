@@ -97,13 +97,10 @@
 .oc .panel li:last-child{border:0}
 @keyframes oc-in{from{opacity:0;transform:translateX(14px)}to{opacity:1;transform:none}}
 
-/* phone showcase: swipeable gallery */
-.oc .phones{display:flex;gap:clamp(14px,2vw,26px);overflow-x:auto;width:100vw;margin:34px 0 0 calc(50% - 50vw);scroll-padding-inline:max(22px,calc(50vw - 540px));padding:30px max(22px,calc(50vw - 540px)) 24px;-webkit-overflow-scrolling:touch;scrollbar-width:none;outline:none}
-.oc .phones::-webkit-scrollbar{display:none}
-.oc .ph{flex:0 0 clamp(210px,24vw,290px);margin:0;text-align:center}
-.oc .ph img{width:100%;height:auto;display:block;filter:drop-shadow(0 24px 40px rgba(0,0,0,.55));transition:transform .5s cubic-bezier(.2,.7,.2,1)}
-@media(hover:hover){.oc .ph:hover img{transform:translateY(-8px)}}
-.oc .ph figcaption{margin-top:10px;font-size:15px;font-weight:600;color:#a1a1a6}
+/* single main phone */
+.oc .hero-phone{position:relative;margin:48px auto 0;width:clamp(250px,30vw,360px)}
+.oc .hero-phone::before{content:"";position:absolute;left:50%;top:50%;width:170%;aspect-ratio:1;transform:translate(-50%,-50%);background:radial-gradient(circle,rgba(247,153,23,.3),transparent 62%);animation:oc-breathe 8s ease-in-out infinite;pointer-events:none}
+.oc .hero-phone img{position:relative;width:100%;height:auto;display:block;filter:drop-shadow(0 30px 60px rgba(0,0,0,.6))}
 .oc .arrows{display:flex;gap:12px;justify-content:center;align-items:center;margin-top:8px}
 .oc .arrow.pp{font-size:15px;letter-spacing:-.1em;padding:0}
 .oc .arrow{width:44px;height:44px;border-radius:50%;border:0;background:#1d1d1f;color:#f5f5f7;font:inherit;font-size:26px;line-height:1;cursor:pointer;display:grid;place-items:center;padding:0 0 3px;transition:background .25s,transform .25s}
@@ -197,8 +194,7 @@
       <h2 class="h2" data-r>Every device.<br><span class="grad">One Home app.</span></h2>
       <p class="lede" data-r>Lights, locks, cameras, heating, cooling, TV, music and more, together on the iPhone you already own — set up and supported by us at On Cue.</p>
     </div>
-    <div class="phones" id="oc-phones" tabindex="0" aria-label="Home app screens, scroll sideways"><figure class="ph"><img src="https://oncuehome.github.io/site-assets/home-screenshots/entryway.webp" alt="On Cue Home app: Entryway" width="640" height="1320" loading="lazy" decoding="async"><figcaption>Entryway</figcaption></figure><figure class="ph"><img src="https://oncuehome.github.io/site-assets/home-screenshots/garden.webp" alt="On Cue Home app: Garden" width="640" height="1320" loading="lazy" decoding="async"><figcaption>Garden</figcaption></figure><figure class="ph"><img src="https://oncuehome.github.io/site-assets/home-screenshots/kitchen.webp" alt="On Cue Home app: Kitchen" width="640" height="1320" loading="lazy" decoding="async"><figcaption>Kitchen</figcaption></figure><figure class="ph"><img src="https://oncuehome.github.io/site-assets/home-screenshots/living.webp" alt="On Cue Home app: Living" width="640" height="1320" loading="lazy" decoding="async"><figcaption>Living</figcaption></figure><figure class="ph"><img src="https://oncuehome.github.io/site-assets/home-screenshots/family-room.webp" alt="On Cue Home app: Family Room" width="640" height="1320" loading="lazy" decoding="async"><figcaption>Family Room</figcaption></figure><figure class="ph"><img src="https://oncuehome.github.io/site-assets/home-screenshots/staircase.webp" alt="On Cue Home app: Staircase" width="640" height="1320" loading="lazy" decoding="async"><figcaption>Staircase</figcaption></figure><figure class="ph"><img src="https://oncuehome.github.io/site-assets/home-screenshots/master.webp" alt="On Cue Home app: Master" width="640" height="1320" loading="lazy" decoding="async"><figcaption>Master</figcaption></figure><figure class="ph"><img src="https://oncuehome.github.io/site-assets/home-screenshots/main-bathroom.webp" alt="On Cue Home app: Main Bathroom" width="640" height="1320" loading="lazy" decoding="async"><figcaption>Main Bathroom</figcaption></figure></div>
-    <div class="arrows"><button class="arrow" id="oc-prev" aria-label="Previous screens">‹</button><button class="arrow pp" id="oc-pp" aria-label="Pause automatic scrolling">❚❚</button><button class="arrow" id="oc-next" aria-label="Next screens">›</button></div>
+    <figure class="hero-phone" data-r><img src="https://oncuehome.github.io/site-assets/home-screenshots/home-main.webp" alt="The Home app on iPhone showing scenes, entryway and garden controls" width="780" height="1608" loading="lazy" decoding="async"></figure>
   </section>
 
   <section class="grey" id="oc-can">
@@ -394,44 +390,6 @@
   if(c&&'IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion:reduce)').matches){
     var t=+c.dataset.count; c.textContent='0';
     new IntersectionObserver(function(es,o){if(es[0].isIntersecting){o.disconnect();var s=performance.now();(function f(n){var p=Math.min((n-s)/1400,1);c.textContent=Math.round(t*(1-Math.pow(1-p,4)));if(p<1)requestAnimationFrame(f)})(s)}},{threshold:.5}).observe(c);
-  }
-
-  // phone gallery: swipeable row with a slow, optional auto-drift
-  var ph=root.querySelector('#oc-phones');
-  if(ph){
-    var first=ph.querySelector('.ph');
-    var orig=[].slice.call(ph.querySelectorAll('.ph'));
-    orig.forEach(function(f){var c=f.cloneNode(true);c.setAttribute('aria-hidden','true');c.querySelector('img').alt='';ph.appendChild(c)});
-    var loopW=0,pos=0,playing=!matchMedia('(prefers-reduced-motion:reduce)').matches,visible=true,hover=false,idleUntil=0,last=0,lastSet=-1,SPEED=26;
-    var btn=root.querySelector('#oc-pp');
-    var measure=function(){var c=ph.children[orig.length];if(c)loopW=c.offsetLeft-first.offsetLeft};
-    var paint=function(){btn.textContent=playing?'❚❚':'▶';btn.setAttribute('aria-label',playing?'Pause automatic scrolling':'Play automatic scrolling')};
-    var hold=function(ms){idleUntil=performance.now()+ms};
-    var step=function(d){var w=first.getBoundingClientRect().width+20;ph.scrollBy({left:d*w*2,behavior:'smooth'});hold(5000)};
-    root.querySelector('#oc-prev').onclick=function(){step(-1)};
-    root.querySelector('#oc-next').onclick=function(){step(1)};
-    btn.onclick=function(){playing=!playing;paint();last=0};
-    paint();
-    ph.addEventListener('keydown',function(e){if(e.key==='ArrowRight'){step(1)}if(e.key==='ArrowLeft'){step(-1)}});
-    ph.addEventListener('pointerenter',function(e){if(e.pointerType==='mouse')hover=true});
-    ph.addEventListener('pointerleave',function(e){if(e.pointerType==='mouse'){hover=false;hold(1500)}});
-    ['touchstart','touchmove','pointerdown','wheel'].forEach(function(ev){ph.addEventListener(ev,function(){hold(3500)},{passive:true})});
-    ph.addEventListener('scroll',function(){
-      if(loopW&&ph.scrollLeft>=loopW){ph.scrollLeft-=loopW}
-      if(Math.abs(ph.scrollLeft-lastSet)>3){pos=ph.scrollLeft;hold(3500)}
-    },{passive:true});
-    var tick=function(t){
-      var dt=Math.min(50,t-(last||t));last=t;
-      if(playing&&visible&&!hover&&t>idleUntil&&loopW){
-        pos+=SPEED*dt/1000;if(pos>=loopW)pos-=loopW;
-        lastSet=pos;ph.scrollLeft=pos;
-      }
-      requestAnimationFrame(tick);
-    };
-    measure();addEventListener('resize',measure);addEventListener('load',measure);
-    ph.querySelectorAll('img').forEach(function(i){i.addEventListener('load',measure)});
-    if('IntersectionObserver' in window){new IntersectionObserver(function(es){visible=es[0].isIntersecting},{threshold:0}).observe(ph)}
-    requestAnimationFrame(tick);
   }
 
   // smooth anchors
