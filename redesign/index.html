@@ -49,19 +49,21 @@
 .oc .btn.ghost::after{content:"›";margin-left:6px;font-size:1.3em;line-height:.8}
 
 /* nav */
-.oc .nav{position:sticky;top:0;z-index:50;height:48px;display:flex;align-items:center;justify-content:space-between;padding:0 max(22px,calc((100% - 1080px)/2));background:rgba(255,255,255,.9);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);color:var(--ink);font-size:13px;box-shadow:0 1px 0 rgba(0,0,0,.08)}
+.oc .nav{position:sticky;top:0;z-index:50;height:64px;display:flex;align-items:center;justify-content:space-between;padding:0 max(22px,calc((100% - 1080px)/2));background:rgba(255,255,255,.9);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);color:var(--ink);font-size:14px;box-shadow:0 1px 0 rgba(0,0,0,.08)}
 .oc .nav .brand{display:flex;align-items:center}
-.oc .nav .brand img{height:30px;width:auto;display:block}
+.oc .nav .brand img{height:46px;width:auto;display:block}
 .oc .nav ul{display:flex;gap:28px;list-style:none;margin:0;padding:0}
 .oc .nav ul a{opacity:.72;transition:opacity .2s}.oc .nav ul a:hover{opacity:1}
-.oc .nav .cta{background:var(--orange);color:#1d1d1f;padding:5px 14px;border-radius:980px;font-weight:500}
+.oc .nav .cta{background:var(--orange);color:#1d1d1f;padding:8px 18px;border-radius:980px;font-weight:500}
 @media(max-width:700px){.oc .nav ul{display:none}}
 
 /* hero */
-.oc .hero{position:relative;background:var(--dark);color:#f5f5f7;min-height:92vh;display:flex;align-items:center;justify-content:center;text-align:center;overflow:hidden;padding-top:90px}
+.oc .hero{position:relative;background:var(--dark);color:#f5f5f7;min-height:92vh;display:flex;align-items:center;justify-content:center;text-align:center;overflow:hidden;padding-top:60px}
 .oc .hero::before{content:"";position:absolute;left:50%;top:48%;width:min(1100px,140vw);aspect-ratio:1;transform:translate(-50%,-50%);background:radial-gradient(circle,rgba(247,153,23,.38) 0%,rgba(247,153,23,.12) 32%,transparent 62%);filter:blur(10px);animation:oc-breathe 7s ease-in-out infinite}
 @keyframes oc-breathe{50%{transform:translate(-50%,-50%) scale(1.14);opacity:.8}}
 .oc .hero .inner{position:relative}
+.oc .herologo{display:inline-block;background:#fff;border-radius:30px;padding:16px 30px;margin-bottom:44px;box-shadow:0 0 0 1px rgba(255,255,255,.25),0 20px 70px rgba(247,153,23,.35)}
+.oc .herologo img{height:clamp(64px,9vw,104px);width:auto;display:block}
 .oc .hero h1{font-size:clamp(46px,9.5vw,128px);font-weight:700;letter-spacing:-.045em;line-height:.98}
 .oc .hero .sub{font-size:clamp(19px,2.6vw,30px);font-weight:500;color:#c7c7cc;margin:26px auto 0;max-width:720px;line-height:1.25}
 .oc .trio{margin-top:56px;display:flex;justify-content:center;gap:clamp(14px,4vw,56px);flex-wrap:wrap;font-size:clamp(15px,1.8vw,21px);font-weight:600;color:#e8e8ed}
@@ -121,7 +123,7 @@
 
 /* solution: sticky stack */
 .oc .steps{display:grid;gap:16px;margin-top:64px;text-align:left}
-.oc .step{display:grid;grid-template-columns:auto 1fr;gap:28px;align-items:center;background:#fff;border-radius:28px;padding:clamp(26px,4vw,46px);box-shadow:0 0 0 1px rgba(0,0,0,.04);position:sticky;top:calc(72px + var(--i)*14px);transform-origin:top center}
+.oc .step{display:grid;grid-template-columns:auto 1fr;gap:28px;align-items:center;background:#fff;border-radius:28px;padding:clamp(26px,4vw,46px);box-shadow:0 0 0 1px rgba(0,0,0,.04);position:sticky;top:calc(88px + var(--i)*14px);transform-origin:top center}
 .oc .step .big{font-size:clamp(44px,7vw,88px);font-weight:700;letter-spacing:-.04em;line-height:1}
 .oc .step p{font-size:clamp(19px,2.4vw,28px);font-weight:600;letter-spacing:-.02em;line-height:1.22}
 @media(max-width:600px){.oc .step{grid-template-columns:1fr;gap:12px}}
@@ -139,14 +141,14 @@
 .oc .cta-sec .wrap{position:relative}
 .oc .cta-sec .lede{color:#f5f5f7;text-shadow:0 1px 18px rgba(0,0,0,.6)}
 .oc .foot{background:var(--bg-2);color:var(--ink-2);font-size:12px;text-align:center;padding:34px 22px 30px}
-.oc .foot img{height:34px;width:auto;display:block;margin:0 auto 14px}
+.oc .foot img{height:56px;width:auto;display:block;margin:0 auto 14px}
 .oc .foot a{color:var(--ink-2);margin:0 10px}.oc .foot a:hover{text-decoration:underline}
 </style>
 
 <div class="oc">
 
   <nav class="nav" aria-label="Primary">
-    <a class="brand" href="/" aria-label="On Cue Home"><img src="https://images.squarespace-cdn.com/content/v1/69d25b37a4854e48eb6451d5/205bea58-7215-4366-9e5f-3cac5996af53/On+Cue+Logo.png?format=500w" alt="On Cue" width="74" height="30"></a>
+    <a class="brand" href="/" aria-label="On Cue Home"><img src="https://images.squarespace-cdn.com/content/v1/69d25b37a4854e48eb6451d5/205bea58-7215-4366-9e5f-3cac5996af53/On+Cue+Logo.png?format=500w" alt="On Cue" width="114" height="46"></a>
     <ul>
       <li><a href="#oc-app">The app</a></li>
       <li><a href="#oc-can">What it does</a></li>
@@ -158,13 +160,14 @@
 
   <header class="hero">
     <div class="inner">
-      <h1 data-r>The ultimate<br><span class="grad">smart home.</span></h1>
-      <p class="sub" data-r style="--d:.12s">Lighting, climate, security, music&nbsp;&amp;&nbsp;TV, water and more — perfectly in sync, no matter the brand.</p>
-      <div class="btns" data-r style="--d:.24s">
+      <div class="herologo" data-r><img src="https://images.squarespace-cdn.com/content/v1/69d25b37a4854e48eb6451d5/205bea58-7215-4366-9e5f-3cac5996af53/On+Cue+Logo.png?format=750w" alt="On Cue Home" width="257" height="104"></div>
+      <h1 data-r style="--d:.1s">The ultimate<br><span class="grad">smart home.</span></h1>
+      <p class="sub" data-r style="--d:.2s">Lighting, climate, security, music&nbsp;&amp;&nbsp;TV, water and more — perfectly in sync, no matter the brand.</p>
+      <div class="btns" data-r style="--d:.3s">
         <a class="btn primary" href="/contact">Free consultation</a>
         <a class="btn ghost" href="#oc-can">See what it can do</a>
       </div>
-      <div class="trio" data-r style="--d:.36s">
+      <div class="trio" data-r style="--d:.4s">
         <span>Powered by Apple</span><span>Designed for you</span><span>Supported by us</span>
       </div>
     </div>
@@ -237,7 +240,7 @@
   </section>
 
   <footer class="foot">
-    <img src="https://images.squarespace-cdn.com/content/v1/69d25b37a4854e48eb6451d5/205bea58-7215-4366-9e5f-3cac5996af53/On+Cue+Logo.png?format=500w" alt="On Cue" width="84" height="34" loading="lazy">
+    <img src="https://images.squarespace-cdn.com/content/v1/69d25b37a4854e48eb6451d5/205bea58-7215-4366-9e5f-3cac5996af53/On+Cue+Logo.png?format=500w" alt="On Cue" width="138" height="56" loading="lazy">
     © On Cue Home <a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="/cookies">Cookies</a>
   </footer>
 </div>
