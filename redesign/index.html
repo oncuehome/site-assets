@@ -140,9 +140,10 @@
 .oc .stat{font-size:clamp(110px,24vw,300px);font-weight:700;letter-spacing:-.06em;line-height:.9}
 .oc .stat small{font-size:.4em;letter-spacing:-.03em}
 .oc .bgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;max-width:860px;margin:48px auto 0}
-.oc .bt{padding:38px 12px;border-radius:22px;background:#fff3e0;box-shadow:0 0 0 1px rgba(247,153,23,.3);display:flex;flex-direction:column;gap:4px;align-items:center}
-.oc .bt b{font-size:clamp(22px,3vw,32px);font-weight:700;letter-spacing:-.03em}
-.oc .bt small{font-size:14px;font-weight:500;color:var(--ink-2)}
+.oc .bt{height:clamp(96px,11vw,128px);border-radius:22px;background:var(--bg-2);box-shadow:0 0 0 1px rgba(0,0,0,.05);display:grid;place-items:center;padding:14px;transition:transform .3s,box-shadow .3s,background .3s}
+.oc .bt img{height:var(--h);width:auto;max-width:82%;display:block;object-fit:contain;transition:transform .3s}
+.oc .bt:hover{background:#fff;transform:translateY(-3px);box-shadow:0 14px 34px rgba(0,0,0,.1)}
+.oc .bt:hover img{transform:scale(1.05)}
 .oc .cats{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;max-width:860px;margin:24px auto 0}
 .oc .cats span{padding:10px 18px;border-radius:980px;background:var(--bg-2);font-weight:600;font-size:16px;box-shadow:0 0 0 1px rgba(0,0,0,.05)}
 .oc .cats span:last-child{background:transparent;box-shadow:none;color:var(--ink-2)}
@@ -150,10 +151,10 @@
 .oc .cats{display:grid;grid-template-columns:1fr 1fr;gap:10px;max-width:420px}
 .oc .cats span{padding:13px 8px;text-align:center;font-size:15px}
 .oc .cats span:nth-last-child(2){grid-column:1/-1}
-.oc .bt{padding:26px 8px}
 .oc .cats span:last-child{grid-column:1/-1;padding:6px 0 0;text-wrap:balance;font-size:16px}
 .oc .note{font-size:clamp(20px,5.4vw,24px);text-wrap:balance;line-height:1.25}}
 .oc .note{margin-top:28px;font-size:clamp(20px,2.4vw,28px);font-weight:600;letter-spacing:-.02em;color:var(--ink-2)}.oc .note a{color:#F79917;font-weight:600;text-decoration:none}.oc .note a:hover{text-decoration:underline}
+.oc .tm{margin-top:34px;font-size:13px;color:#a1a1a6}
 .oc .lede2{margin-top:28px;font-size:clamp(20px,2.4vw,28px);font-weight:600;letter-spacing:-.02em}
 .oc .brands{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:44px}
 .oc .brands span{padding:10px 20px;border-radius:980px;background:var(--bg-2);font-weight:600;font-size:16px;box-shadow:0 0 0 1px rgba(0,0,0,.05)}
@@ -224,9 +225,11 @@
     <div class="wrap center">
       <h2 class="h2" data-r>We make the seemingly impossible, possible.</h2>
       <p class="lede" data-r>Not all smart home products work natively with Apple Home. We bridge that gap, so you can choose the best product for every job — and it all appears, in sync, in your Home app.</p>
-      <div class="bgrid" data-r aria-label="Examples of what we connect"><div class="bt"><b>Ring</b></div><div class="bt"><b>Google</b></div><div class="bt"><b>Shelly</b></div><div class="bt"><b>Anker eufy</b></div></div>
+      <div class="bgrid" data-r aria-label="Examples of brands we connect"><div class="bt"><img src="https://oncuehome.github.io/site-assets/logos/ring.png" alt="Ring" style="--h:48px" width="700" height="448" loading="lazy" decoding="async"></div><div class="bt"><img src="https://oncuehome.github.io/site-assets/logos/google-home.png" alt="Google Home" style="--h:30px" width="667" height="114" loading="lazy" decoding="async"></div><div class="bt"><img src="https://oncuehome.github.io/site-assets/logos/shelly.png" alt="Shelly" style="--h:38px" width="670" height="195" loading="lazy" decoding="async"></div><div class="bt"><img src="https://oncuehome.github.io/site-assets/logos/anker-eufy.png" alt="eufy by Anker" style="--h:62px" width="778" height="550" loading="lazy" decoding="async"></div></div>
+
       <div class="cats" data-r><span>Cameras</span><span>Doorbells</span><span>Gates</span><span>Garage doors</span><span>Irrigation</span><span>Blinds & curtains</span><span>Heating & cooling</span><span>Pool & spa</span><span>Appliances</span><span>Lighting</span><span>Door locks</span><span>TVs & audio</span><span>Alarms & sensors</span><span>thousands of devices across every category</span></div>
       <p class="note" data-r>Not sure yours will work? <a href="/contact">Tell us what you have.</a></p>
+      <p class="tm" data-r>Logos are trademarks of their respective owners.</p>
     </div>
   </section>
 
