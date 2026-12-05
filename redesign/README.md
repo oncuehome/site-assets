@@ -1,6 +1,6 @@
 # On Cue Home – Squarespace redesign
 
-`index.html` is a self-contained, Apple-style redesign of oncuehome.com (dark hero with glow, scroll-reveal animation, interactive capability tiles, sticky-stacking solution cards, count-up stat). All copy comes from the current site. No external libraries or fonts; it uses the SF Pro system font on Apple devices (Inter-like fallback elsewhere).
+`index.html` is a self-contained, Apple-style redesign of oncuehome.com (dark hero with glow, scroll-reveal animation, interactive capability tiles, sticky-stacking solution cards, count-up stat). All copy comes from the current site. No external libraries or fonts; it uses the Inter (your company font, loaded from Google Fonts, falling back to the system font).
 
 ## Publish on Squarespace (7.1)
 

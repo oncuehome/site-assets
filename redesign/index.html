@@ -11,15 +11,17 @@
   (see ../redesign/README.md). Everything is scoped under .oc so it will not
   fight Squarespace's own styles.
 -->
-<style>html,body{margin:0;background:#000}</style>
+<style>html,body{margin:0;background:#fff}</style>
 </head>
 <body>
 <!-- ===================== BEGIN ON CUE BLOCK ===================== -->
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
 <style>
 .oc{
   --orange:#F79917; --orange-2:#ffb54a;
   --ink:#1d1d1f; --ink-2:#6e6e73; --bg:#fff; --bg-2:#f5f5f7; --dark:#000; --dark-2:#161617;
-  font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text","Inter","Helvetica Neue",Arial,sans-serif;
+  font-family:"Inter",-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;
   color:var(--ink); -webkit-font-smoothing:antialiased; text-rendering:optimizeLegibility;
   line-height:1.1; letter-spacing:-.012em; overflow-x:clip;
 }
@@ -47,11 +49,11 @@
 .oc .btn.ghost::after{content:"›";margin-left:6px;font-size:1.3em;line-height:.8}
 
 /* nav */
-.oc .nav{position:sticky;top:0;z-index:50;height:48px;display:flex;align-items:center;justify-content:space-between;padding:0 max(22px,calc((100% - 1080px)/2));background:rgba(22,22,23,.72);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);color:#f5f5f7;font-size:13px}
-.oc .nav .brand{font-weight:600;font-size:15px;letter-spacing:-.01em;display:flex;align-items:center;gap:8px}
-.oc .nav .dot{width:14px;height:14px;border-radius:4px;background:var(--orange);display:inline-block}
+.oc .nav{position:sticky;top:0;z-index:50;height:48px;display:flex;align-items:center;justify-content:space-between;padding:0 max(22px,calc((100% - 1080px)/2));background:rgba(255,255,255,.9);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);color:var(--ink);font-size:13px;box-shadow:0 1px 0 rgba(0,0,0,.08)}
+.oc .nav .brand{display:flex;align-items:center}
+.oc .nav .brand img{height:30px;width:auto;display:block}
 .oc .nav ul{display:flex;gap:28px;list-style:none;margin:0;padding:0}
-.oc .nav ul a{opacity:.8;transition:opacity .2s}.oc .nav ul a:hover{opacity:1}
+.oc .nav ul a{opacity:.72;transition:opacity .2s}.oc .nav ul a:hover{opacity:1}
 .oc .nav .cta{background:var(--orange);color:#1d1d1f;padding:5px 14px;border-radius:980px;font-weight:500}
 @media(max-width:700px){.oc .nav ul{display:none}}
 
@@ -136,14 +138,15 @@
 .oc .cta-sec::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.88) 0%,rgba(0,0,0,.45) 55%,rgba(0,0,0,.72) 100%)}
 .oc .cta-sec .wrap{position:relative}
 .oc .cta-sec .lede{color:#f5f5f7;text-shadow:0 1px 18px rgba(0,0,0,.6)}
-.oc .foot{background:#000;color:#6e6e73;font-size:12px;text-align:center;padding:22px;border-top:1px solid #1d1d1f}
-.oc .foot a{color:#a1a1a6;margin:0 10px}.oc .foot a:hover{text-decoration:underline}
+.oc .foot{background:var(--bg-2);color:var(--ink-2);font-size:12px;text-align:center;padding:34px 22px 30px}
+.oc .foot img{height:34px;width:auto;display:block;margin:0 auto 14px}
+.oc .foot a{color:var(--ink-2);margin:0 10px}.oc .foot a:hover{text-decoration:underline}
 </style>
 
 <div class="oc">
 
   <nav class="nav" aria-label="Primary">
-    <a class="brand" href="/"><span class="dot"></span>On Cue Home</a>
+    <a class="brand" href="/" aria-label="On Cue Home"><img src="https://images.squarespace-cdn.com/content/v1/69d25b37a4854e48eb6451d5/205bea58-7215-4366-9e5f-3cac5996af53/On+Cue+Logo.png?format=500w" alt="On Cue" width="74" height="30"></a>
     <ul>
       <li><a href="#oc-app">The app</a></li>
       <li><a href="#oc-can">What it does</a></li>
@@ -234,6 +237,7 @@
   </section>
 
   <footer class="foot">
+    <img src="https://images.squarespace-cdn.com/content/v1/69d25b37a4854e48eb6451d5/205bea58-7215-4366-9e5f-3cac5996af53/On+Cue+Logo.png?format=500w" alt="On Cue" width="84" height="34" loading="lazy">
     © On Cue Home <a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="/cookies">Cookies</a>
   </footer>
 </div>
