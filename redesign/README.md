@@ -17,5 +17,6 @@ Code Blocks need a Business plan or higher.
 Notes
 - The Contact button links to `/contact`, and Privacy, Terms and Cookies to `/privacy`, `/terms` and `/cookies`; these are the existing pages.
 - Brand orange is `#F79917` (from the apple-touch-icon). Change it once, in `--orange`.
-- Photos and the four Home app screens are loaded from your existing Squarespace image library (`images.squarespace-cdn.com`), so nothing needs uploading. If you delete those files from Squarespace, the page images will break.
-- The phone images have white backgrounds, so they sit on light sections (blend mode `multiply`). Transparent PNGs would let them sit on dark sections too.
+- Photos (house, kitchen) and the logo load from your Squarespace image library (`images.squarespace-cdn.com`). If you delete those files from Squarespace, they will break.
+- The Home app screenshots live in `home-screenshots/` in this repo and load from GitHub Pages (`https://oncuehome.github.io/site-assets/home-screenshots/`), the same place as the iOS icon. They only appear once this branch is merged to `main`. The screenshots are transparent so they work on dark backgrounds.
+- To add or swap a screen: add a `.webp` to `home-screenshots/`, then add it to the `.phones` row and the `IM` and `PH` lists in the script.
