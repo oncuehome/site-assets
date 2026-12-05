@@ -95,11 +95,11 @@
 @keyframes oc-in{from{opacity:0;transform:translateX(14px)}to{opacity:1;transform:none}}
 
 /* phone showcase: swipeable gallery */
-.oc .phones{display:flex;gap:clamp(14px,2vw,26px);overflow-x:auto;width:100vw;margin:64px 0 0 calc(50% - 50vw);scroll-padding-inline:max(22px,calc(50vw - 540px));padding:0 max(22px,calc(50vw - 540px)) 24px;-webkit-overflow-scrolling:touch;scrollbar-width:none;outline:none}
+.oc .phones{display:flex;gap:clamp(14px,2vw,26px);overflow-x:auto;width:100vw;margin:34px 0 0 calc(50% - 50vw);scroll-padding-inline:max(22px,calc(50vw - 540px));padding:30px max(22px,calc(50vw - 540px)) 24px;-webkit-overflow-scrolling:touch;scrollbar-width:none;outline:none}
 .oc .phones::-webkit-scrollbar{display:none}
 .oc .ph{flex:0 0 clamp(210px,24vw,290px);margin:0;text-align:center}
 .oc .ph img{width:100%;height:auto;display:block;filter:drop-shadow(0 24px 40px rgba(0,0,0,.55));transition:transform .5s cubic-bezier(.2,.7,.2,1)}
-.oc .ph:hover img{transform:translateY(-8px)}
+@media(hover:hover){.oc .ph:hover img{transform:translateY(-8px)}}
 .oc .ph figcaption{margin-top:10px;font-size:15px;font-weight:600;color:#a1a1a6}
 .oc .arrows{display:flex;gap:12px;justify-content:center;align-items:center;margin-top:8px}
 .oc .arrow.pp{font-size:15px;letter-spacing:-.1em;padding:0}
