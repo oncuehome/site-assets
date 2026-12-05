@@ -1,0 +1,322 @@
+/* =====================================================================
+   On Cue Home: Custom CSS additions (apple-design review, 2026-10-15)
+
+   WHERE TO PASTE: Squarespace > Website > Website Tools > Custom CSS.
+   Paste this AFTER nothing else; it does not replace the code-injection
+   header/footer snippets in this folder. It overrides them where needed
+   (higher specificity plus !important), so the injected <style> blocks
+   can stay as they are.
+
+   WHAT IT FIXES (see the review for the reasoning):
+   1. Contrast: brand orange #F79917 is only 2.21:1 against white, and
+      white text on it is the same. Orange stays as a FILL with near-black
+      text (8.56:1). Inline orange TEXT is left as the original brand orange.
+   2. Press feedback on tap, visible keyboard focus.
+   3. Tighter tracking on large headings.
+   4. Stronger translucent header, with fallbacks for Reduce Transparency
+      and Increase Contrast.
+   5. Reduce Motion: show content immediately, no fade-ins.
+   6. Footer text large enough to read and tap.
+
+   NOTE: Squarespace's Custom CSS box is processed by LESS, which has its own
+   saturate() colour function. The header blur value is therefore written as
+   ~"blur(20px) saturate(180%)" so LESS passes it through unchanged.
+
+   TEST after pasting: desktop and phone, dark text on orange buttons,
+   macOS or iOS Reduce Motion on and off, and the cookie banner. Remove
+   any block that misbehaves; each block is independent.
+   ===================================================================== */
+
+:root {
+  --oc-orange: #F79917;        /* brand fill (unchanged) */
+  --oc-on-orange: #111111;     /* text on orange fills: 8.56:1 */
+  --oc-orange-text-lg: #C96A00;/* orange text on white, >=24px or bold: 3.79:1 */
+  --oc-orange-text: #B45309;   /* orange text on white, any size: 5.02:1 */
+  --oc-ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+/* ---------------------------------------------------------------------
+   1. Header: "Contact us" as an orange pill with dark text.
+      Press feedback is instant (apple-design: respond on press).
+   --------------------------------------------------------------------- */
+html body .custom-header-bar .custom-header-link-text {
+  color: var(--oc-on-orange) !important;
+  background: var(--oc-orange);
+  padding: 10px 20px;
+  border-radius: 999px;
+  font-weight: 500;
+  line-height: 1.2;
+  opacity: 1 !important;
+  transition: transform 120ms var(--oc-ease-out), filter 120ms ease-out;
+  -webkit-tap-highlight-color: transparent;
+}
+html body .custom-header-bar .custom-header-link-text:hover {
+  color: var(--oc-on-orange) !important;
+  filter: brightness(0.96);
+  opacity: 1 !important;
+}
+html body .custom-header-bar .custom-header-link-text:active {
+  transform: scale(0.97);
+}
+
+/* Header width: on screens wider than the content column, hold the logo and
+   the pill inside a centred 1100px container (the contact page's text column
+   is 1100px), instead of pinning them to the screen corners. Below about
+   1180px wide the normal 40px edge padding applies, so phones are unchanged.
+   Written as an escaped string so Squarespace's LESS leaves max()/calc() alone. */
+html body .custom-header-bar {
+  padding-left:  ~"max(40px, calc((100vw - 1100px) / 2))";
+  padding-right: ~"max(40px, calc((100vw - 1100px) / 2))";
+  /* Logo on the left, "Contact us" on the right, whichever header snippet is
+     pasted into Code Injection (one version groups them on the left). */
+  justify-content: space-between !important;
+}
+
+/* Header material: a little stronger blur, content stays visible beneath. */
+html body .custom-header-bar {
+  background-color: rgba(255, 255, 255, 0.72);
+  -webkit-backdrop-filter: ~"blur(20px) saturate(180%)";
+  backdrop-filter: ~"blur(20px) saturate(180%)";
+}
+@media (prefers-reduced-transparency: reduce) {
+  html body .custom-header-bar {
+    background-color: #ffffff;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}
+@media (prefers-contrast: more) {
+  html body .custom-header-bar {
+    background-color: #ffffff;
+    border-bottom: 1px solid #000000;
+  }
+}
+
+/* ---------------------------------------------------------------------
+   2. (Removed.) Inline orange text, such as "Designed for you." and the
+      links in page copy, keeps the original brand orange #F79917 on
+      purpose. Only buttons and pills were changed to dark-on-orange.
+   --------------------------------------------------------------------- */
+
+/* ---------------------------------------------------------------------
+   3. Cookie banner: dark text on the orange button. "Manage cookies" keeps
+      its original orange.
+   --------------------------------------------------------------------- */
+html body .gdpr-cookie-banner .sqs-cookie-banner-v2-accept,
+html body .gdpr-cookie-banner .sqs-cookie-banner-v2-accept span {
+  color: var(--oc-on-orange) !important;
+}
+html body .gdpr-cookie-banner .sqs-button-element--primary:active,
+html body .gdpr-cookie-banner .sqs-button-element--tertiary:active {
+  transform: scale(0.97);
+  transition: transform 120ms var(--oc-ease-out);
+}
+
+/* ---------------------------------------------------------------------
+   4. Headings: size-specific tracking. Large display text is tighter.
+      Body text is left alone.
+   --------------------------------------------------------------------- */
+html body .sqs-html-content h1,
+html body .sqs-html-content h2 {
+  letter-spacing: -0.02em !important;
+  font-optical-sizing: auto;
+}
+html body .sqs-html-content h3 {
+  letter-spacing: -0.015em !important;
+  font-optical-sizing: auto;
+}
+
+/* ---------------------------------------------------------------------
+   5. Keyboard focus: always visible, brand coloured, never removed.
+   --------------------------------------------------------------------- */
+html body a:focus-visible,
+html body button:focus-visible,
+html body [role="button"]:focus-visible {
+  outline: 3px solid var(--oc-orange-text);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+/* ---------------------------------------------------------------------
+   6. Reduce Motion: show everything at once, no reveal animations.
+      Squarespace hides blocks with .preFade until a scroll reveal adds
+      .fadeIn; this makes content visible with no motion for people who
+      ask for it.
+   --------------------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  html body .preFade,
+  html body .fadeIn {
+    opacity: 1 !important;
+    transform: none !important;
+    animation: none !important;
+    transition: none !important;
+  }
+  html body .custom-header-bar .custom-header-link-text:active {
+    transform: none;
+  }
+}
+
+/* ---------------------------------------------------------------------
+   7. Footer: 13px with real tap targets. Copyright grey raised from
+      #999 (2.85:1) to #666 (5.74:1).
+   --------------------------------------------------------------------- */
+html body .custom-footer-disclaimer {
+  font-size: 13px !important;
+  line-height: 1.55 !important;
+}
+html body .custom-footer-copyright {
+  font-size: 13px !important;
+  color: #666666 !important;
+}
+html body .custom-footer-links {
+  font-size: 13px !important;
+  line-height: 1.55 !important;
+}
+html body .custom-footer-links a {
+  display: inline-block;
+  padding: 8px 0;
+  color: #555555 !important;
+}
+html body .custom-footer-links a:hover {
+  color: var(--oc-orange) !important; /* brand orange, as before */
+}
+html body .custom-footer-links .sep {
+  margin: 0 12px;
+}
+
+/* ---------------------------------------------------------------------
+   8. Contact page. The Submit button is white on orange (2.21:1): dark text
+      instead, with press feedback. Links in page copy keep brand orange.
+   --------------------------------------------------------------------- */
+html body form input[type="submit"] {
+  color: var(--oc-on-orange) !important;
+  /* Pill button sized to sit with the form: 15px Inter 500, uppercase, about
+     48px tall (the form fields are 47px, and 44px is the minimum tap size).
+     The theme padding made it 78px; the cookie banner's Accept all button
+     (12px, 39px) looked too small here. For a different size change the
+     padding and font size together. */
+  padding: 14px 28px !important;
+  font-size: 15px !important;
+  font-weight: 500 !important;
+  letter-spacing: -0.15px !important;
+  line-height: 20px !important;
+  transition: transform 120ms var(--oc-ease-out), filter 120ms ease-out;
+}
+html body form input[type="submit"]:hover {
+  filter: brightness(0.96);
+}
+html body form input[type="submit"]:active {
+  transform: scale(0.98);
+}
+@media (prefers-reduced-motion: reduce) {
+  html body form input[type="submit"]:active {
+    transform: none;
+  }
+}
+
+/* ---------------------------------------------------------------------
+   10. Cookie banner buttons: equal prominence and readable text.
+       "Reject all" and "Accept all" are the same filled orange pill with dark
+       text, so refusing is as easy to see as accepting (UK guidance asks for
+       this). "Manage cookies" is an outlined pill with dark text. All three
+       are the same height. To make Reject less strong again, give the
+       .sqs-cookie-banner-v2-deny rules a transparent background instead.
+       The extra selectors are needed because Squarespace's "secondary" button
+       style otherwise overrides the fill.
+   --------------------------------------------------------------------- */
+html body .gdpr-cookie-banner .sqs-cookie-banner-v2-accept,
+html body .gdpr-cookie-banner .sqs-cookie-banner-v2-deny,
+html body .gdpr-cookie-banner .manage.sqs-button-element--tertiary {
+  border-width: 2px !important;
+  border-style: solid !important;
+  border-radius: 300px !important;
+  padding: 9px 13px !important;
+  box-sizing: border-box;
+}
+html body .gdpr-cookie-banner .sqs-cookie-banner-v2-accept,
+html body .gdpr-cookie-banner .sqs-button-element--secondary.sqs-cookie-banner-v2-deny,
+html body .gdpr-cookie-banner .sqs-button-element--secondary.sqs-cookie-banner-v2-deny:hover,
+html body .gdpr-cookie-banner .sqs-button-element--secondary.sqs-cookie-banner-v2-deny:focus {
+  background: var(--oc-orange) !important;
+  background-color: var(--oc-orange) !important;
+  background-image: none !important;
+  border-color: var(--oc-orange) !important;
+}
+html body .gdpr-cookie-banner .sqs-button-element--secondary.sqs-cookie-banner-v2-deny::before,
+html body .gdpr-cookie-banner .sqs-button-element--secondary.sqs-cookie-banner-v2-deny::after {
+  display: none !important;
+}
+html body .gdpr-cookie-banner .manage.sqs-button-element--tertiary {
+  background: transparent !important;
+  border-color: var(--oc-orange) !important;
+}
+html body .gdpr-cookie-banner .sqs-cookie-banner-v2-accept span,
+html body .gdpr-cookie-banner .sqs-cookie-banner-v2-deny span,
+html body .gdpr-cookie-banner .manage.sqs-button-element--tertiary span {
+  color: var(--oc-on-orange) !important;
+}
+
+/* ---------------------------------------------------------------------
+   9. First screen appears at once. Squarespace holds blocks at opacity 0
+      until its scroll reveal fires, and on a phone the hero (logo and
+      "The ultimate smart home") stayed invisible until the page was scrolled.
+      This shows the FIRST section immediately; later sections still reveal
+      as you scroll. Tested on the live page: hero went from 0 to 1 at once.
+   --------------------------------------------------------------------- */
+html body .page-section:first-of-type .preFade,
+html body .page-section:first-of-type .fadeIn {
+  opacity: 1 !important;
+  transform: none !important;
+  animation: none !important;
+  transition: none !important;
+}
+
+/* ---------------------------------------------------------------------
+   11. Cookie banner redesign (2026-12): a rounded floating card in the
+       site's style (Inter, soft shadow, generous padding), with the three
+       buttons from section 10 unchanged. Only appearance is touched; the
+       accept / reject / manage behaviour stays Squarespace's own.
+       NOT yet tested against the live banner: check it once on desktop and
+       phone after pasting, and remove this block if anything misbehaves.
+   --------------------------------------------------------------------- */
+html body .gdpr-cookie-banner,
+html body .sqs-cookie-banner-v2 {
+  font-family: "Inter", var(--body-font-font-family), -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif !important;
+  background: rgba(255, 255, 255, 0.92) !important;
+  -webkit-backdrop-filter: ~"blur(20px) saturate(180%)";
+  backdrop-filter: ~"blur(20px) saturate(180%)";
+  border: 1px solid rgba(0, 0, 0, 0.06) !important;
+  border-radius: 24px !important;
+  box-shadow: 0 24px 70px rgba(0, 0, 0, 0.18) !important;
+  padding: 22px 24px !important;
+}
+html body .gdpr-cookie-banner,
+html body .gdpr-cookie-banner p,
+html body .gdpr-cookie-banner span,
+html body .gdpr-cookie-banner a {
+  color: #1d1d1f;
+  font-size: 14px;
+  line-height: 1.45;
+  letter-spacing: -0.01em;
+}
+html body .gdpr-cookie-banner a {
+  color: var(--oc-orange-text) !important;
+  font-weight: 600;
+  text-decoration: none !important;
+}
+html body .gdpr-cookie-banner a:hover { text-decoration: underline !important; }
+@media (max-width: 640px) {
+  html body .gdpr-cookie-banner,
+  html body .sqs-cookie-banner-v2 {
+    border-radius: 20px !important;
+    padding: 18px !important;
+  }
+}
+@media (prefers-reduced-transparency: reduce) {
+  html body .gdpr-cookie-banner,
+  html body .sqs-cookie-banner-v2 {
+    background: #ffffff !important;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}
