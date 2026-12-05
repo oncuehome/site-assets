@@ -1,0 +1,170 @@
+<!-- Home screen icon for iOS ("Add to Home Screen"). Squarespace only declares
+     a small favicon.ico, and /apple-touch-icon.png returns 403, so iOS has no
+     icon to use. Squarespace's image network also converts uploaded PNGs to
+     WebP for browsers that accept it, which iOS may not accept for home screen
+     icons. So the 180x180 opaque PNG is served by GitHub Pages instead, from the
+     public repo oncuehome/site-assets, which returns the PNG unchanged.
+     iOS caches icons hard: after publishing, clear Safari's website data
+     (Settings > Apps > Safari), remove any old home-screen shortcut and add the
+     page again. -->
+<link rel="apple-touch-icon" sizes="180x180" href="https://oncuehome.github.io/site-assets/apple-touch-icon.png">
+
+<style>
+  /* ==========================================
+     1. CUSTOM HEADER STYLES
+     ========================================== */
+
+  /* Hide standard desktop and mobile navigation menus */
+  .header-nav, .burger-box, .mobile-nav-toggle, .header-actions {
+    display: none !important;
+  }
+
+  /* Fixed full-width header bar creating a background shield on scroll */
+  .custom-header-bar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 70px; /* Adjust total header height here */
+    z-index: 99999;
+    display: flex;
+    justify-content: space-between; /* Pushes logo to left and text to right */
+    align-items: center;
+    box-sizing: border-box;
+    padding: 0 40px; /* Uniform horizontal distance from screen edges */
+
+    /* Elegant background shield that blends with your site layout */
+    background-color: rgba(255, 255, 255, 0.75);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+  }
+
+  /* Left-aligned Icon Container */
+  .custom-header-icon-link {
+    display: flex;
+    align-items: center;
+    height: 100%;
+    pointer-events: auto; /* Re-enables clicking on the logo */
+  }
+
+  /* Scales your custom logo image dynamically relative to the header bar height */
+  .custom-header-icon-img {
+    height: 46px; /* Scaled down slightly from 70px for dynamic vertical padding */
+    width: auto;  /* Maintains aspect ratio */
+    display: block;
+  }
+
+  /* Text-only link utilizing Paragraph 2 properties */
+  .custom-header-link-text {
+    color: #F79917 !important;
+    text-decoration: none !important;
+    text-align: right;
+    pointer-events: auto; /* Re-enables clicking on the link itself */
+    cursor: pointer;
+
+    /* Inherit global Paragraph 2 font properties from Squarespace */
+    font-family: var(--body-font-font-family), inherit;
+    font-weight: var(--body-font-font-weight), normal;
+    font-style: var(--body-font-font-style), normal;
+    letter-spacing: var(--body-font-letter-spacing), normal;
+    text-transform: var(--body-font-text-transform), none;
+    line-height: var(--body-font-line-height), normal;
+
+    transition: opacity 0.2s ease-in-out;
+  }
+
+
+  /* Section links between the logo and the Contact pill (wide screens only). */
+  .custom-header-nav {
+    display: flex;
+    gap: 28px;
+    margin: 0 auto;
+    pointer-events: auto;
+  }
+  .custom-header-nav a {
+    color: #6e6e73 !important;
+    text-decoration: none !important;
+    font-family: var(--body-font-font-family), inherit;
+    font-size: 15px;
+    transition: color 0.2s ease-in-out;
+  }
+  .custom-header-nav a:hover { color: #1d1d1f !important; }
+  @media (max-width: 900px) { .custom-header-nav { display: none; } }
+
+  /* Text Hover Styling */
+  .custom-header-link-text:hover {
+    text-decoration: none !important;
+    color: #F79917 !important;
+    opacity: 0.7;
+  }
+
+  /* ==========================================
+     2. CUSTOM FOOTER STYLES
+     ========================================== */
+
+  .custom-page-footer {
+    width: 100%;
+    box-sizing: border-box;
+    /* same side edges as the header pill: centred 1100px column, 40px minimum */
+    padding: 40px max(40px, calc((100vw - 1100px) / 2));
+    background-color: #FFFFFF; /* Adjust if your page background is a different color */
+    text-align: center;
+  }
+
+  .custom-footer-disclaimer {
+    max-width: none; /* full width, same 40px edges as the header */
+    margin: 0;
+    text-align: left;
+    color: #666666 !important; /* Muted grey text */
+
+    /* Small legal font variant inheriting layout rules */
+    font-family: var(--body-font-font-family), inherit;
+    font-size: 11px !important;
+    line-height: 1.6 !important;
+    font-weight: var(--body-font-font-weight), normal;
+    letter-spacing: var(--body-font-letter-spacing), normal;
+  }
+
+  /* Apple-style legal row: divider, copyright, then a left-aligned
+     row of policy links separated by "|" — sits below the existing
+     trademark disclaimer, sharing its max-width so both blocks line
+     up on the same left edge. */
+  .custom-footer-legal-row {
+    max-width: none;
+    margin: 20px 0 0;
+    padding-top: 16px;
+    border-top: 1px solid rgba(0, 0, 0, 0.08);
+    text-align: left;
+  }
+
+  .custom-footer-copyright {
+    color: #999999 !important;
+    font-size: 11px !important;
+    line-height: 1.6 !important;
+    margin: 0 0 6px;
+    font-family: var(--body-font-font-family), inherit;
+  }
+
+  .custom-footer-links {
+    margin: 0;
+    font-size: 11px !important;
+    line-height: 1.6 !important;
+    font-family: var(--body-font-font-family), inherit;
+  }
+
+  .custom-footer-links a {
+    color: #666666 !important;
+    text-decoration: none !important;
+  }
+
+  .custom-footer-links a:hover {
+    color: #F79917 !important;
+  }
+
+  .custom-footer-links .sep {
+    color: #cccccc;
+    margin: 0 8px;
+    display: inline-block;
+  }
+</style>

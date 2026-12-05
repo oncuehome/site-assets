@@ -1,0 +1,88 @@
+<script>
+  document.addEventListener("DOMContentLoaded", function() {
+    const siteWrapper = document.querySelector('#siteWrapper') || document.body;
+    if (!siteWrapper) return;
+
+    /* ==========================================
+       1. GENERATE BUILD FOR CUSTOM HEADER WITH LOGO
+       ========================================== */
+    const headerBar = document.createElement('div');
+    headerBar.className = 'custom-header-bar';
+
+    // Left-aligned Icon/Logo Link
+    const iconLink = document.createElement('a');
+    iconLink.href = '/';
+    iconLink.className = 'custom-header-icon-link';
+
+    const iconImg = document.createElement('img');
+    iconImg.src = 'https://images.squarespace-cdn.com/content/69d25b37a4854e48eb6451d5/3e594124-390f-4e44-9046-89e43f2859a3/On+Cue+Icon.png?content-type=image%2Fpng';
+    iconImg.alt = 'On Cue Logo';
+    iconImg.className = 'custom-header-icon-img';
+
+    iconLink.appendChild(iconImg);
+    headerBar.appendChild(iconLink);
+
+    // Section links, shown on wider screens only (hidden on phones by CSS).
+    // On inner pages they go back to the home page sections.
+    const navList = document.createElement('nav');
+    navList.className = 'custom-header-nav';
+    navList.setAttribute('aria-label', 'Primary');
+    [['The app','/#oc-app'],['What it does','/#oc-can'],['Why it works','/#oc-why'],['Why On Cue','/#oc-us']].forEach(function(l){
+      const a = document.createElement('a');
+      a.href = l[1];
+      a.textContent = l[0];
+      navList.appendChild(a);
+    });
+    headerBar.appendChild(navList);
+
+    // Right-aligned "Contact us" link — Contact is its own page
+    // (/contact), so this is just a plain link, no anchor-scroll needed.
+    const customLink = document.createElement('a');
+    customLink.href = '/contact';
+    customLink.className = 'custom-header-link-text';
+    customLink.textContent = 'Contact us';
+
+    headerBar.appendChild(customLink);
+    siteWrapper.appendChild(headerBar);
+
+    /* ==========================================
+       2. GENERATE BUILD FOR CUSTOM FOOTER
+       ========================================== */
+    const footerContainer = document.createElement('div');
+    footerContainer.className = 'custom-page-footer';
+
+    // The trademark and image-use wording now lives on the Terms of Use page
+    // (section "Trademarks and image use"), so the footer stays short.
+
+    // Apple-style legal row — copyright + pipe-separated policy links.
+    // Update the three hrefs below once the actual policy pages exist
+    // (see the Privacy Policy / Cookie Policy / Terms of Use drafts).
+    const legalRow = document.createElement('div');
+    legalRow.className = 'custom-footer-legal-row';
+
+    const copyright = document.createElement('p');
+    copyright.className = 'custom-footer-copyright';
+    copyright.textContent = 'Copyright © ' + new Date().getFullYear() + ' On Cue Home Ltd. All rights reserved.';
+
+    const linksRow = document.createElement('p');
+    linksRow.className = 'custom-footer-links';
+    linksRow.innerHTML =
+      '<a href="/privacy">Privacy Policy</a>' +
+      '<span class="sep">|</span>' +
+      '<a href="/cookies">Cookie Policy</a>' +
+      '<span class="sep">|</span>' +
+      '<a href="/terms">Terms of Use</a>';
+
+    legalRow.appendChild(copyright);
+    legalRow.appendChild(linksRow);
+    footerContainer.appendChild(legalRow);
+
+    // Squarespace already renders a real (currently empty)
+    // <footer id="footer-sections"> — appending into that, rather than
+    // as a sibling after it, makes this genuinely part of the page's
+    // footer landmark instead of a separate block that just visually
+    // sits below it.
+    const footerLandmark = document.querySelector('#footer-sections') || siteWrapper;
+    footerLandmark.appendChild(footerContainer);
+  });
+</script>
