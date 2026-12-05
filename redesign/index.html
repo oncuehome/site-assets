@@ -75,13 +75,16 @@
 @media(prefers-reduced-motion:reduce){.oc [data-r]{opacity:1;transform:none;transition:none}.oc .hero::before{animation:none}}
 
 /* capabilities */
-.oc .tiles{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin:56px auto 0;max-width:1080px}
-@media(max-width:820px){.oc .tiles{grid-template-columns:repeat(2,1fr)}}
-.oc .tile{appearance:none;font:inherit;color:inherit;background:#fff;border:0;border-radius:22px;padding:22px 18px 20px;text-align:left;cursor:pointer;display:flex;flex-direction:column;gap:30px;min-height:130px;box-shadow:0 0 0 1px rgba(0,0,0,.04);transition:transform .35s cubic-bezier(.2,.7,.2,1),box-shadow .35s,background .35s,color .35s}
-.oc .tile:hover{transform:translateY(-4px);box-shadow:0 14px 34px rgba(0,0,0,.1)}
+.oc .tiles{--tw:clamp(150px,18vw,190px);position:relative;display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;width:100vw;margin:42px 0 0 calc(50% - 50vw);padding:16px calc(50vw - var(--tw)/2) 22px;scrollbar-width:none;-webkit-overflow-scrolling:touch;-webkit-mask-image:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent);mask-image:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent);cursor:grab}
+.oc .tiles.drag{cursor:grabbing;scroll-snap-type:none;user-select:none}
+.oc .tiles::-webkit-scrollbar{display:none}
+.oc .tarrows{display:flex;gap:12px;justify-content:center;margin-bottom:8px}
+.oc .tarrows .arrow:disabled{opacity:.35;cursor:default;transform:none}
+.oc .tile{flex:0 0 var(--tw);scroll-snap-align:center;appearance:none;font:inherit;color:inherit;background:#fff;border:0;border-radius:22px;padding:22px 18px 20px;text-align:left;cursor:pointer;display:flex;flex-direction:column;gap:30px;min-height:130px;box-shadow:0 0 0 1px rgba(0,0,0,.04);transform:translateY(var(--y,0)) scale(var(--s,1));opacity:var(--o,1);transition:transform .14s linear,opacity .14s linear,box-shadow .35s,background .35s,color .35s}
+@media(hover:hover){.oc .tile:hover{--y:-4px;box-shadow:0 14px 34px rgba(0,0,0,.1)}}
 .oc .tile svg{width:30px;height:30px;stroke:var(--orange);fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;transition:stroke .3s}
 .oc .tile b{font-size:17px;font-weight:600;letter-spacing:-.01em}
-.oc .tile[aria-selected="true"]{background:var(--ink);color:#fff;transform:translateY(-4px);box-shadow:0 18px 40px rgba(0,0,0,.22)}
+.oc .tile[aria-selected="true"]{background:var(--ink);color:#fff;--y:-4px;box-shadow:0 18px 40px rgba(0,0,0,.22)}
 .oc .tile[aria-selected="true"] svg{stroke:var(--orange-2)}
 .oc .panel{text-align:left;max-width:1080px;margin:14px auto 0;background:#fff;border-radius:28px;padding:clamp(28px,5vw,64px);display:grid;grid-template-columns:1fr 1.25fr minmax(0,230px);gap:clamp(24px,5vw,64px);align-items:start;min-height:360px;box-shadow:0 0 0 1px rgba(0,0,0,.04)}
 @media(max-width:820px){.oc .panel{grid-template-columns:1fr}.oc .panel .shot{max-width:220px;margin:0 auto}}
@@ -105,6 +108,11 @@
 .oc .arrow.pp{font-size:15px;letter-spacing:-.1em;padding:0}
 .oc .arrow{width:44px;height:44px;border-radius:50%;border:0;background:#1d1d1f;color:#f5f5f7;font:inherit;font-size:26px;line-height:1;cursor:pointer;display:grid;place-items:center;padding:0 0 3px;transition:background .25s,transform .25s}
 .oc .arrow:hover{background:#333336;transform:scale(1.06)}
+.oc .split{display:grid;grid-template-columns:1fr minmax(0,500px);gap:clamp(32px,6vw,80px);align-items:center;text-align:left}
+.oc .split .lede{margin-left:0;margin-right:0}
+.oc .btns.left{justify-content:flex-start}
+.oc .photo.sq{aspect-ratio:1/1;margin:0;max-width:none}
+@media(max-width:820px){.oc .split{grid-template-columns:1fr;text-align:center}.oc .split .lede{margin-left:auto;margin-right:auto}.oc .btns.left{justify-content:center}.oc .photo.sq{max-width:460px;margin:0 auto}}
 .oc .photo{position:relative;border-radius:28px;overflow:hidden;margin:56px auto 0;max-width:1080px;aspect-ratio:16/9;background:#ddd}
 .oc .photo img{width:100%;height:100%;object-fit:cover;display:block;transform:scale(1.08);transition:transform 1.6s cubic-bezier(.2,.7,.2,1)}
 .oc .photo.in img{transform:scale(1)}
@@ -182,7 +190,8 @@
       <p class="eyebrow" data-r>What On Cue can do</p>
       <h2 class="h2" data-r>Every part of your home.<br>Your way.</h2>
       <p class="lede" data-r>Choose a tile to see how it works. Use your iPhone, iPad, Apple Watch, Mac, voice, car or the switch on the wall — whatever suits the moment.</p>
-      <div class="tiles" role="tablist" aria-label="Home capabilities" id="oc-tiles" data-r></div>
+      <div class="tiles" role="tablist" aria-label="Home capabilities" id="oc-tiles"></div>
+      <div class="tarrows"><button class="arrow" id="oc-tprev" aria-label="Previous">‹</button><button class="arrow" id="oc-tnext" aria-label="Next">›</button></div>
       <div class="panel" id="oc-panel" role="tabpanel" aria-live="polite" data-r></div>
     </div>
   </section>
@@ -215,11 +224,14 @@
   </section>
 
   <section class="grey" id="oc-design">
-    <div class="wrap center">
-      <p class="eyebrow" data-r>Designed for you</p>
-      <h2 class="h2" data-r>Every home is different.</h2>
-      <p class="lede" data-r>We design the system around the way you live, then look after it.</p>
-      <figure class="photo" data-r><img src="https://oncuehome.github.io/site-assets/photos/house-street.jpg" alt="A modern coastal house at sunset" width="1182" height="665" loading="lazy" decoding="async"></figure>
+    <div class="wrap split">
+      <div class="splittext">
+        <p class="eyebrow" data-r>Designed for you</p>
+        <h2 class="h2" data-r>Every home is different.</h2>
+        <p class="lede" data-r>We design the system around the way you live, then look after it.</p>
+        <div class="btns left" data-r><a class="btn primary" href="/contact">Free consultation</a></div>
+      </div>
+      <figure class="photo sq" data-r><img src="https://oncuehome.github.io/site-assets/photos/house-front.jpg" alt="A modern house with a glass balcony and gabled roof" width="886" height="886" loading="lazy" decoding="async"></figure>
     </div>
   </section>
 
@@ -279,22 +291,72 @@
    ['Appliances','Know before you walk in.',['See if the washing machine or dryer is still running in the Home app, from anywhere.','See if the dishwasher is still running in the Home app, from anywhere.','Run a scene – “Good Morning” starts the coffee machine, ready when you come down.','Ask Siri on any Apple device: “Siri, turn on the coffee machine.”','Turn appliances on or off in the Home app, from anywhere.']]
   ];
   var tiles=root.querySelector('#oc-tiles'), panel=root.querySelector('#oc-panel');
+  var cur=-1,lockUntil=0,tprev=root.querySelector('#oc-tprev'),tnext=root.querySelector('#oc-tnext');
   function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;')}
   function show(i){
-    var d=D[i];
+    var d=D[i];cur=i;
     [].forEach.call(tiles.children,function(t,k){t.setAttribute('aria-selected',k===i);t.tabIndex=k===i?0:-1});
+    tprev.disabled=i===0;tnext.disabled=i===D.length-1;
     panel.innerHTML='<div><h3>'+esc(d[0])+'</h3><p class="tag">'+esc(d[1])+'</p></div><ul>'+
       d[2].map(function(x,k){return '<li style="animation-delay:'+(k*60)+'ms">'+esc(x)+'</li>'}).join('')+'</ul>'+
       '<div class="shot"><img src="'+B+IM[PH[d[0]]]+'" alt="On Cue Home app: '+esc(d[0])+'" width="640" height="1320"></div>';
   }
+  function center(i,smooth){
+    var t=tiles.children[i];lockUntil=performance.now()+800;
+    tiles.scrollTo({left:t.offsetLeft+t.offsetWidth/2-tiles.clientWidth/2,behavior:smooth?'smooth':'auto'});
+  }
+  function go(i){i=Math.max(0,Math.min(D.length-1,i));show(i);center(i,true)}
   D.forEach(function(d,i){
     var b=document.createElement('button'); b.className='tile'; b.setAttribute('role','tab');
     b.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true">'+I[d[0]]+'</svg><b>'+esc(d[0])+'</b>';
-    b.onclick=function(){show(i)};
-    b.onkeydown=function(e){var n=e.key==='ArrowRight'?i+1:e.key==='ArrowLeft'?i-1:null;if(n!==null){n=(n+D.length)%D.length;show(n);tiles.children[n].focus()}};
+    b.onclick=function(){go(i)};
+    b.onkeydown=function(e){var n=e.key==='ArrowRight'?i+1:e.key==='ArrowLeft'?i-1:null;if(n!==null){e.preventDefault();go(n);tiles.children[Math.max(0,Math.min(D.length-1,n))].focus({preventScroll:true})}};
     tiles.appendChild(b);
   });
-  show(0);
+  tprev.onclick=function(){go(cur-1)};tnext.onclick=function(){go(cur+1)};
+  var settle;
+  tiles.addEventListener('scroll',function(){
+    clearTimeout(settle);
+    settle=setTimeout(function(){
+      if(performance.now()<lockUntil)return;
+      var mid=tiles.scrollLeft+tiles.clientWidth/2,best=0,bd=1e9;
+      [].forEach.call(tiles.children,function(t,k){var dd=Math.abs(t.offsetLeft+t.offsetWidth/2-mid);if(dd<bd){bd=dd;best=k}});
+      if(best!==cur)show(best);
+    },120);
+  },{passive:true});
+  var fx=function(){
+    var mid=tiles.scrollLeft+tiles.clientWidth/2,unit=tiles.children[0].offsetWidth+12;
+    [].forEach.call(tiles.children,function(t){
+      var d=Math.abs(t.offsetLeft+t.offsetWidth/2-mid)/unit;
+      t.style.setProperty('--s',(1.04-Math.min(d,2.5)*0.055).toFixed(3));
+      t.style.setProperty('--o',(1-Math.min(d,3)*0.12).toFixed(3));
+    });
+  },fxTick=false;
+  tiles.addEventListener('scroll',function(){if(!fxTick){fxTick=true;requestAnimationFrame(function(){fxTick=false;fx()})}},{passive:true});
+  addEventListener('resize',fx);
+  // mouse drag to scroll (touch already scrolls natively)
+  var dragX=null,dragL=0,moved=false;
+  tiles.addEventListener('pointerdown',function(e){if(e.pointerType!=='mouse')return;dragX=e.clientX;dragL=tiles.scrollLeft;moved=false});
+  addEventListener('pointermove',function(e){if(dragX===null)return;var dx=e.clientX-dragX;if(Math.abs(dx)>4){moved=true;tiles.classList.add('drag')}if(moved)tiles.scrollLeft=dragL-dx});
+  addEventListener('pointerup',function(){
+    if(dragX===null)return;dragX=null;
+    if(moved){tiles.classList.remove('drag');
+      var mid=tiles.scrollLeft+tiles.clientWidth/2,best=0,bd=1e9;
+      [].forEach.call(tiles.children,function(t,k){var dd=Math.abs(t.offsetLeft+t.offsetWidth/2-mid);if(dd<bd){bd=dd;best=k}});
+      go(best);
+    }
+  });
+  tiles.addEventListener('click',function(e){if(moved){e.stopPropagation();e.preventDefault();moved=false}},true);
+  show(0);fx();
+  // one-time nudge so people see the row scrolls
+  if('IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion:reduce)').matches){
+    var nudged=false;
+    new IntersectionObserver(function(es,o){
+      if(es[0].isIntersecting&&!nudged){nudged=true;o.disconnect();
+        setTimeout(function(){if(cur!==0||tiles.scrollLeft>2)return;lockUntil=performance.now()+1500;tiles.scrollTo({left:70,behavior:'smooth'});
+          setTimeout(function(){if(tiles.scrollLeft<=80){lockUntil=performance.now()+900;tiles.scrollTo({left:0,behavior:'smooth'})}},650)},500)}
+    },{threshold:.6}).observe(tiles);
+  }
 
   // scroll reveal
   var els=root.querySelectorAll('[data-r]');
