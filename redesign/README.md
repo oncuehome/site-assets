@@ -22,3 +22,10 @@ Notes
 - `home-screenshots/` holds web-sized (640px wide, about 80 KB) copies of the full-size `oncue_*.png` originals in the repo root. Use the small ones on the page; the originals are about 2.5 MB each.
 - Four screens with people's names (Kristi's Office, Peter's Office, Sam's Bedroom, Sam's Office) are not used on the page.
 - To add or swap a screen: add a `.webp` to `home-screenshots/`, then add a `<figure class="ph">` to the gallery and, for a tile, an entry in the `IM` and `PH` lists in the script.
+
+## Other pages
+
+Each inner page is a pair of Code Blocks with your existing Squarespace content between them. Preview files (`contact.html`, `legal.html`) show the result in a browser.
+
+- **Contact** (`/contact`): put `contact-top.html` in a Code Block at the top of the page, keep your existing Squarespace Form Block under it, then put `contact-bottom.html` in a Code Block below the form.
+- **Privacy / Terms / Cookies**: put `privacy-top.html`, `terms-top.html` or `cookies-top.html` in a Code Block above the existing text block, then `legal-bottom.html` below it. The legal wording itself is never rewritten here, so it stays exactly as published.
