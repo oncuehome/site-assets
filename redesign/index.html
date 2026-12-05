@@ -136,6 +136,14 @@
 /* why */
 .oc .stat{font-size:clamp(110px,24vw,300px);font-weight:700;letter-spacing:-.06em;line-height:.9}
 .oc .stat small{font-size:.4em;letter-spacing:-.03em}
+.oc .mq{overflow:hidden;margin-top:48px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent);mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent)}
+.oc .mq-t{display:flex;gap:12px;width:max-content;animation:ocmq 55s linear infinite}
+.oc .mq:hover .mq-t{animation-play-state:paused}
+.oc .mq-t span{padding:12px 22px;border-radius:980px;background:var(--bg-2);font-weight:600;font-size:17px;white-space:nowrap;box-shadow:0 0 0 1px rgba(0,0,0,.05)}
+.oc .mq-t span:nth-child(-n+4),.oc .mq-t span:nth-child(n+16):nth-child(-n+19){background:#fff3e0;box-shadow:0 0 0 1px rgba(247,153,23,.35)}
+.oc .lede2{margin-top:28px;font-size:clamp(20px,2.4vw,28px);font-weight:600;letter-spacing:-.02em}
+@keyframes ocmq{to{transform:translateX(-50%)}}
+@media(prefers-reduced-motion:reduce){.oc .mq-t{animation:none;flex-wrap:wrap;width:auto;justify-content:center}.oc .mq-t span:nth-child(n+16){display:none}}
 .oc .brands{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:44px}
 .oc .brands span{padding:10px 20px;border-radius:980px;background:var(--bg-2);font-weight:600;font-size:16px;box-shadow:0 0 0 1px rgba(0,0,0,.05)}
 .oc .brands span.more{background:transparent;color:var(--ink-2);box-shadow:none}
@@ -164,7 +172,7 @@
   <header class="hero">
     <div class="inner">
       <h1 data-r>The ultimate<br><span class="grad">smart home.</span></h1>
-      <p class="sub" data-r style="--d:.12s">Lights, climate, security, TV, music, water and more — perfectly in sync, no matter the brand.</p>
+      <p class="sub" data-r style="--d:.12s">Seamless, effortless and perfectly in sync — with every brand, not just the ones Apple supports.</p>
       <div class="btns" data-r style="--d:.24s">
         <a class="btn primary" href="/contact">Free consultation</a>
         <a class="btn ghost" href="#oc-can">See what it can do</a>
@@ -179,7 +187,7 @@
     <div class="wrap center">
       <p class="eyebrow" data-r>One home, one app</p>
       <h2 class="h2" data-r>Every device.<br><span class="grad">One Home app.</span></h2>
-      <p class="lede" data-r>Lights, locks, cameras, climate, TV, music and more, together on the iPhone you already own — set up and supported by On Cue.</p>
+      <p class="lede" data-r>One app, on the iPhone you already own. No extra hubs, no juggling apps — we set it up and look after it.</p>
     </div>
     <div class="phones" id="oc-phones" tabindex="0" aria-label="Home app screens, scroll sideways"><figure class="ph"><img src="https://oncuehome.github.io/site-assets/home-screenshots/entryway.webp" alt="On Cue Home app: Entryway" width="640" height="1320" loading="lazy" decoding="async"><figcaption>Entryway</figcaption></figure><figure class="ph"><img src="https://oncuehome.github.io/site-assets/home-screenshots/garden.webp" alt="On Cue Home app: Garden" width="640" height="1320" loading="lazy" decoding="async"><figcaption>Garden</figcaption></figure><figure class="ph"><img src="https://oncuehome.github.io/site-assets/home-screenshots/kitchen.webp" alt="On Cue Home app: Kitchen" width="640" height="1320" loading="lazy" decoding="async"><figcaption>Kitchen</figcaption></figure><figure class="ph"><img src="https://oncuehome.github.io/site-assets/home-screenshots/living.webp" alt="On Cue Home app: Living" width="640" height="1320" loading="lazy" decoding="async"><figcaption>Living</figcaption></figure><figure class="ph"><img src="https://oncuehome.github.io/site-assets/home-screenshots/family-room.webp" alt="On Cue Home app: Family Room" width="640" height="1320" loading="lazy" decoding="async"><figcaption>Family Room</figcaption></figure><figure class="ph"><img src="https://oncuehome.github.io/site-assets/home-screenshots/staircase.webp" alt="On Cue Home app: Staircase" width="640" height="1320" loading="lazy" decoding="async"><figcaption>Staircase</figcaption></figure><figure class="ph"><img src="https://oncuehome.github.io/site-assets/home-screenshots/master.webp" alt="On Cue Home app: Master" width="640" height="1320" loading="lazy" decoding="async"><figcaption>Master</figcaption></figure><figure class="ph"><img src="https://oncuehome.github.io/site-assets/home-screenshots/main-bathroom.webp" alt="On Cue Home app: Main Bathroom" width="640" height="1320" loading="lazy" decoding="async"><figcaption>Main Bathroom</figcaption></figure></div>
     <div class="arrows"><button class="arrow" id="oc-prev" aria-label="Previous screens">‹</button><button class="arrow pp" id="oc-pp" aria-label="Pause automatic scrolling">❚❚</button><button class="arrow" id="oc-next" aria-label="Next screens">›</button></div>
@@ -199,8 +207,9 @@
   <section id="oc-connect">
     <div class="wrap center">
       <h2 class="h2" data-r>We make the seemingly impossible, possible.</h2>
-      <p class="lede" data-r>We connect native and non-native accessories into your Apple Home — thousands of smart home devices, all in the Home app.</p>
-      <div class="brands" data-r><span>Ring doorbells</span><span>Google cameras</span><span>Shelly controls</span><span>Sonos</span><span class="more">and thousands more</span></div>
+      <p class="lede" data-r>Apple only certifies some brands. We bring in the rest, so you choose the best product for every job — and it all appears, in sync, in your Home app.</p>
+      <div class="mq" data-r aria-label="Examples of what we connect"><div class="mq-t"><span>Ring doorbells</span><span>Google cameras</span><span>Shelly controls</span><span>Sonos speakers</span><span>Gates</span><span>Garage doors</span><span>Irrigation</span><span>Blinds & curtains</span><span>Heating & cooling</span><span>Pool & spa</span><span>Appliances</span><span>Lighting</span><span>Door locks</span><span>TVs & audio</span><span>Alarms & sensors</span><span>Ring doorbells</span><span>Google cameras</span><span>Shelly controls</span><span>Sonos speakers</span><span>Gates</span><span>Garage doors</span><span>Irrigation</span><span>Blinds & curtains</span><span>Heating & cooling</span><span>Pool & spa</span><span>Appliances</span><span>Lighting</span><span>Door locks</span><span>TVs & audio</span><span>Alarms & sensors</span></div></div>
+      <p class="lede2" data-r>Not on Apple’s list? We’ll make it work.</p>
     </div>
   </section>
 
