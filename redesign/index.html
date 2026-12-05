@@ -140,7 +140,13 @@
 .oc .cats{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;max-width:860px;margin:24px auto 0}
 .oc .cats span{padding:10px 18px;border-radius:980px;background:var(--bg-2);font-weight:600;font-size:16px;box-shadow:0 0 0 1px rgba(0,0,0,.05)}
 .oc .cats span:last-child{background:transparent;box-shadow:none;color:var(--ink-2)}
-@media(max-width:640px){.oc .bgrid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:640px){.oc .bgrid{grid-template-columns:repeat(2,1fr)}
+.oc .cats{display:grid;grid-template-columns:1fr 1fr;gap:10px;max-width:420px}
+.oc .cats span{padding:13px 8px;text-align:center;font-size:15px}
+.oc .cats span:nth-last-child(2){grid-column:1/-1}
+.oc .bt{padding:26px 8px}
+.oc .cats span:last-child{grid-column:1/-1;padding:6px 0 0;text-wrap:balance;font-size:16px}
+.oc .note{font-size:clamp(20px,5.4vw,24px);text-wrap:balance;line-height:1.25}}
 .oc .note{margin-top:28px;font-size:clamp(20px,2.4vw,28px);font-weight:600;letter-spacing:-.02em;color:var(--ink-2)}.oc .note a{color:#F79917;font-weight:600;text-decoration:none}.oc .note a:hover{text-decoration:underline}
 .oc .lede2{margin-top:28px;font-size:clamp(20px,2.4vw,28px);font-weight:600;letter-spacing:-.02em}
 .oc .brands{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:44px}
