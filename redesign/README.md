@@ -19,4 +19,6 @@ Notes
 - Brand orange is `#F79917` (from the apple-touch-icon). Change it once, in `--orange`.
 - Photos (house, kitchen) and the logo load from your Squarespace image library (`images.squarespace-cdn.com`). If you delete those files from Squarespace, they will break.
 - The Home app screenshots live in `home-screenshots/` in this repo and load from GitHub Pages (`https://oncuehome.github.io/site-assets/home-screenshots/`), the same place as the iOS icon. They only appear once this branch is merged to `main`. The screenshots are transparent so they work on dark backgrounds.
-- To add or swap a screen: add a `.webp` to `home-screenshots/`, then add it to the `.phones` row and the `IM` and `PH` lists in the script.
+- `home-screenshots/` holds web-sized (640px wide, about 80 KB) copies of the full-size `oncue_*.png` originals in the repo root. Use the small ones on the page; the originals are about 2.5 MB each.
+- Four screens with people's names (Kristi's Office, Peter's Office, Sam's Bedroom, Sam's Office) are not used on the page.
+- To add or swap a screen: add a `.webp` to `home-screenshots/`, then add a `<figure class="ph">` to the gallery and, for a tile, an entry in the `IM` and `PH` lists in the script.
