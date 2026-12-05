@@ -136,14 +136,15 @@
 /* why */
 .oc .stat{font-size:clamp(110px,24vw,300px);font-weight:700;letter-spacing:-.06em;line-height:.9}
 .oc .stat small{font-size:.4em;letter-spacing:-.03em}
-.oc .mq{overflow:hidden;margin-top:48px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent);mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent)}
-.oc .mq-t{display:flex;gap:12px;width:max-content;animation:ocmq 55s linear infinite}
-.oc .mq:hover .mq-t{animation-play-state:paused}
-.oc .mq-t span{padding:12px 22px;border-radius:980px;background:var(--bg-2);font-weight:600;font-size:17px;white-space:nowrap;box-shadow:0 0 0 1px rgba(0,0,0,.05)}
-.oc .mq-t span:nth-child(-n+4),.oc .mq-t span:nth-child(n+16):nth-child(-n+19){background:#fff3e0;box-shadow:0 0 0 1px rgba(247,153,23,.35)}
+.oc .bgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;max-width:860px;margin:48px auto 0}
+.oc .bt{padding:30px 12px;border-radius:22px;background:#fff3e0;box-shadow:0 0 0 1px rgba(247,153,23,.3);display:flex;flex-direction:column;gap:4px;align-items:center}
+.oc .bt b{font-size:clamp(22px,3vw,32px);font-weight:700;letter-spacing:-.03em}
+.oc .bt small{font-size:14px;font-weight:500;color:var(--ink-2)}
+.oc .cats{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;max-width:860px;margin:24px auto 0}
+.oc .cats span{padding:10px 18px;border-radius:980px;background:var(--bg-2);font-weight:600;font-size:16px;box-shadow:0 0 0 1px rgba(0,0,0,.05)}
+.oc .cats span:last-child{background:transparent;box-shadow:none;color:var(--ink-2)}
+@media(max-width:640px){.oc .bgrid{grid-template-columns:repeat(2,1fr)}}
 .oc .lede2{margin-top:28px;font-size:clamp(20px,2.4vw,28px);font-weight:600;letter-spacing:-.02em}
-@keyframes ocmq{to{transform:translateX(-50%)}}
-@media(prefers-reduced-motion:reduce){.oc .mq-t{animation:none;flex-wrap:wrap;width:auto;justify-content:center}.oc .mq-t span:nth-child(n+16){display:none}}
 .oc .brands{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:44px}
 .oc .brands span{padding:10px 20px;border-radius:980px;background:var(--bg-2);font-weight:600;font-size:16px;box-shadow:0 0 0 1px rgba(0,0,0,.05)}
 .oc .brands span.more{background:transparent;color:var(--ink-2);box-shadow:none}
@@ -208,7 +209,8 @@
     <div class="wrap center">
       <h2 class="h2" data-r>We make the seemingly impossible, possible.</h2>
       <p class="lede" data-r>Apple only certifies some brands. We bring in the rest, so you choose the best product for every job — and it all appears, in sync, in your Home app.</p>
-      <div class="mq" data-r aria-label="Examples of what we connect"><div class="mq-t"><span>Ring doorbells</span><span>Google cameras</span><span>Shelly controls</span><span>Sonos speakers</span><span>Gates</span><span>Garage doors</span><span>Irrigation</span><span>Blinds & curtains</span><span>Heating & cooling</span><span>Pool & spa</span><span>Appliances</span><span>Lighting</span><span>Door locks</span><span>TVs & audio</span><span>Alarms & sensors</span><span>Ring doorbells</span><span>Google cameras</span><span>Shelly controls</span><span>Sonos speakers</span><span>Gates</span><span>Garage doors</span><span>Irrigation</span><span>Blinds & curtains</span><span>Heating & cooling</span><span>Pool & spa</span><span>Appliances</span><span>Lighting</span><span>Door locks</span><span>TVs & audio</span><span>Alarms & sensors</span></div></div>
+      <div class="bgrid" data-r aria-label="Examples of what we connect"><div class="bt"><b>Ring</b><small>Doorbells</small></div><div class="bt"><b>Google</b><small>Cameras</small></div><div class="bt"><b>Shelly</b><small>Controls</small></div><div class="bt"><b>Sonos</b><small>Speakers</small></div></div>
+      <div class="cats" data-r><span>Gates</span><span>Garage doors</span><span>Irrigation</span><span>Blinds & curtains</span><span>Heating & cooling</span><span>Pool & spa</span><span>Appliances</span><span>Lighting</span><span>Door locks</span><span>TVs & audio</span><span>Alarms & sensors</span><span>and thousands more</span></div>
       <p class="lede2" data-r>Not on Apple’s list? We’ll make it work.</p>
     </div>
   </section>
