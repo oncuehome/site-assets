@@ -64,3 +64,37 @@
     footerLandmark.appendChild(footerContainer);
   });
 </script>
+
+<script>
+/* Cookie Preferences: Squarespace floats this button over the bottom-left of
+   every page, on top of the footer. Once it appears, move it into the footer
+   row so it sits in line with Privacy, Terms and Cookies. */
+(function () {
+  function findBtn() {
+    var els = document.querySelectorAll('button, a, [role="button"]');
+    for (var i = 0; i < els.length; i++) {
+      var t = (els[i].textContent || '').replace(/\s+/g, ' ').trim().toLowerCase();
+      if (t === 'cookie preferences' && !els[i].closest('.oc-site-foot')) return els[i];
+    }
+    return null;
+  }
+  function place() {
+    var foot = document.querySelector('.oc-site-foot');
+    var btn = findBtn();
+    if (!foot || !btn) return false;
+    var wrap = btn.parentElement;
+    btn.classList.add('oc-cookie-link');
+    foot.appendChild(btn);
+    if (wrap && wrap !== document.body && !wrap.children.length && !wrap.textContent.trim()) wrap.style.display = 'none';
+    return true;
+  }
+  function start() {
+    if (place()) return;
+    var mo = new MutationObserver(function () { if (place()) mo.disconnect(); });
+    mo.observe(document.body, { childList: true, subtree: true });
+    setTimeout(function () { mo.disconnect(); }, 15000);
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { setTimeout(start, 0); });
+  else setTimeout(start, 0);
+})();
+</script>
