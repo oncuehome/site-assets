@@ -9,9 +9,7 @@ Code Blocks need a Business plan or higher.
 1. **Pages → Home → Edit.** Add a new **blank section**, then add a **Code Block** (`/` → Code). Untick *Display Source*.
 2. Open `index.html`, copy everything between `BEGIN ON CUE BLOCK` and `END ON CUE BLOCK` (the `<style>`, the `<div class="oc">…</div>`, and the `<script>`), and paste it in.
 3. Make it full-bleed: in the section's **Edit section → Format**, set *Section height: Custom*, width *Full*, and remove padding (set all to 0). Delete the old sections.
-4. Hide Squarespace's own header/footer on this page, since the block has its own nav and footer. In **Website → Pages → Home → gear → Navigation & SEO** hide it, or in **Design → Custom CSS** add:
-   `body.homepage #header, body.homepage #footer-sections {display:none}`
-   (Or keep Squarespace's header and delete the `<nav class="nav">…</nav>` from the block.)
+4. Header and footer: the block has no nav or footer of its own. The site-wide header and footer come from the three snippets in `website/` (Header injection, Footer injection, Custom CSS), which build the redesigned nav and the short footer (© On Cue Home · Privacy · Terms · Cookies) on every page. Do not hide them. The Apple trademark wording lives in the Terms page (`website/terms-trademarks-section.md`).
 5. Page **gear → SEO** keep the existing title and description. The favicon and apple-touch-icon are unchanged.
 
 Notes
