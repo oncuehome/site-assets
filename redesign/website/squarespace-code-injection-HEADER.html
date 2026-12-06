@@ -19,8 +19,10 @@
      injection script, so it appears on every page.
      ========================================== */
 
-  /* Hide Squarespace's own navigation */
-  .header-nav, .burger-box, .mobile-nav-toggle, .header-actions {
+  /* Hide Squarespace's own header entirely (site title, logo, navigation) */
+  #header, header.header, .header-announcement-bar-wrapper,
+  .header-nav, .burger-box, .mobile-nav-toggle, .header-actions,
+  .header-title, .header-title-logo {
     display: none !important;
   }
 
