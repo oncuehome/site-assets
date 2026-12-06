@@ -371,7 +371,7 @@
   };
   var B='https://oncuehome.github.io/site-assets/home-screenshots/',IM={entry:'entryway.webp',garden:'garden.webp',kitchen:'kitchen.webp',family:'family-room.webp',halls:'hallways.webp',guest:'guest-master.webp',laundry:'laundry.webp',doors:'doors.webp',gate:'gate-ipad.webp',bell:'doorbell-watch.webp'};
   var PH={Gates:'gate',Doors:'doors',Doorbells:'bell',Security:'security',Lights:'lights','Music & TV':'family','Climate':'halls',Blinds:'guest',Water:'garden',Appliances:'laundry'};
-  Object.keys(IM).forEach(function(k){(new Image()).src=B+IM[k]+'?v=40'});['doorbell-watch-list.webp','doors-watch.webp','doorbell-phone.webp','doors-phone2.webp','lights-kitchen.webp','lights-slider.webp','lights-colours.webp','gate-carplay.webp','security-ipad.webp','security-phone.webp','family-ipad.webp','lights-automation.webp','music-remote-phone.webp','music-remote-watch.webp'].forEach(function(f){(new Image()).src=B+f+'?v=40'});
+  Object.keys(IM).forEach(function(k){(new Image()).src=B+IM[k]+'?v=41'});['doorbell-watch-list.webp','doors-watch.webp','doorbell-phone.webp','doors-phone2.webp','lights-kitchen.webp','lights-slider.webp','lights-colours.webp','gate-carplay.webp','security-ipad.webp','security-phone.webp','family-ipad.webp','lights-automation.webp','music-remote-phone.webp','music-remote-watch.webp','security-watch.webp','climate-thermostat.webp','climate-towel.webp'].forEach(function(f){(new Image()).src=B+f+'?v=41'});
   var D=[
    ['Doors','Your phone, your finger, your key.',['Tap your iPhone or Apple Watch on the keypad at the door.','Press your finger on the fingerprint reader or enter your code on the keypad.','Tap the door lock in the Home app, from anywhere.','Get notified when a door is locked or unlocked.','Use your key – a normal key still works.']],
    ['Gates','Flick a switch, tap a widget, say a word.',['Flick a switch in the hallway or out in the garden.','Tap a widget on your CarPlay screen.','Run a scene from your TV – “Someone’s Here” opens the gate.','Tap the gate in the Home app, from anywhere.','Ask Siri on any Apple device: “Siri, open the gate.”']],
@@ -389,17 +389,18 @@
   function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;')}
   function shotHTML(d){
     var k=PH[d[0]],alt=esc(d[0]);
-    function im(f,w,h,a){return '<img src="'+B+f+'?v=40" alt="'+a+'" width="'+w+'" height="'+h+'">'}
+    function im(f,w,h,a){return '<img src="'+B+f+'?v=41" alt="'+a+'" width="'+w+'" height="'+h+'">'}
     if(k==='gate')return '<div class="shot tab"><div class="duo gate"><div class="g1">'+im(IM[k],1608,1156,'iPad: the Gate in the Home app')+'</div><div class="g2">'+im('gate-carplay.webp',1452,803,'CarPlay: open the gate')+'</div></div></div>';
     if(k==='bell')return '<div class="shot pair solo"><div class="duo ph trio">'+im('doorbell-watch-list.webp',560,880,'Apple Watch notification list').replace('<img','<img class="w"')+im(IM[k],560,880,'Apple Watch doorbell notification').replace('<img','<img class="w"')+im('doorbell-phone.webp',640,1320,'iPhone lock screen: someone rang the doorbell')+'</div></div>';
     if(k==='doors')return '<div class="shot pair solo"><div class="duo ph trio">'+im(IM[k],640,1320,'On Cue Home app: '+alt)+im('doors-phone2.webp',640,1320,'iPhone: hold near the lock')+im('doors-watch.webp',560,880,'Apple Watch: hold near the lock').replace('<img','<img class="w"')+'</div></div>';
-    if(k==='security')return '<div class="shot tab"><div class="duo sec"><div class="s1">'+im('security-ipad.webp',1608,1156,'iPad: cameras in the Home app')+'</div><div class="s2">'+im('security-phone.webp',640,1320,'iPhone widget: gate and door locks')+'</div></div></div>';
+    if(k==='security')return '<div class="shot tab"><div class="duo sec tri3"><div class="s1">'+im('security-ipad.webp',1608,1156,'iPad: cameras in the Home app')+'</div><div class="s2">'+im('security-phone.webp',640,1320,'iPhone widget: gate and door locks')+'</div><div class="s3">'+im('security-watch.webp',560,880,'Apple Watch: gate lock')+'</div></div></div>';
     if(k==='family')return '<div class="shot tab"><div class="duo sec tri3"><div class="s1">'+im('family-ipad.webp',1608,1156,'iPad: Family Room in the Home app')+'</div><div class="s2 pr">'+im('music-remote-phone.webp',640,1320,'iPhone: Apple TV remote')+'</div><div class="s3">'+im('music-remote-watch.webp',560,880,'Apple Watch: Apple TV remote')+'</div></div></div>';
+    if(k==='halls')return '<div class="shot pair solo"><div class="duo ph trio">'+im(IM[k],640,1320,'Home app: Hallways climate')+im('climate-thermostat.webp',640,1320,'Home app: set the temperature')+im('climate-towel.webp',640,1320,'Home app: towel rail schedule')+'</div></div>';
     if(k==='lights')return '<div class="shot pair solo"><div class="duo ph trio quad">'+im('lights-kitchen.webp',640,1320,'Home app: Kitchen lights')+im('lights-slider.webp',640,1320,'Home app: dim a light')+im('lights-colours.webp',640,1320,'Home app: choose a colour')+im('lights-automation.webp',640,1320,'Home app: sunset automation for the outside lights')+'</div></div>';
     return '<div class="shot">'+im(IM[k],640,1320,'On Cue Home app: '+alt)+'</div>';
   }
   function show(i){
-    var d=D[i];cur=i;panel.classList.toggle('tabp',PH[d[0]]==='gate'||PH[d[0]]==='doors'||PH[d[0]]==='bell'||PH[d[0]]==='lights'||PH[d[0]]==='security'||PH[d[0]]==='family');
+    var d=D[i];cur=i;panel.classList.toggle('tabp',PH[d[0]]==='gate'||PH[d[0]]==='doors'||PH[d[0]]==='bell'||PH[d[0]]==='lights'||PH[d[0]]==='security'||PH[d[0]]==='family'||PH[d[0]]==='halls');
     [].forEach.call(tiles.children,function(t,k){t.setAttribute('aria-selected',k===i);t.tabIndex=k===i?0:-1});
     tprev.disabled=i===0;tnext.disabled=i===D.length-1;
     panel.innerHTML='<div><h3>'+esc(d[0])+'</h3><p class="tag">'+esc(d[1])+'</p></div><ul>'+
