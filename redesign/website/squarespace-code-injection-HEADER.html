@@ -8,163 +8,86 @@
      (Settings > Apps > Safari), remove any old home-screen shortcut and add the
      page again. -->
 <link rel="apple-touch-icon" sizes="180x180" href="https://oncuehome.github.io/site-assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
 
 <style>
   /* ==========================================
-     1. CUSTOM HEADER STYLES
+     1. SITE HEADER (the On Cue redesign nav)
+     Frosted white bar: wordmark logo on the left, section links in the
+     middle, orange "Get in touch" pill on the right. Built by the Footer
+     injection script, so it appears on every page.
      ========================================== */
 
-  /* Hide standard desktop and mobile navigation menus */
+  /* Hide Squarespace's own navigation */
   .header-nav, .burger-box, .mobile-nav-toggle, .header-actions {
     display: none !important;
   }
 
-  /* Fixed full-width header bar creating a background shield on scroll */
-  .custom-header-bar {
+  .oc-site-nav {
     position: fixed;
     top: 0;
     left: 0;
-    width: 100%;
-    height: 70px; /* Adjust total header height here */
+    right: 0;
+    height: 64px;
     z-index: 99999;
-    display: flex;
-    justify-content: space-between; /* Pushes logo to left and text to right */
-    align-items: center;
     box-sizing: border-box;
-    padding: 0 40px; /* Uniform horizontal distance from screen edges */
-
-    /* Elegant background shield that blends with your site layout */
-    background-color: rgba(255, 255, 255, 0.75);
-    backdrop-filter: blur(10px);
-    -webkit-backdrop-filter: blur(10px);
-    border-bottom: 1px solid rgba(0, 0, 0, 0.05);
-  }
-
-  /* Left-aligned Icon Container */
-  .custom-header-icon-link {
     display: flex;
     align-items: center;
-    height: 100%;
-    pointer-events: auto; /* Re-enables clicking on the logo */
+    justify-content: space-between;
+    padding: 0 max(22px, calc((100% - 1080px) / 2));
+    background: rgba(255, 255, 255, 0.9);
+    -webkit-backdrop-filter: saturate(180%) blur(20px);
+    backdrop-filter: saturate(180%) blur(20px);
+    box-shadow: 0 1px 0 rgba(0, 0, 0, 0.08);
+    font-family: "Inter", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+    font-size: 14px;
+    letter-spacing: -0.012em;
+    line-height: 1.1;
   }
-
-  /* Scales your custom logo image dynamically relative to the header bar height */
-  .custom-header-icon-img {
-    height: 46px; /* Scaled down slightly from 70px for dynamic vertical padding */
-    width: auto;  /* Maintains aspect ratio */
-    display: block;
+  .oc-site-nav a { text-decoration: none !important; color: #1d1d1f !important; }
+  .oc-site-nav .brand { display: flex; align-items: center; }
+  .oc-site-nav .brand img { height: 46px; width: auto; display: block; }
+  .oc-site-nav ul { display: flex; gap: 28px; list-style: none; margin: 0; padding: 0; }
+  .oc-site-nav ul a { opacity: 0.72; transition: opacity 0.2s; }
+  .oc-site-nav ul a:hover { opacity: 1; }
+  .oc-site-nav .cta {
+    background: #F79917;
+    color: #1d1d1f !important;
+    padding: 8px 18px;
+    border-radius: 980px;
+    font-weight: 500;
+    transition: transform 120ms ease-out, filter 120ms ease-out;
+    -webkit-tap-highlight-color: transparent;
   }
-
-  /* Text-only link utilizing Paragraph 2 properties */
-  .custom-header-link-text {
-    color: #F79917 !important;
-    text-decoration: none !important;
-    text-align: right;
-    pointer-events: auto; /* Re-enables clicking on the link itself */
-    cursor: pointer;
-
-    /* Inherit global Paragraph 2 font properties from Squarespace */
-    font-family: var(--body-font-font-family), inherit;
-    font-weight: var(--body-font-font-weight), normal;
-    font-style: var(--body-font-font-style), normal;
-    letter-spacing: var(--body-font-letter-spacing), normal;
-    text-transform: var(--body-font-text-transform), none;
-    line-height: var(--body-font-line-height), normal;
-
-    transition: opacity 0.2s ease-in-out;
+  .oc-site-nav .cta:hover { filter: brightness(0.96); }
+  .oc-site-nav .cta:active { transform: scale(0.97); }
+  @media (max-width: 700px) { .oc-site-nav ul { display: none; } }
+  @media (prefers-reduced-transparency: reduce) {
+    .oc-site-nav { background: #ffffff; -webkit-backdrop-filter: none; backdrop-filter: none; }
   }
-
-
-  /* Section links between the logo and the Contact pill (wide screens only). */
-  .custom-header-nav {
-    display: flex;
-    gap: 28px;
-    margin: 0 auto;
-    pointer-events: auto;
-  }
-  .custom-header-nav a {
-    color: #6e6e73 !important;
-    text-decoration: none !important;
-    font-family: var(--body-font-font-family), inherit;
-    font-size: 15px;
-    transition: color 0.2s ease-in-out;
-  }
-  .custom-header-nav a:hover { color: #1d1d1f !important; }
-  @media (max-width: 900px) { .custom-header-nav { display: none; } }
-
-  /* Text Hover Styling */
-  .custom-header-link-text:hover {
-    text-decoration: none !important;
-    color: #F79917 !important;
-    opacity: 0.7;
+  @media (prefers-reduced-motion: reduce) {
+    .oc-site-nav .cta:active { transform: none; }
   }
 
   /* ==========================================
-     2. CUSTOM FOOTER STYLES
+     2. FOOTER (matches the redesigned pages)
      ========================================== */
-
-  .custom-page-footer {
-    width: 100%;
+  .oc-site-foot {
     box-sizing: border-box;
-    /* same side edges as the header pill: centred 1100px column, 40px minimum */
-    padding: 40px max(40px, calc((100vw - 1100px) / 2));
-    background-color: #FFFFFF; /* Adjust if your page background is a different color */
+    width: 100%;
+    background: #f5f5f7;
+    color: #515154;
+    font: 400 12px/1.5 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
     text-align: center;
+    padding: 28px 22px;
   }
-
-  .custom-footer-disclaimer {
-    max-width: none; /* full width, same 40px edges as the header */
-    margin: 0;
-    text-align: left;
-    color: #666666 !important; /* Muted grey text */
-
-    /* Small legal font variant inheriting layout rules */
-    font-family: var(--body-font-font-family), inherit;
-    font-size: 11px !important;
-    line-height: 1.6 !important;
-    font-weight: var(--body-font-font-weight), normal;
-    letter-spacing: var(--body-font-letter-spacing), normal;
-  }
-
-  /* Apple-style legal row: divider, copyright, then a left-aligned
-     row of policy links separated by "|" — sits below the existing
-     trademark disclaimer, sharing its max-width so both blocks line
-     up on the same left edge. */
-  .custom-footer-legal-row {
-    max-width: none;
-    margin: 20px 0 0;
-    padding-top: 16px;
-    border-top: 1px solid rgba(0, 0, 0, 0.08);
-    text-align: left;
-  }
-
-  .custom-footer-copyright {
-    color: #999999 !important;
-    font-size: 11px !important;
-    line-height: 1.6 !important;
-    margin: 0 0 6px;
-    font-family: var(--body-font-font-family), inherit;
-  }
-
-  .custom-footer-links {
-    margin: 0;
-    font-size: 11px !important;
-    line-height: 1.6 !important;
-    font-family: var(--body-font-font-family), inherit;
-  }
-
-  .custom-footer-links a {
-    color: #666666 !important;
-    text-decoration: none !important;
-  }
-
-  .custom-footer-links a:hover {
-    color: #F79917 !important;
-  }
-
-  .custom-footer-links .sep {
-    color: #cccccc;
-    margin: 0 8px;
+  .oc-site-foot a {
+    color: #515154;
+    margin: 0 10px;
+    padding: 10px 0;
     display: inline-block;
+    text-decoration: none;
   }
+  .oc-site-foot a:hover { text-decoration: underline; }
 </style>

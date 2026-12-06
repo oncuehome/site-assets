@@ -36,61 +36,9 @@
 }
 
 /* ---------------------------------------------------------------------
-   1. Header: "Contact us" as an orange pill with dark text.
-      Press feedback is instant (apple-design: respond on press).
+   1. Header: now the On Cue redesign nav (.oc-site-nav), styled in the
+      Header code injection. The old "Contact us" pill rules were removed.
    --------------------------------------------------------------------- */
-html body .custom-header-bar .custom-header-link-text {
-  color: var(--oc-on-orange) !important;
-  background: var(--oc-orange);
-  padding: 10px 20px;
-  border-radius: 999px;
-  font-weight: 500;
-  line-height: 1.2;
-  opacity: 1 !important;
-  transition: transform 120ms var(--oc-ease-out), filter 120ms ease-out;
-  -webkit-tap-highlight-color: transparent;
-}
-html body .custom-header-bar .custom-header-link-text:hover {
-  color: var(--oc-on-orange) !important;
-  filter: brightness(0.96);
-  opacity: 1 !important;
-}
-html body .custom-header-bar .custom-header-link-text:active {
-  transform: scale(0.97);
-}
-
-/* Header width: on screens wider than the content column, hold the logo and
-   the pill inside a centred 1100px container (the contact page's text column
-   is 1100px), instead of pinning them to the screen corners. Below about
-   1180px wide the normal 40px edge padding applies, so phones are unchanged.
-   Written as an escaped string so Squarespace's LESS leaves max()/calc() alone. */
-html body .custom-header-bar {
-  padding-left:  ~"max(40px, calc((100vw - 1100px) / 2))";
-  padding-right: ~"max(40px, calc((100vw - 1100px) / 2))";
-  /* Logo on the left, "Contact us" on the right, whichever header snippet is
-     pasted into Code Injection (one version groups them on the left). */
-  justify-content: space-between !important;
-}
-
-/* Header material: a little stronger blur, content stays visible beneath. */
-html body .custom-header-bar {
-  background-color: rgba(255, 255, 255, 0.72);
-  -webkit-backdrop-filter: ~"blur(20px) saturate(180%)";
-  backdrop-filter: ~"blur(20px) saturate(180%)";
-}
-@media (prefers-reduced-transparency: reduce) {
-  html body .custom-header-bar {
-    background-color: #ffffff;
-    -webkit-backdrop-filter: none;
-    backdrop-filter: none;
-  }
-}
-@media (prefers-contrast: more) {
-  html body .custom-header-bar {
-    background-color: #ffffff;
-    border-bottom: 1px solid #000000;
-  }
-}
 
 /* ---------------------------------------------------------------------
    2. (Removed.) Inline orange text, such as "Designed for you." and the
@@ -151,37 +99,6 @@ html body [role="button"]:focus-visible {
     animation: none !important;
     transition: none !important;
   }
-  html body .custom-header-bar .custom-header-link-text:active {
-    transform: none;
-  }
-}
-
-/* ---------------------------------------------------------------------
-   7. Footer: 13px with real tap targets. Copyright grey raised from
-      #999 (2.85:1) to #666 (5.74:1).
-   --------------------------------------------------------------------- */
-html body .custom-footer-disclaimer {
-  font-size: 13px !important;
-  line-height: 1.55 !important;
-}
-html body .custom-footer-copyright {
-  font-size: 13px !important;
-  color: #666666 !important;
-}
-html body .custom-footer-links {
-  font-size: 13px !important;
-  line-height: 1.55 !important;
-}
-html body .custom-footer-links a {
-  display: inline-block;
-  padding: 8px 0;
-  color: #555555 !important;
-}
-html body .custom-footer-links a:hover {
-  color: var(--oc-orange) !important; /* brand orange, as before */
-}
-html body .custom-footer-links .sep {
-  margin: 0 12px;
 }
 
 /* ---------------------------------------------------------------------
