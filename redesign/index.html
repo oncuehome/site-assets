@@ -91,16 +91,16 @@
 @media(max-width:820px){.oc .panel{grid-template-columns:1fr}.oc .panel .shot{max-width:220px;margin:0 auto}}
 @media(min-width:821px){.oc .panel.tabp{grid-template-columns:1fr 1.1fr minmax(0,340px)}.oc .panel.tabp:has(.pair){grid-template-columns:1fr 1fr minmax(0,400px)}}
 @media(max-width:820px){.oc .panel .shot.tab{max-width:300px}}
-.oc .panel .shot.pair{display:flex;align-items:center;gap:6px}
-.oc .panel .shot.pair img:first-child{flex:0 0 52%;width:52%}
-.oc .panel .shot.pair img+img{flex:1 1 0;min-width:0;width:auto}
+.oc .panel .shot.pair{display:flex;align-items:flex-end;gap:4px}
+.oc .panel .shot.pair>img:first-child{flex:0 0 52%;width:52%}
+.oc .panel .shot.pair>img+img,.oc .panel .shot.pair>.duo{flex:1 1 0;min-width:0;width:auto}
 @media(max-width:820px){.oc .panel .shot.pair{max-width:360px}}
-.oc .panel .shot.duo{position:relative}
-.oc .panel .shot.duo img:first-child{animation:oc-duo-a 9s infinite}
-.oc .panel .shot.duo img+img{position:absolute;left:0;top:0;animation:oc-duo-b 9s infinite}
+.oc .panel .duo{position:relative}
+.oc .panel .duo img:first-child{animation:oc-duo-a 9s infinite}
+.oc .panel .duo img+img{position:absolute;left:0;top:0;animation:oc-duo-b 9s infinite}
 @keyframes oc-duo-a{0%,42%{opacity:1}50%,92%{opacity:0}100%{opacity:1}}
 @keyframes oc-duo-b{0%,42%{opacity:0}50%,92%{opacity:1}100%{opacity:0}}
-@media(prefers-reduced-motion:reduce){.oc .panel .shot.duo img:first-child{animation:none}.oc .panel .shot.duo img+img{display:none}}
+@media(prefers-reduced-motion:reduce){.oc .panel .duo img:first-child{animation:none}.oc .panel .duo img+img{display:none}}
 .oc .panel .shot{animation:oc-in .6s both cubic-bezier(.2,.7,.2,1)}
 .oc .panel .shot img{width:100%;height:auto;display:block;filter:drop-shadow(0 14px 24px rgba(0,0,0,.18))}
 .oc .panel h3{font-size:clamp(34px,5vw,56px);font-weight:700;letter-spacing:-.03em}
@@ -334,7 +334,7 @@
   };
   var B='https://oncuehome.github.io/site-assets/home-screenshots/',IM={entry:'entryway.webp',garden:'garden.webp',kitchen:'kitchen.webp',family:'family-room.webp',halls:'hallways.webp',guest:'guest-master.webp',laundry:'laundry.webp',doors:'doors.webp',gate:'gate-ipad.webp',bell:'doorbell-watch.webp'};
   var PH={Gates:'gate',Doors:'doors',Doorbells:'bell',Security:'garden',Lights:'kitchen','Music & TV':'family','Climate':'halls',Blinds:'guest',Water:'garden',Appliances:'laundry'};
-  Object.keys(IM).forEach(function(k){(new Image()).src=B+IM[k]});['doorbell-watch-list.webp','doors-watch.webp'].forEach(function(f){(new Image()).src=B+f});
+  Object.keys(IM).forEach(function(k){(new Image()).src=B+IM[k]});['doorbell-watch-list.webp','doors-watch.webp','doorbell-phone.webp'].forEach(function(f){(new Image()).src=B+f});
   var D=[
    ['Gates','Flick a switch, tap a widget, say a word.',['Flick a switch in the hallway or out in the garden.','Tap a CarPlay widget on your car’s screen.','Run a scene from your TV – “Someone’s Here” opens the gate.','Tap the gate in the Home app, from anywhere.','Ask Siri on any Apple device: “Siri, open the gate.”']],
    ['Doors','Your phone, your finger, your key.',['Tap your iPhone or Apple Watch on the keypad at the door.','Press your finger on the fingerprint reader.','Enter your personal code on the keypad.','Tap the door lock in the Home app, from anywhere.','Get notified when a door is locked or unlocked.','Use your key – a normal key still works.']],
@@ -354,12 +354,12 @@
     var k=PH[d[0]],alt=esc(d[0]);
     function im(f,w,h,a){return '<img src="'+B+f+'" alt="'+a+'" width="'+w+'" height="'+h+'">'}
     if(k==='gate')return '<div class="shot tab">'+im(IM[k],1114,1564,'On Cue Home app: '+alt)+'</div>';
-    if(k==='bell')return '<div class="shot duo">'+im(IM[k],942,1472,'Apple Watch doorbell notification')+im('doorbell-watch-list.webp',942,1472,'Apple Watch notification list')+'</div>';
-    if(k==='doors')return '<div class="shot pair">'+im(IM[k],640,1320,'On Cue Home app: '+alt)+im('doors-watch.webp',942,1472,'Apple Watch: hold near the lock')+'</div>';
+    if(k==='bell')return '<div class="shot pair">'+im('doorbell-phone.webp',640,1320,'iPhone lock screen: someone rang the doorbell')+'<div class="duo">'+im(IM[k],560,880,'Apple Watch doorbell notification')+im('doorbell-watch-list.webp',560,880,'Apple Watch notification list')+'</div></div>';
+    if(k==='doors')return '<div class="shot pair">'+im(IM[k],640,1320,'On Cue Home app: '+alt)+im('doors-watch.webp',560,880,'Apple Watch: hold near the lock')+'</div>';
     return '<div class="shot">'+im(IM[k],640,1320,'On Cue Home app: '+alt)+'</div>';
   }
   function show(i){
-    var d=D[i];cur=i;panel.classList.toggle('tabp',PH[d[0]]==='gate'||PH[d[0]]==='doors');
+    var d=D[i];cur=i;panel.classList.toggle('tabp',PH[d[0]]==='gate'||PH[d[0]]==='doors'||PH[d[0]]==='bell');
     [].forEach.call(tiles.children,function(t,k){t.setAttribute('aria-selected',k===i);t.tabIndex=k===i?0:-1});
     tprev.disabled=i===0;tnext.disabled=i===D.length-1;
     panel.innerHTML='<div><h3>'+esc(d[0])+'</h3><p class="tag">'+esc(d[1])+'</p></div><ul>'+
