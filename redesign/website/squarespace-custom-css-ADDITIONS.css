@@ -265,3 +265,25 @@ html body .page-section:has(.oc) .content {
   padding-bottom: 0 !important;
   max-width: none !important;
 }
+
+/* ---------------------------------------------------------------------
+   13. Forms: one font. Labels, fields, placeholders, the submit button and
+       the confirmation text all use Inter, like the rest of the site.
+   --------------------------------------------------------------------- */
+html body form,
+html body form label,
+html body form legend,
+html body form input,
+html body form textarea,
+html body form select,
+html body form button,
+html body form .field-list,
+html body form .form-item,
+html body form .description,
+html body form .form-submission-text {
+  font-family: "Inter", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif !important;
+}
+html body form input::placeholder,
+html body form textarea::placeholder {
+  font-family: "Inter", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif !important;
+}

@@ -184,7 +184,7 @@
   </header>
 </div>
 <script>
-(function(){var r=document.querySelector('.oc');if(!r)return;var els=r.querySelectorAll('[data-r]');
+(function(){var els=document.querySelectorAll('.oc [data-r]');if(!els.length)return;
 if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12});els.forEach(function(e){io.observe(e)})}else{els.forEach(function(e){e.classList.add('in')})}})();
 </script>
 <div style="max-width:720px;margin:56px auto;padding:0 22px;font-family:Inter,system-ui,sans-serif;color:#6e6e73">Your existing page text (unchanged) sits here, as a normal Squarespace text block.</div>
