@@ -89,6 +89,8 @@
 .oc .tile[aria-selected="true"] svg{stroke:var(--orange-2)}
 .oc .panel{touch-action:pan-y pinch-zoom;text-align:left;max-width:1080px;margin:14px auto 0;background:#fff;border-radius:28px;padding:clamp(28px,5vw,64px);display:grid;grid-template-columns:1fr 1.25fr minmax(0,230px);gap:clamp(24px,5vw,64px);align-items:start;min-height:360px;box-shadow:0 0 0 1px rgba(0,0,0,.04)}
 @media(max-width:820px){.oc .panel{grid-template-columns:1fr}.oc .panel .shot{max-width:220px;margin:0 auto}}
+@media(min-width:821px){.oc .panel.tabp{grid-template-columns:1fr 1.1fr minmax(0,340px)}}
+@media(max-width:820px){.oc .panel .shot.tab{max-width:300px}}
 .oc .panel .shot{animation:oc-in .6s both cubic-bezier(.2,.7,.2,1)}
 .oc .panel .shot img{width:100%;height:auto;display:block;filter:drop-shadow(0 14px 24px rgba(0,0,0,.18))}
 .oc .panel h3{font-size:clamp(34px,5vw,56px);font-weight:700;letter-spacing:-.03em}
@@ -320,8 +322,8 @@
     Water:'<path d="M12 3s6 6.500 6 11a6 6 0 01-12 0c0-4.500 6-11 6-11z"/>',
     Appliances:'<rect x="5" y="3" width="14" height="18" rx="2"/><circle cx="12" cy="14" r="4"/><path d="M8 7h.01M11 7h.01"/>'
   };
-  var B='https://oncuehome.github.io/site-assets/home-screenshots/',IM={entry:'entryway.webp',garden:'garden.webp',kitchen:'kitchen.webp',family:'family-room.webp',halls:'hallways.webp',guest:'guest-master.webp',laundry:'laundry.webp',doors:'doors.webp'};
-  var PH={Gates:'garden',Doors:'doors',Doorbells:'entry',Security:'garden',Lights:'kitchen','Music & TV':'family','Climate':'halls',Blinds:'guest',Water:'garden',Appliances:'laundry'};
+  var B='https://oncuehome.github.io/site-assets/home-screenshots/',IM={entry:'entryway.webp',garden:'garden.webp',kitchen:'kitchen.webp',family:'family-room.webp',halls:'hallways.webp',guest:'guest-master.webp',laundry:'laundry.webp',doors:'doors.webp',gate:'gate-ipad.webp'};
+  var PH={Gates:'gate',Doors:'doors',Doorbells:'entry',Security:'garden',Lights:'kitchen','Music & TV':'family','Climate':'halls',Blinds:'guest',Water:'garden',Appliances:'laundry'};
   Object.keys(IM).forEach(function(k){(new Image()).src=B+IM[k]});
   var D=[
    ['Gates','Flick a switch, tap a widget, say a word.',['Flick a switch in the hallway or out in the garden.','Tap a CarPlay widget on your car’s screen.','Run a scene from your TV – “Someone’s Here” opens the gate.','Tap the gate in the Home app, from anywhere.','Ask Siri on any Apple device: “Siri, open the gate.”']],
@@ -339,12 +341,12 @@
   var cur=-1,lockUntil=0,tprev=root.querySelector('#oc-tprev'),tnext=root.querySelector('#oc-tnext');
   function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;')}
   function show(i){
-    var d=D[i];cur=i;
+    var d=D[i];cur=i;panel.classList.toggle('tabp',PH[d[0]]==='gate');
     [].forEach.call(tiles.children,function(t,k){t.setAttribute('aria-selected',k===i);t.tabIndex=k===i?0:-1});
     tprev.disabled=i===0;tnext.disabled=i===D.length-1;
     panel.innerHTML='<div><h3>'+esc(d[0])+'</h3><p class="tag">'+esc(d[1])+'</p></div><ul>'+
       d[2].map(function(x,k){return '<li style="animation-delay:'+(k*60)+'ms">'+esc(x)+'</li>'}).join('')+'</ul>'+
-      '<div class="shot"><img src="'+B+IM[PH[d[0]]]+'" alt="On Cue Home app: '+esc(d[0])+'" width="640" height="1320"></div>';
+      '<div class="shot'+(PH[d[0]]==='gate'?' tab':'')+'"><img src="'+B+IM[PH[d[0]]]+'" alt="On Cue Home app: '+esc(d[0])+'" width="'+(PH[d[0]]==='gate'?1114:640)+'" height="'+(PH[d[0]]==='gate'?1564:1320)+'"></div>';
   }
   function center(i,smooth){
     var t=tiles.children[i];lockUntil=performance.now()+800;
