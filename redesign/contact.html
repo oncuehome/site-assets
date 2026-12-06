@@ -184,7 +184,7 @@
   </header>
 </div>
 <script>
-(function(){var r=document.querySelector('.oc');if(!r)return;var els=r.querySelectorAll('[data-r]');
+(function(){var els=document.querySelectorAll('.oc [data-r]');if(!els.length)return;
 if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12});els.forEach(function(e){io.observe(e)})}else{els.forEach(function(e){e.classList.add('in')})}})();
 </script>
 <div style="max-width:640px;margin:56px auto;padding:0 22px;font-family:Inter,system-ui,sans-serif"><div style="border:2px dashed #F79917;border-radius:16px;padding:28px;text-align:center;color:#6e6e73;font-size:15px">PREVIEW PLACEHOLDER<br><b style="color:#1d1d1f">Your existing Squarespace form goes here</b></div></div><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -374,7 +374,7 @@ if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es
   </section>
 </div>
 <script>
-(function(){var r=document.querySelector('.oc');if(!r)return;var els=r.querySelectorAll('[data-r]');
+(function(){var els=document.querySelectorAll('.oc [data-r]');if(!els.length)return;
 if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12});els.forEach(function(e){io.observe(e)})}else{els.forEach(function(e){e.classList.add('in')})}})();
 </script>
 
