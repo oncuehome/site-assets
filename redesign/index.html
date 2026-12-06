@@ -117,7 +117,7 @@
 .oc .panel .duo.sec img{filter:none;animation:none!important}
 .oc .panel .duo.sec>.s1,.oc .panel .duo.sec>.s2{position:absolute;left:0;top:50%;transform:translateY(-50%);width:100%}
 .oc .panel .duo.sec>.s1{animation:oc-duo-a 8s infinite}
-.oc .panel .duo.sec>.s2{left:24%;width:52%;aspect-ratio:640/1170;overflow:hidden;-webkit-mask-image:linear-gradient(#000 92%,transparent);mask-image:linear-gradient(#000 92%,transparent);animation:oc-duo-b 8s infinite}
+.oc .panel .duo.sec>.s2{left:15%;width:70%;aspect-ratio:640/880;overflow:hidden;-webkit-mask-image:linear-gradient(#000 92%,transparent);mask-image:linear-gradient(#000 92%,transparent);animation:oc-duo-b 8s infinite}
 @media(prefers-reduced-motion:reduce){.oc .panel .duo.sec>.s1{animation:oc-duo-a 8s infinite}.oc .panel .duo.sec>.s2{display:none}}
 .oc .panel .duo{position:relative}
 .oc .panel .duo img:first-child{animation:oc-duo-a 8s infinite}
@@ -358,7 +358,7 @@
   };
   var B='https://oncuehome.github.io/site-assets/home-screenshots/',IM={entry:'entryway.webp',garden:'garden.webp',kitchen:'kitchen.webp',family:'family-room.webp',halls:'hallways.webp',guest:'guest-master.webp',laundry:'laundry.webp',doors:'doors.webp',gate:'gate-ipad.webp',bell:'doorbell-watch.webp'};
   var PH={Gates:'gate',Doors:'doors',Doorbells:'bell',Security:'security',Lights:'lights','Music & TV':'family','Climate':'halls',Blinds:'guest',Water:'garden',Appliances:'laundry'};
-  Object.keys(IM).forEach(function(k){(new Image()).src=B+IM[k]+'?v=23'});['doorbell-watch-list.webp','doors-watch.webp','doorbell-phone.webp','doors-phone2.webp','lights-kitchen.webp','lights-slider.webp','lights-colours.webp','gate-carplay.webp','security-ipad.webp','security-phone.webp','family-ipad.webp'].forEach(function(f){(new Image()).src=B+f+'?v=23'});
+  Object.keys(IM).forEach(function(k){(new Image()).src=B+IM[k]+'?v=24'});['doorbell-watch-list.webp','doors-watch.webp','doorbell-phone.webp','doors-phone2.webp','lights-kitchen.webp','lights-slider.webp','lights-colours.webp','gate-carplay.webp','security-ipad.webp','security-phone.webp','family-ipad.webp'].forEach(function(f){(new Image()).src=B+f+'?v=24'});
   var D=[
    ['Doors','Your phone, your finger, your key.',['Tap your iPhone or Apple Watch on the keypad at the door.','Press your finger on the fingerprint reader.','Enter your personal code on the keypad.','Tap the door lock in the Home app, from anywhere.','Get notified when a door is locked or unlocked.','Use your key – a normal key still works.']],
    ['Gates','Flick a switch, tap a widget, say a word.',['Flick a switch in the hallway or out in the garden.','Tap a CarPlay widget on your car’s screen.','Run a scene from your TV – “Someone’s Here” opens the gate.','Tap the gate in the Home app, from anywhere.','Ask Siri on any Apple device: “Siri, open the gate.”']],
@@ -376,7 +376,7 @@
   function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;')}
   function shotHTML(d){
     var k=PH[d[0]],alt=esc(d[0]);
-    function im(f,w,h,a){return '<img src="'+B+f+'?v=23" alt="'+a+'" width="'+w+'" height="'+h+'">'}
+    function im(f,w,h,a){return '<img src="'+B+f+'?v=24" alt="'+a+'" width="'+w+'" height="'+h+'">'}
     if(k==='gate')return '<div class="shot tab"><div class="duo gate"><div class="g1">'+im(IM[k],1608,1156,'iPad: the Gate in the Home app')+'</div><div class="g2">'+im('gate-carplay.webp',1452,803,'CarPlay: open the gate')+'</div></div></div>';
     if(k==='bell')return '<div class="shot pair solo"><div class="duo ph trio">'+im('doorbell-watch-list.webp',560,880,'Apple Watch notification list').replace('<img','<img class="w"')+im(IM[k],560,880,'Apple Watch doorbell notification').replace('<img','<img class="w"')+im('doorbell-phone.webp',640,1320,'iPhone lock screen: someone rang the doorbell')+'</div></div>';
     if(k==='doors')return '<div class="shot pair solo"><div class="duo ph trio">'+im(IM[k],640,1320,'On Cue Home app: '+alt)+im('doors-phone2.webp',640,1320,'iPhone: hold near the lock')+im('doors-watch.webp',560,880,'Apple Watch: hold near the lock').replace('<img','<img class="w"')+'</div></div>';
