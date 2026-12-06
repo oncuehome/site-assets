@@ -26,4 +26,4 @@ Notes
 Each inner page is a pair of Code Blocks with your existing Squarespace content between them. Preview files (`contact.html`, `legal.html`) show the result in a browser.
 
 - **Contact** (`/contact`): put `contact-top.html` in a Code Block at the top of the page, keep your existing Squarespace Form Block under it, then put `contact-bottom.html` in a Code Block below the form.
-- **Privacy / Terms / Cookies**: put `privacy-top.html`, `terms-top.html` or `cookies-top.html` in a Code Block above the existing text block, then `legal-bottom.html` below it. The legal wording itself is never rewritten here, so it stays exactly as published.
+- **Privacy / Terms / Cookies**: put `privacy-top.html`, `terms-top.html` or `cookies-top.html` in a Code Block above the existing text block. No bottom block is needed. The legal wording itself is never rewritten here, so it stays exactly as published.
