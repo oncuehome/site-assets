@@ -91,6 +91,12 @@
 @media(max-width:820px){.oc .panel{grid-template-columns:1fr}.oc .panel .shot{max-width:220px;margin:0 auto}}
 @media(min-width:821px){.oc .panel.tabp{grid-template-columns:1fr 1.1fr minmax(0,340px)}}
 @media(max-width:820px){.oc .panel .shot.tab{max-width:300px}}
+.oc .panel .shot.duo{position:relative}
+.oc .panel .shot.duo img:first-child{animation:oc-duo-a 9s infinite}
+.oc .panel .shot.duo img+img{position:absolute;left:0;top:0;animation:oc-duo-b 9s infinite}
+@keyframes oc-duo-a{0%,42%{opacity:1}50%,92%{opacity:0}100%{opacity:1}}
+@keyframes oc-duo-b{0%,42%{opacity:0}50%,92%{opacity:1}100%{opacity:0}}
+@media(prefers-reduced-motion:reduce){.oc .panel .shot.duo img:first-child{animation:none}.oc .panel .shot.duo img+img{display:none}}
 .oc .panel .shot{animation:oc-in .6s both cubic-bezier(.2,.7,.2,1)}
 .oc .panel .shot img{width:100%;height:auto;display:block;filter:drop-shadow(0 14px 24px rgba(0,0,0,.18))}
 .oc .panel h3{font-size:clamp(34px,5vw,56px);font-weight:700;letter-spacing:-.03em}
@@ -346,7 +352,7 @@
     tprev.disabled=i===0;tnext.disabled=i===D.length-1;
     panel.innerHTML='<div><h3>'+esc(d[0])+'</h3><p class="tag">'+esc(d[1])+'</p></div><ul>'+
       d[2].map(function(x,k){return '<li style="animation-delay:'+(k*60)+'ms">'+esc(x)+'</li>'}).join('')+'</ul>'+
-      '<div class="shot'+(PH[d[0]]==='gate'?' tab':'')+'"><img src="'+B+IM[PH[d[0]]]+'" alt="On Cue Home app: '+esc(d[0])+'" width="'+(PH[d[0]]==='gate'?1114:PH[d[0]]==='bell'?922:640)+'" height="'+(PH[d[0]]==='gate'?1564:PH[d[0]]==='bell'?1400:1320)+'"></div>';
+      '<div class="shot'+(PH[d[0]]==='gate'?' tab':PH[d[0]]==='bell'?' duo':'')+'"><img src="'+B+IM[PH[d[0]]]+'" alt="On Cue Home app: '+esc(d[0])+'" width="'+(PH[d[0]]==='gate'?1114:PH[d[0]]==='bell'?942:640)+'" height="'+(PH[d[0]]==='gate'?1564:PH[d[0]]==='bell'?1472:1320)+'">'+(PH[d[0]]==='bell'?'<img src="'+B+'doorbell-watch-list.webp" alt="Apple Watch doorbell notification list" width="942" height="1472">':'')+'</div>';
   }
   function center(i,smooth){
     var t=tiles.children[i];lockUntil=performance.now()+800;
