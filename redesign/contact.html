@@ -15,6 +15,7 @@
 .oc *,.oc *::before,.oc *::after{box-sizing:border-box}
 .oc a{color:inherit;text-decoration:none}
 .oc h1,.oc h2,.oc h3,.oc p{margin:0;font-family:inherit}
+.oc h1,.oc h2,.oc h3,.oc h4{color:inherit}
 .oc section{background:#fff;position:relative;padding:clamp(80px,12vw,160px) 22px}
 .oc .wrap{max-width:1080px;margin:0 auto}
 .oc .center{text-align:center}
@@ -168,6 +169,8 @@
 .oc .phero small{display:block;margin-top:18px;font-size:15px;color:#a1a1a6}
 .oc .reach{display:grid;grid-template-columns:1fr 1fr;gap:16px;max-width:760px;margin:44px auto 0}
 .oc .reach a{display:flex;flex-direction:column;gap:6px;align-items:center;padding:34px 16px;border-radius:24px;background:#fff;box-shadow:0 0 0 1px rgba(0,0,0,.06);transition:transform .3s,box-shadow .3s}
+.oc .reach a{position:relative}
+.oc .reach a::after{content:"";position:absolute;left:0;right:0;top:0;bottom:-8px}
 .oc .reach a:hover{transform:translateY(-4px);box-shadow:0 18px 40px rgba(0,0,0,.1)}
 .oc .reach small{font-size:14px;font-weight:600;color:var(--orange);letter-spacing:.02em;text-transform:uppercase}
 .oc .reach b{font-size:clamp(19px,2.4vw,26px);font-weight:700;letter-spacing:-.02em;overflow-wrap:anywhere;text-align:center}
@@ -200,6 +203,7 @@ if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es
 .oc *,.oc *::before,.oc *::after{box-sizing:border-box}
 .oc a{color:inherit;text-decoration:none}
 .oc h1,.oc h2,.oc h3,.oc p{margin:0;font-family:inherit}
+.oc h1,.oc h2,.oc h3,.oc h4{color:inherit}
 .oc section{background:#fff;position:relative;padding:clamp(80px,12vw,160px) 22px}
 .oc .wrap{max-width:1080px;margin:0 auto}
 .oc .center{text-align:center}
@@ -353,6 +357,8 @@ if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es
 .oc .phero small{display:block;margin-top:18px;font-size:15px;color:#a1a1a6}
 .oc .reach{display:grid;grid-template-columns:1fr 1fr;gap:16px;max-width:760px;margin:44px auto 0}
 .oc .reach a{display:flex;flex-direction:column;gap:6px;align-items:center;padding:34px 16px;border-radius:24px;background:#fff;box-shadow:0 0 0 1px rgba(0,0,0,.06);transition:transform .3s,box-shadow .3s}
+.oc .reach a{position:relative}
+.oc .reach a::after{content:"";position:absolute;left:0;right:0;top:0;bottom:-8px}
 .oc .reach a:hover{transform:translateY(-4px);box-shadow:0 18px 40px rgba(0,0,0,.1)}
 .oc .reach small{font-size:14px;font-weight:600;color:var(--orange);letter-spacing:.02em;text-transform:uppercase}
 .oc .reach b{font-size:clamp(19px,2.4vw,26px);font-weight:700;letter-spacing:-.02em;overflow-wrap:anywhere;text-align:center}
@@ -369,7 +375,6 @@ if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es
         <a href="tel:+442036270738"><small>Call us</small><b>+44 (0)203 627 0738</b></a>
         <a href="mailto:hello@oncuehome.com"><small>Email us</small><b>hello@oncuehome.com</b></a>
       </div>
-      <p class="fine" data-r>We’ll only use your details to respond to your enquiry. See our <a href="/privacy">Privacy Policy</a> for how we handle your data.</p>
     </div>
   </section>
 </div>

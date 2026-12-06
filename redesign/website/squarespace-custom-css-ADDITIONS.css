@@ -287,3 +287,62 @@ html body form input::placeholder,
 html body form textarea::placeholder {
   font-family: "Inter", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif !important;
 }
+
+/* ---------------------------------------------------------------------
+   14. Contact form sizes. Match the site type scale: labels 15px, the
+       "(required)" tag smaller and grey, fields 16px (stops iOS zooming in),
+       helper and privacy text 14px, centred under the form.
+   --------------------------------------------------------------------- */
+html body form label.title,
+html body form .title,
+html body form legend {
+  font-size: 15px !important;
+  font-weight: 500 !important;
+  line-height: 1.3 !important;
+  letter-spacing: -0.01em !important;
+  color: #1d1d1f !important;
+}
+html body form .title .required,
+html body form .required {
+  font-size: 13px !important;
+  font-weight: 400 !important;
+  color: #6e6e73 !important;
+}
+html body form input[type="text"],
+html body form input[type="email"],
+html body form input[type="tel"],
+html body form input[type="number"],
+html body form textarea,
+html body form select {
+  font-size: 16px !important;
+  font-weight: 400 !important;
+  letter-spacing: -0.01em !important;
+  color: #1d1d1f !important;
+}
+html body form .form-submission-text,
+html body form .description,
+html body form .form-description,
+html body .sqs-block-form .form-wrapper p,
+html body .sqs-block-form .form-wrapper small {
+  font-size: 14px !important;
+  line-height: 1.45 !important;
+  color: #6e6e73 !important;
+}
+
+/* ---------------------------------------------------------------------
+   15. No stray white space under On Cue blocks: the section holding a block
+       gets no padding or minimum height of its own.
+   --------------------------------------------------------------------- */
+html body .page-section:has(.oc) {
+  min-height: 0 !important;
+  padding-top: 0 !important;
+  padding-bottom: 0 !important;
+}
+html body .page-section:has(.oc) .fluid-engine,
+html body .page-section:has(.oc) .content-wrapper {
+  padding-top: 0 !important;
+  padding-bottom: 0 !important;
+  row-gap: 0 !important;
+  min-height: 0 !important;
+}
+html body .sqs-block-code:has(.oc) { margin-bottom: 0 !important; }
