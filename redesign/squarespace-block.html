@@ -72,6 +72,88 @@
 .oc .tile[aria-selected="true"] svg{stroke:var(--orange-2)}
 .oc .panel{touch-action:pan-y pinch-zoom;text-align:left;max-width:1080px;margin:14px auto 0;background:#fff;border-radius:28px;padding:clamp(28px,5vw,64px);display:grid;grid-template-columns:1fr 1.25fr minmax(0,230px);gap:clamp(24px,5vw,64px);align-items:start;min-height:360px;box-shadow:0 0 0 1px rgba(0,0,0,.04)}
 @media(max-width:820px){.oc .panel{grid-template-columns:1fr}.oc .panel .shot{max-width:220px;margin:0 auto}}
+@media(min-width:821px){.oc .panel.tabp{width:min(1240px,calc(100vw - 44px));max-width:none;margin-left:calc(50% - min(620px,50vw - 22px));margin-right:0;grid-template-columns:minmax(0,.9fr) minmax(0,1.3fr) clamp(250px,34%,460px);align-items:center;padding-top:clamp(28px,3.5vw,48px);padding-bottom:clamp(28px,3.5vw,48px);min-height:clamp(500px,42.5vw,545px)}.oc .panel.tabp h3{font-size:clamp(32px,4.4vw,56px)}.oc .panel.tabp .shot{justify-self:end;width:100%}}
+
+.oc .panel .shot.pair{display:flex;align-items:flex-end;gap:4px}
+.oc .panel .shot.pair>img:first-child{flex:0 0 52%;width:52%}
+.oc .panel .shot.pair>img+img,.oc .panel .shot.pair>.duo,.oc .panel .shot.pair>.duo.ph+img,.oc .panel .shot.pair>.crop+.duo{flex:1 1 0;min-width:0;width:auto}
+@media(max-width:820px){.oc .panel .shot.pair,.oc .panel .shot.tab{width:100%;max-width:340px}}
+.oc .panel .shot.pair>.crop,.oc .panel .shot.pair>.duo.ph{flex:0 0 52%;width:52%;aspect-ratio:640/1170;overflow:hidden;-webkit-mask-image:linear-gradient(#000 92%,transparent);mask-image:linear-gradient(#000 92%,transparent)}
+.oc .panel .shot.pair.solo{justify-content:center;align-items:center}
+.oc .panel .shot.pair{filter:drop-shadow(0 14px 24px rgba(0,0,0,.18))}
+.oc .panel .shot.pair img,.oc .panel .shot.pair .duo img{filter:none}
+.oc .panel .shot.pair.solo>.duo.ph{flex:0 0 56%;width:56%}
+.oc .panel .duo.trio{margin:0;display:block;gap:0;flex-wrap:nowrap;font-size:inherit;font-weight:inherit;color:inherit}
+.oc .panel .duo.trio img:first-child{animation:oc-tri 12s infinite}
+.oc .panel .duo.trio img+img{position:absolute;left:0;top:0;animation:oc-tri 12s infinite}
+.oc .panel .duo.trio img:nth-child(2){animation-delay:-8s}
+.oc .panel .duo.trio img:nth-child(3){animation-delay:-4s}
+@keyframes oc-quint{0%,17.5%{opacity:1}20%,97.5%{opacity:0}100%{opacity:1}}
+.oc .panel .duo.dual img{animation-name:oc-duo-a!important;animation-duration:8s!important;animation-delay:0s!important}
+.oc .panel .duo.dual img:nth-child(2){animation-name:oc-duo-b!important}
+.oc .panel .duo.sept img{animation-name:oc-sept!important;animation-duration:28s!important}
+.oc .panel .duo.sept img:nth-child(2){animation-delay:-24s!important}
+.oc .panel .duo.sept img:nth-child(3){animation-delay:-20s!important}
+.oc .panel .duo.sept img:nth-child(4){animation-delay:-16s!important}
+.oc .panel .duo.sept img:nth-child(5){animation-delay:-12s!important}
+.oc .panel .duo.sept img:nth-child(6){animation-delay:-8s!important}
+.oc .panel .duo.sept img:nth-child(7){animation-delay:-4s!important}
+@keyframes oc-sept{0%,11.8%{opacity:1}14.3%,97.5%{opacity:0}100%{opacity:1}}
+.oc .panel .duo.quint img{animation-name:oc-quint!important;animation-duration:20s!important}
+.oc .panel .duo.quint img:nth-child(2){animation-delay:-16s!important}
+.oc .panel .duo.quint img:nth-child(3){animation-delay:-12s!important}
+.oc .panel .duo.quint img:nth-child(4){animation-delay:-8s!important}
+.oc .panel .duo.quint img:nth-child(5){animation-delay:-4s!important}
+@keyframes oc-quad{0%,21.5%{opacity:1}25%,96.5%{opacity:0}100%{opacity:1}}
+.oc .panel .duo.quad img{animation-name:oc-quad!important;animation-duration:16s!important}
+.oc .panel .duo.quad img:nth-child(2){animation-delay:-12s!important}
+.oc .panel .duo.quad img:nth-child(3){animation-delay:-8s!important}
+.oc .panel .duo.quad img:nth-child(4){animation-delay:-4s!important}
+@keyframes oc-tri{0%,29.5%{opacity:1}33.3%,95.8%{opacity:0}100%{opacity:1}}
+@media(prefers-reduced-motion:reduce){.oc .panel .duo.trio img:first-child{animation:none}.oc .panel .duo.trio img+img{display:none}}
+.oc .panel .duo.trio>img{position:absolute;left:0;top:0;width:100%}
+.oc .panel .duo.trio>img.w{left:7%;top:50%;width:86%;transform:translateY(-50%)}
+@media(min-width:0px){.oc .panel .shot.tab .duo.gate{position:relative;filter:drop-shadow(0 14px 24px rgba(0,0,0,.18))}}
+.oc .panel .duo.gate img{filter:none;animation:none!important}
+.oc .panel .duo.gate>.g1{animation:oc-duo-a 8s infinite}
+.oc .panel .duo.gate>.g2{position:absolute;left:0;top:50%;transform:translateY(-50%);width:100%;animation:oc-duo-b 8s infinite}
+@media(prefers-reduced-motion:reduce){.oc .panel .duo.gate>.g1{animation:none}.oc .panel .duo.gate>.g2{display:none}}
+.oc .panel .shot.tab .duo.sec{position:relative;filter:drop-shadow(0 14px 24px rgba(0,0,0,.18))}
+.oc .panel .duo.sec img{filter:none;animation:none!important}
+.oc .panel .duo.sec>.s2{position:absolute;left:0;top:50%;transform:translateY(-50%);width:100%}
+.oc .panel .duo.sec>.s1{position:relative;margin:15% 0}
+.oc .panel .duo.sec>.s1{animation:oc-duo-a 8s infinite}
+.oc .panel .duo.sec>.s2{left:15%;width:70%;height:0;padding-top:96.25%;overflow:hidden;-webkit-mask-image:linear-gradient(#000 92%,transparent);mask-image:linear-gradient(#000 92%,transparent);animation:oc-duo-b 8s infinite}
+@media(prefers-reduced-motion:reduce){.oc .panel .duo.sec>.s1{animation:none}.oc .panel .duo.sec>.s2{display:none}}
+.oc .panel .duo.sec.tri3>.s1{animation:oc-tri 12s infinite}
+.oc .panel .duo.sec.tri3>.s2{animation:oc-tri 12s infinite;animation-delay:-8s}
+.oc .panel .duo.sec.q4>.s1{animation:oc-quad 16s infinite}
+.oc .panel .duo.sec.q4>.s2{animation:oc-quad 16s infinite;animation-delay:-12s}
+.oc .panel .duo.sec.q4>.s3{animation:oc-quad 16s infinite;animation-delay:-8s}
+.oc .panel .duo.sec.q4>.s4{animation:oc-quad 16s infinite;animation-delay:-4s}
+@media(prefers-reduced-motion:reduce){.oc .panel .duo.sec.q4>.s1{animation:none}.oc .panel .duo.sec.q4>.s3{display:none}}
+.oc .panel .duo.sec.solo>.s1{animation:none}
+.oc .panel .duo.sec>.s5{position:absolute;left:0;top:50%;transform:translateY(-50%);width:100%}
+.oc .panel .duo.sec.gt5>.s1{animation:oc-quint 20s infinite;animation-delay:-12s}
+.oc .panel .duo.sec.gt5>.s5{animation:oc-quint 20s infinite}
+.oc .panel .duo.sec.gt5>.s2{animation:oc-quint 20s infinite;animation-delay:-8s}
+.oc .panel .duo.sec.gt5>.s3{animation:oc-quint 20s infinite;animation-delay:-4s}
+.oc .panel .duo.sec.gt5>.s4{animation:oc-quint 20s infinite;animation-delay:-16s}
+@media(prefers-reduced-motion:reduce){.oc .panel .duo.sec.gt5>.s1{animation:none}.oc .panel .duo.sec.gt5>.s3{display:none}}
+.oc .panel .duo.sec.gt>.s5{animation:oc-quad 16s infinite;animation-delay:-12s}
+.oc .panel .duo.sec.gt>.s2{animation:oc-quad 16s infinite;animation-delay:-8s}
+.oc .panel .duo.sec.gt>.s3{animation:oc-quad 16s infinite;animation-delay:-4s}
+@media(prefers-reduced-motion:reduce){.oc .panel .duo.sec>.s5{display:none}}
+.oc .panel .duo.sec>.s2.pr{left:24%;width:52%;padding-top:95.1%}
+.oc .panel .duo.sec>.s3{position:absolute;left:20%;top:50%;transform:translateY(-50%);width:60%;animation:oc-tri 12s infinite;animation-delay:-4s}
+@media(prefers-reduced-motion:reduce){.oc .panel .duo.sec.tri3>.s1{animation:none}.oc .panel .duo.sec>.s3{display:none}}
+.oc .panel .duo.sec>.s2 img{position:absolute;left:0;top:0;width:100%;height:auto}
+.oc .panel .duo{position:relative}
+.oc .panel .duo img:first-child{animation:oc-duo-a 8s infinite}
+.oc .panel .duo img+img{position:absolute;left:0;top:0;animation:oc-duo-b 8s infinite}
+@keyframes oc-duo-a{0%,45%{opacity:1}50%,95%{opacity:0}100%{opacity:1}}
+@keyframes oc-duo-b{0%,45%{opacity:0}50%,95%{opacity:1}100%{opacity:0}}
+@media(prefers-reduced-motion:reduce){.oc .panel .duo img:first-child{animation:none}.oc .panel .duo img+img{display:none}}
 .oc .panel .shot{animation:oc-in .6s both cubic-bezier(.2,.7,.2,1)}
 .oc .panel .shot img{width:100%;height:auto;display:block;filter:drop-shadow(0 14px 24px rgba(0,0,0,.18))}
 .oc .panel h3{font-size:clamp(34px,5vw,56px);font-weight:700;letter-spacing:-.03em}
@@ -164,6 +246,17 @@
 </style>
 
 <div class="oc">
+
+  <nav class="nav" aria-label="Primary">
+    <a class="brand" href="/" aria-label="On Cue Home"><img src="https://images.squarespace-cdn.com/content/v1/69d25b37a4854e48eb6451d5/205bea58-7215-4366-9e5f-3cac5996af53/On+Cue+Logo.png?format=500w" alt="On Cue" width="114" height="46"></a>
+    <ul>
+      <li><a href="#oc-app">The app</a></li>
+      <li><a href="#oc-can">What it does</a></li>
+      <li><a href="#oc-why">Why it works</a></li>
+      <li><a href="#oc-us">Why On Cue</a></li>
+    </ul>
+    <a class="cta" href="/contact">Get in touch</a>
+  </nav>
 
   <header class="hero">
     <div class="inner">
@@ -271,6 +364,10 @@
       <div class="trio" data-r><span>Free consultation</span><span>Apple smart home specialists</span><span>25+ years’ experience</span></div>
     </div>
   </section>
+
+  <footer class="foot">
+    © On Cue Home <a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="/cookies">Cookies</a>
+  </footer>
 </div>
 
 <script>
@@ -288,31 +385,46 @@
     Water:'<path d="M12 3s6 6.500 6 11a6 6 0 01-12 0c0-4.500 6-11 6-11z"/>',
     Appliances:'<rect x="5" y="3" width="14" height="18" rx="2"/><circle cx="12" cy="14" r="4"/><path d="M8 7h.01M11 7h.01"/>'
   };
-  var B='https://oncuehome.github.io/site-assets/home-screenshots/',IM={entry:'entryway.webp',garden:'garden.webp',kitchen:'kitchen.webp',family:'family-room.webp',halls:'hallways.webp',guest:'guest-master.webp',laundry:'laundry.webp'};
-  var PH={Gates:'garden',Doors:'entry',Doorbells:'entry',Security:'garden',Lights:'kitchen','Music & TV':'family','Climate':'halls',Blinds:'guest',Water:'garden',Appliances:'laundry'};
-  Object.keys(IM).forEach(function(k){(new Image()).src=B+IM[k]});
+  var B='https://oncuehome.github.io/site-assets/home-screenshots/',IM={entry:'entryway.webp',garden:'garden.webp',kitchen:'kitchen.webp',family:'family-room.webp',halls:'hallways.webp',guest:'guest-master.webp',laundry:'appliances-laundry.webp',doors:'doors.webp',gate:'gate-ipad.webp',bell:'doorbell-watch.webp'};
+  var PH={Gates:'gate',Doors:'doors',Doorbells:'bell',Security:'security',Lights:'lights','Music & TV':'family','Climate':'halls',Blinds:'guest',Water:'garden',Appliances:'laundry'};
+  Object.keys(IM).forEach(function(k){(new Image()).src=B+IM[k]+'?v=57'});['doorbell-watch-list.webp','doors-watch.webp','doorbell-phone.webp','doors-phone2.webp','lights-kitchen.webp','lights-slider.webp','lights-colours.webp','gate-carplay.webp','security-ipad.webp','security-phone.webp','family-ipad.webp','lights-automation.webp','music-remote-phone.webp','music-remote-watch.webp','security-cam-phone.webp','doors-lock.webp','gates-siri.webp','blinds-scene.webp','blinds-home.webp','blinds-room.webp','blinds-slider.webp','blinds-watch.webp','water-siri.webp','water-sprinklers.webp','water-garden.webp','water-leak.webp','water-valves.webp','appl-washer.webp','appl-kitchen.webp','appl-dishwasher.webp','appl-coffee.webp','appl-siri2.webp','security-cam-watch.webp','music-siri.webp','lights-siri.webp','climate-thermostat.webp','climate-towel.webp'].forEach(function(f){(new Image()).src=B+f+'?v=57'});
   var D=[
-   ['Gates','Flick a switch, tap a widget, say a word.',['Flick a switch in the hallway or out in the garden.','Tap a CarPlay widget on your car’s screen.','Run a scene from your TV – “Someone’s Here” opens the gate.','Tap the gate in the Home app, from anywhere.','Ask Siri on any Apple device: “Siri, open the gate.”']],
-   ['Doors','Your phone, your finger, your key.',['Tap your iPhone or Apple Watch on the keypad at the door.','Press your finger on the fingerprint reader.','Enter your personal code on the keypad.','Tap the door lock in the Home app, from anywhere.','Get notified when a door is locked or unlocked.','Use your key – a normal key still works.']],
+   ['Doors','Your phone, your finger, your key.',['Tap your iPhone or Apple Watch on the keypad at the door.','Press your finger on the fingerprint reader or enter your code on the keypad.','Tap the door lock in the Home app, from anywhere.','Get notified when a door is locked or unlocked.','Use your key – a normal key still works.']],
+   ['Gates','Flick a switch, tap a widget, say a word.',['Tap a widget on your CarPlay screen.','Ask Siri on any Apple device: “Siri, open the gate.”','Tap the gate in the Home app, from anywhere.','Flick a switch in the hallway or out in the garden.','Run a scene from your TV – “Someone’s Here” opens the gate.']],
    ['Doorbells','See who’s there from anywhere.',['Get notified with a picture when someone rings the doorbell.','Hear the doorbell on every Sonos speaker in the house.','Talk to visitors on your iPhone, from anywhere.','See who’s at the door on your Apple TV, without stopping what you’re watching.']],
-   ['Security','Watching over things, quietly.',['Get notified with a picture when a camera sees movement.','Arm and disarm automatically – the alarm sets itself when everyone leaves and turns off as you arrive home.','Check any camera in the Home app, from anywhere.','Set an automation – when a camera sees someone after dark, the outside lights turn on.']],
-   ['Lights','The right light, without thinking.',['Adjust the dimmer in the Home app, from anywhere.','Ask Siri on any Apple device: “Siri, turn the bedroom lights to 50%.”','Run a scene – “Good Morning” turns on the kitchen lights.','Set a schedule – at sunset each day, the outside lights turn on.','Use a wall switch – your normal switches still work.']],
-   ['Music & TV','The only box you need.',['Watch everything in one place – Apple TV 4K brings your TV channels and streaming apps together.','Sync your lights to the screen – the room’s lights change colour with what you’re watching, playing or listening to.','Use one remote – the Siri Remote also turns your TV on and off and sets the volume.','Play music in every room on AirPlay speakers such as Sonos.','Control the music around the house from the devices you know and love.','Ask Siri: “Siri, play music downstairs.”','Run a scene – “Movie Night” dims the lights, closes the blinds and turns on the TV.','FaceTime on the big screen using your iPhone as the camera.']],
+   ['Security','Watching over things, quietly.',['Check any camera in the Home app, from anywhere.','Arm and disarm automatically – the alarm sets itself when everyone leaves and turns off as you arrive home.','Get notified with a picture when a camera sees unexpected movement.','Set an automation – when a camera sees someone after dark, the outside lights turn on.']],
+   ['Lights','The right light, without thinking.',['Ask Siri on any Apple device: “Siri, turn the master bedroom lights to 50%.”','Adjust the dimmer in the Home app, from anywhere.','Run a scene – “Good Morning” turns on the kitchen lights.','Set a schedule – at sunset each day, the outside lights turn on.','Use a wall switch – your normal switches still work.']],
+   ['Music & TV','The only box you need.',['Watch everything in one place – both free to air and streaming apps all together.','Your Siri Remote replaces all others and has voice controls.','Colour changing lights that sync with what you are watching.','Play music in every room on AirPlay speakers.','Ask Siri: “Turn off the Family Room TV.”']],
    ['Climate','Comfortable before you arrive.',['Adjust the temperature in the Home app, from anywhere.','Ask Siri on any Apple device: “Siri, set the bedroom to 20 degrees.”','Set a schedule – the heating comes on at sunrise, and the gym air conditioning at 6am.','Use the thermostat in the room.','Use the remote – your air conditioning remote still works.']],
    ['Blinds','Open, close, on schedule.',['Run a scene – “Good Morning” opens the blinds, turns on the kitchen lights and starts the coffee machine.','Set a schedule – at sunset each day, the blinds close.','Tap the blind in the Home app, from anywhere.','Ask Siri on any Apple device: “Siri, open the kitchen blind.”']],
-   ['Water','Smarter with every drop.',['Set a schedule – the sprinklers follow sunrise and sunset through the year.','Save water – watering adjusts to the weather forecast and how wet the soil is.','Ask Siri on any Apple device: “Siri, turn on the garden sprinklers.”','Turn on the sprinklers in the Home app or the irrigation app, from anywhere.','Get notified when a leak sensor finds water – and the water turns off automatically.','Turn off the water to the house in the Home app, from anywhere.']],
-   ['Appliances','Know before you walk in.',['See if the washing machine or dryer is still running in the Home app, from anywhere.','See if the dishwasher is still running in the Home app, from anywhere.','Run a scene – “Good Morning” starts the coffee machine, ready when you come down.','Ask Siri on any Apple device: “Siri, turn on the coffee machine.”','Turn appliances on or off in the Home app, from anywhere.']]
+   ['Water','Smarter with every drop.',['Ask Siri on any Apple device: “Siri, turn on the back grass sprinkler.”','Turn on the sprinklers in the Home app or the irrigation app, from anywhere.','Get notified when a leak sensor finds water – and the water turns off automatically.','Turn off the water to the house in the Home app, from anywhere.','Set a schedule – watering follows the seasons and the weather, so you save water.']],
+   ['Appliances','Know before you walk in.',['See if the washing machine or dryer is still running in the Home app, from anywhere.','See if the dishwasher is still running in the Home app, from anywhere.','Run a scene – “Good Morning” starts the coffee machine, ready when you come down.','Ask Siri on any Apple device: “Siri, turn off the coffee machine.”','Turn appliances on or off in the Home app, from anywhere.']]
   ];
   var tiles=root.querySelector('#oc-tiles'), panel=root.querySelector('#oc-panel');
   var cur=-1,lockUntil=0,tprev=root.querySelector('#oc-tprev'),tnext=root.querySelector('#oc-tnext');
   function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;')}
+  function shotHTML(d){
+    var k=PH[d[0]],alt=esc(d[0]);
+    function im(f,w,h,a){return '<img src="'+B+f+'?v=57" alt="'+a+'" width="'+w+'" height="'+h+'">'}
+    if(k==='gate')return '<div class="shot tab"><div class="duo sec gt5"><div class="s1">'+im(IM[k],1608,1156,'iPad: the Gate in the Home app')+'</div><div class="s5">'+im('gate-carplay.webp',1452,803,'CarPlay: open the gate')+'</div><div class="s2">'+im('security-phone.webp',640,1320,'iPhone widget: gate and door locks')+'</div><div class="s3">'+im('security-watch.webp',560,880,'Apple Watch: gate lock')+'</div><div class="s2 pr s4">'+im('gates-siri.webp',640,1320,'iPhone: Siri says the Gate is unlocked')+'</div></div></div>';
+    if(k==='bell')return '<div class="shot pair solo"><div class="duo ph trio">'+im('doorbell-watch-list.webp',560,880,'Apple Watch notification list').replace('<img','<img class="w"')+im(IM[k],560,880,'Apple Watch doorbell notification').replace('<img','<img class="w"')+im('doorbell-phone.webp',640,1320,'iPhone lock screen: someone rang the doorbell')+'</div></div>';
+    if(k==='doors')return '<div class="shot pair solo"><div class="duo ph trio quad">'+im('doors-phone2.webp',640,1320,'iPhone: hold near the lock')+im('doors-watch.webp',560,880,'Apple Watch: hold near the lock').replace('<img','<img class="w"')+im(IM[k],640,1320,'On Cue Home app: '+alt)+im('doors-lock.webp',640,1320,'iPhone: Front Door was unlocked notification')+'</div></div>';
+    if(k==='security')return '<div class="shot tab"><div class="duo sec tri3"><div class="s1">'+im('security-ipad.webp',1608,1156,'iPad: cameras in the Home app')+'</div><div class="s2 pr">'+im('security-cam-phone.webp',640,1320,'iPhone: cameras in the Home app')+'</div><div class="s3">'+im('security-cam-watch.webp',560,880,'Apple Watch: cameras')+'</div></div></div>';
+    if(k==='family')return '<div class="shot tab"><div class="duo sec q4"><div class="s1">'+im('family-ipad.webp',1608,1156,'iPad: Family Room in the Home app')+'</div><div class="s2 pr">'+im('music-remote-phone.webp',640,1320,'iPhone: Apple TV remote')+'</div><div class="s3">'+im('music-remote-watch.webp',560,880,'Apple Watch: Apple TV remote')+'</div><div class="s2 pr s4">'+im('music-siri.webp',640,1320,'iPhone: Siri turns the Family Room Apple TV off')+'</div></div></div>';
+    if(k==='guest')return '<div class="shot pair solo"><div class="duo ph trio quint">'+im('blinds-scene.webp',640,1320,'Home app: Good Morning scene')+im('blinds-home.webp',640,1320,'Home app: blind in the room')+im('blinds-room.webp',640,1320,'Home app: Guest room blind')+im('blinds-slider.webp',640,1320,'Home app: set the blind position')+im('blinds-watch.webp',560,880,'Apple Watch: blind opening').replace('<img','<img class="w"')+'</div></div>';
+    if(k==='garden')return '<div class="shot pair solo"><div class="duo ph trio quint">'+im('water-siri.webp',640,1320,'iPhone: Siri turns on the Back Grass Sprinkler')+im('water-sprinklers.webp',640,1320,'Home app: turn on the sprinklers')+im('water-leak.webp',640,1320,'iPhone: leak detected notification')+im('water-valves.webp',640,1320,'Home app: turn off the water to the house')+im('water-garden.webp',640,1320,'Home app: Garden scenes, lights and sprinklers')+'</div></div>';
+    if(k==='laundry')return '<div class="shot pair solo"><div class="duo ph trio sept">'+im(IM[k],640,1320,'Home app: Laundry')+im('appl-washer.webp',640,1320,'Home app: Washing Machine')+im('appl-kitchen.webp',640,1320,'Home app: Kitchen')+im('appl-dishwasher.webp',640,1320,'Home app: Main Dishwasher')+im('blinds-scene.webp',640,1320,'Home app: Good Morning scene')+im('appl-coffee.webp',640,1320,'Home app: Coffee Machine')+im('appl-siri2.webp',640,1320,'iPhone: Siri turns off the Coffee Machine')+'</div></div>';
+    if(k==='halls')return '<div class="shot pair solo"><div class="duo ph trio">'+im(IM[k],640,1320,'Home app: Hallways climate')+im('climate-thermostat.webp',640,1320,'Home app: set the temperature')+im('climate-towel.webp',640,1320,'Home app: towel rail schedule')+'</div></div>';
+    if(k==='lights')return '<div class="shot pair solo"><div class="duo ph trio quint">'+im('lights-siri.webp',640,1320,'iPhone: Siri sets the Master Bedroom lights to 50%')+im('lights-slider.webp',640,1320,'Home app: dim a light')+im('lights-kitchen.webp',640,1320,'Home app: Kitchen lights')+im('lights-automation.webp',640,1320,'Home app: sunset automation for the outside lights')+im('lights-colours.webp',640,1320,'Home app: choose a colour')+'</div></div>';
+    return '<div class="shot">'+im(IM[k],640,1320,'On Cue Home app: '+alt)+'</div>';
+  }
   function show(i){
-    var d=D[i];cur=i;
+    var d=D[i];cur=i;panel.classList.toggle('tabp',PH[d[0]]==='gate'||PH[d[0]]==='doors'||PH[d[0]]==='bell'||PH[d[0]]==='lights'||PH[d[0]]==='security'||PH[d[0]]==='family'||PH[d[0]]==='halls'||PH[d[0]]==='garden'||PH[d[0]]==='laundry'||PH[d[0]]==='guest');
     [].forEach.call(tiles.children,function(t,k){t.setAttribute('aria-selected',k===i);t.tabIndex=k===i?0:-1});
     tprev.disabled=i===0;tnext.disabled=i===D.length-1;
     panel.innerHTML='<div><h3>'+esc(d[0])+'</h3><p class="tag">'+esc(d[1])+'</p></div><ul>'+
       d[2].map(function(x,k){return '<li style="animation-delay:'+(k*60)+'ms">'+esc(x)+'</li>'}).join('')+'</ul>'+
-      '<div class="shot"><img src="'+B+IM[PH[d[0]]]+'" alt="On Cue Home app: '+esc(d[0])+'" width="640" height="1320"></div>';
+      shotHTML(d);
   }
   function center(i,smooth){
     var t=tiles.children[i];lockUntil=performance.now()+800;
