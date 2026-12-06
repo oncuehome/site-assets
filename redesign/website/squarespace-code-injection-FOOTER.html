@@ -66,9 +66,10 @@
 </script>
 
 <script>
-/* Cookie Preferences: Squarespace floats this button over the bottom-left of
-   every page, on top of the footer. Once it appears, move it into the footer
-   row so it sits in line with Privacy, Terms and Cookies. */
+/* Cookie Preferences: Squarespace floats its own button over the bottom-left of
+   every page, on top of the footer. The original button stays where it is (so
+   its click handling keeps working) but is hidden, and a "Cookie Preferences"
+   link in the footer row clicks it for the visitor. */
 (function () {
   function findBtn() {
     var els = document.querySelectorAll('button, a, [role="button"]');
@@ -82,10 +83,18 @@
     var foot = document.querySelector('.oc-site-foot');
     var btn = findBtn();
     if (!foot || !btn) return false;
-    var wrap = btn.parentElement;
-    btn.classList.add('oc-cookie-link');
-    foot.appendChild(btn);
-    if (wrap && wrap !== document.body && !wrap.children.length && !wrap.textContent.trim()) wrap.style.display = 'none';
+    var link = document.createElement('a');
+    link.href = '#';
+    link.className = 'oc-cookie-link';
+    link.textContent = 'Cookie Preferences';
+    link.addEventListener('click', function (e) { e.preventDefault(); btn.click(); });
+    foot.appendChild(link);
+    /* hide the original without removing it, so btn.click() still works */
+    var box = btn.closest('[class*="cookie"]') || btn;
+    box.style.opacity = '0';
+    box.style.pointerEvents = 'none';
+    box.style.position = 'fixed';
+    box.style.left = '-9999px';
     return true;
   }
   function start() {
