@@ -237,3 +237,31 @@ html body .gdpr-cookie-banner a:hover { text-decoration: underline !important; }
     backdrop-filter: none;
   }
 }
+
+/* ---------------------------------------------------------------------
+   12. Full-width pages. The On Cue blocks draw their own full-width bands
+       (hero, photo banner, grey sections). Squarespace's Page Width (Max)
+       and Site Margin would otherwise squeeze them into a narrower box,
+       so each block breaks out to the full window width.
+   --------------------------------------------------------------------- */
+html body { overflow-x: clip; }
+html body .sqs-block-code:has(.oc) .sqs-block-content,
+html body .sqs-block-code:has(.oc) .sqs-block-content > div {
+  margin: 0 !important;
+  padding: 0 !important;
+}
+html body .oc {
+  width: 100vw;
+  max-width: 100vw;
+  position: relative;
+  left: 50%;
+  margin-left: -50vw !important;
+  margin-right: 0 !important;
+}
+html body .page-section:has(.oc),
+html body .page-section:has(.oc) .content-wrapper,
+html body .page-section:has(.oc) .content {
+  padding-top: 0 !important;
+  padding-bottom: 0 !important;
+  max-width: none !important;
+}
