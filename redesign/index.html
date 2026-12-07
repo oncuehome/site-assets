@@ -167,6 +167,7 @@
 .oc .panel .shot.pair.has-sx{position:relative}
 .oc .panel .sx{position:absolute;left:0;top:50%;transform:translateY(-50%);width:100%;height:0;padding-top:var(--pt,86.6%);overflow:hidden;-webkit-mask-image:linear-gradient(#000 88%,transparent);mask-image:linear-gradient(#000 88%,transparent);pointer-events:none}
 .oc .panel .sx img{position:absolute;left:0;top:0;width:100%;height:auto;filter:none;transform:translateY(var(--ty,0))}
+.oc .grad.lt{background-image:linear-gradient(92deg,#F79917 0%,#ff7a2e 55%,#ff5a3d 100%)}
 .oc .panel .sx.nb{-webkit-mask-image:linear-gradient(transparent,#000 22%,#000 78%,transparent);mask-image:linear-gradient(transparent,#000 22%,#000 78%,transparent)}
 .oc .panel .sx.wl{left:22%;width:56%;padding-top:69%}
 .oc .panel .sx.q4a{animation:oc-quad 16s infinite}
@@ -320,7 +321,7 @@
   <section class="grey" id="oc-can">
     <div class="wrap center">
       <p class="eyebrow" data-r>What On Cue can do</p>
-      <h2 class="h2" data-r>Every part of your home.<br>Your way.</h2>
+      <h2 class="h2" data-r><span class="grad lt">Every part of your home.<br>Your way.</span></h2>
       <p class="lede" data-r>Choose a tile to see how it works. Use your iPhone, iPad, Apple Watch, Mac, HomePod, Apple TV, HomeView, Siri, CarPlay or the switch on the wall — whatever suits the moment.</p>
       <div class="tiles" role="tablist" aria-label="Home capabilities" id="oc-tiles"></div>
       <div class="tarrows"><button class="arrow" id="oc-tprev" aria-label="Previous">‹</button><button class="arrow" id="oc-tnext" aria-label="Next">›</button></div>
@@ -330,7 +331,7 @@
 
   <section id="oc-connect">
     <div class="wrap center">
-      <h2 class="h2" data-r>We make the seemingly impossible, possible.</h2>
+      <h2 class="h2" data-r><span class="grad lt">We make the seemingly impossible, possible.</span></h2>
       <p class="lede" data-r>Not all smart home products work natively with Apple Home. We bridge that gap, so you can choose the best product for every job — and it all appears, in sync, in your Home app.</p>
       <div class="bgrid" data-r aria-label="Examples of brands we connect"><div class="bt"><img src="https://oncuehome.github.io/site-assets/logos/ring.png" alt="Ring" style="--h:48px" width="700" height="448" loading="lazy" decoding="async"></div><div class="bt"><img src="https://oncuehome.github.io/site-assets/logos/google-home.png" alt="Google Home" style="--h:64px" width="900" height="546" loading="lazy" decoding="async"></div><div class="bt"><img src="https://oncuehome.github.io/site-assets/logos/shelly.png" alt="Shelly" style="--h:38px" width="670" height="195" loading="lazy" decoding="async"></div><div class="bt"><img src="https://oncuehome.github.io/site-assets/logos/anker-eufy.png" alt="Anker eufy" style="--h:58px" width="603" height="304" loading="lazy" decoding="async"></div></div>
 
@@ -343,7 +344,7 @@
   <section class="dark" id="oc-why">
     <div class="wrap center">
       <p class="eyebrow" data-r>Sound familiar?</p>
-      <h2 class="h2" data-r>A smart home that's more work<br>than the one it replaced.</h2>
+      <h2 class="h2" data-r><span class="grad">A smart home that's more work<br>than the one it replaced.</span></h2>
       <p class="lede" data-r>Multiple apps, devices that won't talk to each other.</p>
       <div class="cards">
         <div class="card" data-r><span class="n">01</span><div><h3>Multiple apps</h3><p>Separate apps for the lights, the cameras, the heating — none of them talking to each other.</p></div></div>
@@ -356,7 +357,7 @@
   <section>
     <div class="wrap center">
       <p class="eyebrow" data-r>The solution</p>
-      <h2 class="h2" data-r>A smart home built around you<br>on the Apple devices you already own.</h2>
+      <h2 class="h2" data-r><span class="grad lt">A smart home built around you<br>on the Apple devices you already own.</span></h2>
       <div class="steps">
         <div class="step" style="--i:0" data-r><span class="big grad">Just works.</span><p>Everything in your smart home works without you having to think about it.</p></div>
         <div class="step" style="--i:1" data-r><span class="big grad">One app.</span><p>A single app controls everything, on the devices you know and love.</p></div>
@@ -371,7 +372,7 @@
     <div class="wrap split">
       <div class="splittext">
         <p class="eyebrow" data-r>Designed for you</p>
-        <h2 class="h2" data-r>Every home is different.</h2>
+        <h2 class="h2" data-r><span class="grad lt">Every home is different.</span></h2>
         <p class="lede" data-r>A brand-new build or a home you’ve loved for years — we design the system around the way you live, then look after it.</p>
         <div class="btns left" data-r><a class="btn primary" href="/contact">Free consultation</a></div>
       </div>
@@ -386,7 +387,7 @@
   <section id="oc-us">
     <div class="wrap center">
       <p class="eyebrow" data-r>Why On Cue?</p>
-      <h2 class="h2" data-r>Apple smart home specialists.</h2>
+      <h2 class="h2" data-r><span class="grad lt">Apple smart home specialists.</span></h2>
       <div class="stat grad" data-r style="margin-top:40px"><span data-count="25">25</span><small>+ years</small></div>
       <p class="lede" data-r>We've spent over 25 years making technology work. We know how to get everything connected, configured and ready to use — with support whenever you need it.</p>
     </div>
@@ -449,7 +450,7 @@
     if(k==='security')return '<div class="shot tab"><div class="duo sec tri3"><div class="s1">'+im('security-ipad.webp',1608,1156,'iPad: cameras in the Home app')+'</div><div class="s2 pr cut2">'+im('security-cam-phone.webp',640,1320,'iPhone: cameras in the Home app')+'</div><div class="s3">'+im('security-cam-watch.webp',560,880,'Apple Watch: cameras')+'</div></div></div>';
     if(k==='family')return '<div class="shot tab"><div class="duo sec q4"><div class="s1">'+im('family-ipad.webp',1608,1156,'iPad: Family Room in the Home app')+'</div><div class="s2 pr">'+im('music-remote-phone.webp',640,1320,'iPhone: Apple TV remote')+'</div><div class="s3">'+im('music-remote-watch.webp',560,880,'Apple Watch: Apple TV remote')+'</div><div class="s2 pr s4">'+im('music-siri.webp',640,1320,'iPhone: Siri turns the Family Room Apple TV off')+'</div></div></div>';
     if(k==='guest')return '<div class="shot pair solo"><div class="duo ph trio quad">'+im('blinds-scene.webp',640,1320,'Home app: Good Morning scene')+im('blinds-room.webp',640,1320,'Home app: Guest room blind')+im('blinds-slider.webp',640,1320,'Home app: set the blind position')+im('blinds-watch.webp',560,880,'Apple Watch: blind opening').replace('<img','<img class="w"')+'</div></div>';
-    if(k==='garden')return '<div class="shot pair solo has-sx"><div class="duo ph trio quint">'+imh('water-siri.webp',640,1320,'iPhone: Siri turns on the Back Grass Sprinkler')+im('water-sprinklers.webp',640,1320,'Home app: turn on the sprinklers')+imh('water-leak.webp',640,1320,'iPhone: leak detected notification')+im('water-valves.webp',640,1320,'Home app: turn off the water to the house')+im('water-garden.webp',640,1320,'Home app: Garden scenes, lights and sprinklers')+'</div><div class="sx q5">'+im('water-siri.webp',640,1320,'iPhone: Siri turns on the Back Grass Sprinkler')+'</div><div class="sx q5c" style="--pt:60%;--ty:-1.1%">'+im('water-leak.webp',640,1320,'iPhone: leak detected notification')+'</div></div>';
+    if(k==='garden')return '<div class="shot pair solo has-sx"><div class="duo ph trio quint">'+imh('water-siri.webp',640,1320,'iPhone: Siri turns on the Back Grass Sprinkler')+im('water-sprinklers.webp',640,1320,'Home app: turn on the sprinklers')+imh('water-leak.webp',640,1320,'iPhone: leak detected notification')+im('water-valves.webp',640,1320,'Home app: turn off the water to the house')+im('water-garden.webp',640,1320,'Home app: Garden scenes, lights and sprinklers')+'</div><div class="sx q5">'+im('water-siri.webp',640,1320,'iPhone: Siri turns on the Back Grass Sprinkler')+'</div><div class="sx q5c" style="--pt:62%;--ty:0">'+im('water-leak.webp',640,1320,'iPhone: leak detected notification')+'</div></div>';
     if(k==='laundry')return '<div class="shot pair solo has-sx"><div class="duo ph trio sept">'+im(IM[k],640,1320,'Home app: Laundry')+im('appl-washer.webp',640,1320,'Home app: Washing Machine')+im('appl-kitchen.webp',640,1320,'Home app: Kitchen')+im('appl-dishwasher.webp',640,1320,'Home app: Main Dishwasher')+im('blinds-scene.webp',640,1320,'Home app: Good Morning scene')+im('appl-coffee.webp',640,1320,'Home app: Coffee Machine')+imh('appl-siri2.webp',640,1320,'iPhone: Siri turns off the Coffee Machine')+'</div><div class="sx s7">'+im('appl-siri2.webp',640,1320,'iPhone: Siri turns off the Coffee Machine')+'</div></div>';
     if(k==='halls')return '<div class="shot pair solo"><div class="duo ph trio">'+im(IM[k],640,1320,'Home app: Hallways climate')+im('climate-thermostat.webp',640,1320,'Home app: set the temperature')+im('climate-towel.webp',640,1320,'Home app: towel rail schedule')+'</div></div>';
     if(k==='lights')return '<div class="shot pair solo has-sx"><div class="duo ph trio quint">'+imh('lights-siri.webp',640,1320,'iPhone: Siri sets the Master Bedroom lights to 50%')+im('lights-slider.webp',640,1320,'Home app: dim a light')+im('lights-kitchen.webp',640,1320,'Home app: Kitchen lights')+im('lights-automation.webp',640,1320,'Home app: sunset automation for the outside lights')+im('lights-colours.webp',640,1320,'Home app: choose a colour')+'</div><div class="sx q5">'+im('lights-siri.webp',640,1320,'iPhone: Siri sets the Master Bedroom lights to 50%')+'</div></div>';
