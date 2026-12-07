@@ -255,6 +255,8 @@
 .oc .cta-sec::before{content:"";position:absolute;left:50%;top:50%;width:min(1100px,150vw);aspect-ratio:1;transform:translate(-50%,-50%);background:radial-gradient(circle,rgba(247,153,23,.32),transparent 60%);animation:oc-breathe 8s ease-in-out infinite}
 .oc .cta-sec .wrap{position:relative}
 .oc .cta-sec .h2{font-size:clamp(46px,8.5vw,112px);letter-spacing:-.045em;line-height:1}
+.oc .hero h1,.oc .cta-sec .h2{background:linear-gradient(92deg,#ffd27a 0%,#F79917 45%,#ff6a3d 100%);-webkit-background-clip:text;background-clip:text;color:transparent;padding-bottom:.08em}
+.oc .hero h1 .grad,.oc .cta-sec .h2 .grad{background:none;-webkit-background-clip:border-box;background-clip:border-box;color:inherit}
 .oc .cta-sec .lede{color:#f5f5f7;text-shadow:0 2px 18px rgba(0,0,0,.7)}
 .oc .cta-sec .btns{display:flex;gap:14px;justify-content:center;align-items:center;flex-wrap:wrap;margin-top:34px}
 .oc .cta-sec .btn.primary{font-size:19px;padding:16px 34px;box-shadow:0 10px 40px rgba(247,153,23,.45)}
@@ -509,5 +511,3 @@
     new IntersectionObserver(function(es,o){
       if(es[0].isIntersecting&&!nudged){nudged=true;o.disconnect();
         setTimeout(function(){if(cur!==0||tiles.scrollLeft>2)return;lockUntil=performance.now()+1500;tiles.scrollTo({left:70,behavior:'smooth'});
-          setTimeout(function(){if(tiles.scrollLeft<=80){lockUntil=performance.now()+900;tiles.scrollTo({left:0,behavior:'smooth'})}},650)},500)}
-    },{threshold:.6}).observe(tiles);
