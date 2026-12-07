@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>On Cue – Brand font guide</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+<style>
+:root{--orange:#F79917;--ink:#1d1d1f;--ink2:#6e6e73;--bg2:#f5f5f7}
+*{box-sizing:border-box}body{margin:0;font-family:"Inter",-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;color:var(--ink);background:#fff;letter-spacing:-.012em;line-height:1.4}
+.w{max-width:1040px;margin:0 auto;padding:0 24px}
+header{background:#000;color:#fff;padding:90px 0 70px}
+header h1{font-size:clamp(44px,8vw,96px);font-weight:700;letter-spacing:-.045em;line-height:1;margin:0;background:linear-gradient(92deg,#ffd27a,#F79917 45%,#ff6a3d);-webkit-background-clip:text;background-clip:text;color:transparent}
+header p{color:#c7c7cc;font-size:22px;font-weight:500;margin:18px 0 0}
+section{padding:56px 0;border-bottom:1px solid #e5e5ea}
+h2{font-size:34px;letter-spacing:-.03em;margin:0 0 6px}h2+p{color:var(--ink2);margin:0 0 26px;font-size:17px}
+table{width:100%;border-collapse:collapse;font-size:15px}th{text-align:left;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--orange);padding:8px 10px;border-bottom:2px solid var(--ink)}
+td{padding:14px 10px;border-bottom:1px solid #e5e5ea;vertical-align:middle}td code{background:var(--bg2);padding:2px 6px;border-radius:5px;font-size:13px}
+.sw{display:flex;gap:14px;flex-wrap:wrap}.sw div{width:150px;border-radius:14px;overflow:hidden;box-shadow:0 0 0 1px rgba(0,0,0,.08);font-size:13px}.sw i{display:block;height:80px}.sw b{display:block;padding:10px 12px 0}.sw span{display:block;padding:0 12px 10px;color:var(--ink2)}
+.big{font-size:clamp(90px,16vw,200px);font-weight:700;letter-spacing:-.05em;line-height:1}
+.wt{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}.wt div{background:var(--bg2);border-radius:16px;padding:20px}.wt strong{font-size:40px;display:block;letter-spacing:-.03em}
+.grad{background:linear-gradient(92deg,#ffd27a,#F79917 45%,#ff6a3d);-webkit-background-clip:text;background-clip:text;color:transparent}
+.note{background:var(--bg2);border-radius:16px;padding:18px 22px;font-size:15px;color:#3a3a3c;margin-top:22px}
+</style></head><body>
+<header><div class="w"><h1>On Cue Home</h1><p>Brand font guide – typography, colour and image sizes, taken from oncuehome.com</p></div></header>
+
+<section><div class="w"><h2>Typeface</h2><p>One family everywhere: Inter (Google Fonts), falling back to the Apple system font.</p>
+<div class="big">Aa</div>
+<p style="font-size:20px;color:var(--ink);margin-top:10px"><b>Inter</b> – weights 400, 500, 600, 700 and 800 are loaded.</p>
+<div class="note"><b>Font stack:</b> <code>"Inter", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif</code><br><b>Load:</b> <code>https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap</code></div>
+<div class="wt" style="margin-top:26px"><div><strong style="font-weight:500">Medium 500</strong>Body, lists, subtitles, buttons</div><div><strong style="font-weight:600">Semibold 600</strong>Eyebrows, tile names, key lines</div><div><strong style="font-weight:700">Bold 700</strong>All headings, big numbers, labels</div></div></div></section>
+
+<section><div class="w"><h2>Type scale</h2><p>Sizes use fluid <code>clamp(min, preferred, max)</code>: they grow with the screen between the minimum (phone) and maximum (large desktop). Tracking is tightened as sizes grow.</p>
+<table><tr><th>Style</th><th>Size (min – max)</th><th>Weight</th><th>Tracking</th><th>Line height</th><th>Where</th></tr>
+<tr><td><span style="font-size:34px;font-weight:700;letter-spacing:-.045em" class="grad">Hero</span></td><td><code>46px – 128px</code> (9.5vw)</td><td>700</td><td>-4.5%</td><td>0.98</td><td>Home hero heading</td></tr>
+<tr><td><span style="font-size:30px;font-weight:700;letter-spacing:-.045em" class="grad">Closing</span></td><td><code>46px – 112px</code> (8.5vw)</td><td>700</td><td>-4.5%</td><td>1.0</td><td>“Ready when you are”</td></tr>
+<tr><td><span style="font-size:30px;font-weight:700;letter-spacing:-.045em" class="grad">Banner</span></td><td><code>44px – 96px</code> (8vw)</td><td>700</td><td>-4.5%</td><td>1.0</td><td>Contact, Privacy, Terms, Cookies, Thank you</td></tr>
+<tr><td><span style="font-size:30px;font-weight:700;letter-spacing:-.03em">Section heading</span></td><td><code>34px – 72px</code> (6vw)</td><td>700</td><td>-3%</td><td>1.05</td><td>Every part of your home…</td></tr>
+<tr><td><span style="font-size:30px;font-weight:700;letter-spacing:-.03em">Tile heading</span></td><td><code>34px – 56px</code> (5vw); phone <code>44px – 56px</code></td><td>700</td><td>-3%</td><td>1.0 (phone)</td><td>Gates, Lights, Water…</td></tr>
+<tr><td><span style="font-size:30px;font-weight:700;letter-spacing:-.04em">Big step number</span></td><td><code>44px – 88px</code> (7vw)</td><td>700</td><td>-4%</td><td>1.0</td><td>How it works steps</td></tr>
+<tr><td><span style="font-size:30px;font-weight:700;letter-spacing:-.06em">Stat</span></td><td><code>110px – 300px</code> (24vw)</td><td>700</td><td>-6%</td><td>0.9</td><td>Large statistic</td></tr>
+<tr><td><span style="font-size:26px;font-weight:700;letter-spacing:-.025em">Card heading</span></td><td><code>30px</code></td><td>700</td><td>-2.5%</td><td>–</td><td>Problem cards</td></tr>
+<tr><td><span style="font-size:22px;font-weight:500;letter-spacing:-.01em">Lede</span></td><td><code>18px – 26px</code> (2.2vw)</td><td>500</td><td>-1%</td><td>1.3</td><td>Intro paragraphs</td></tr>
+<tr><td><span style="font-size:22px;font-weight:500;color:#6e6e73">Hero subtitle</span></td><td><code>19px – 30px</code> (2.6vw)</td><td>500</td><td>-1.2%</td><td>1.25</td><td>“Every device. Every brand.”</td></tr>
+<tr><td><span style="font-size:22px;font-weight:600;letter-spacing:-.02em">Step / note line</span></td><td><code>19px – 28px</code> (2.4vw)</td><td>600</td><td>-2%</td><td>1.22</td><td>Step text, notes</td></tr>
+<tr><td><span style="font-size:18px;font-weight:600;color:#F79917">Eyebrow</span></td><td><code>14px – 19px</code> (1.6vw)</td><td>600</td><td>+1%</td><td>–</td><td>“What On Cue can do”</td></tr>
+<tr><td><span style="font-size:19px;font-weight:500;color:#6e6e73">Tile tagline</span></td><td><code>19px</code>; phone <code>21px</code> (600)</td><td>500</td><td>-1.2%</td><td>1.3</td><td>Under tile heading</td></tr>
+<tr><td><span style="font-size:18px;font-weight:500">Capability list</span></td><td><code>18px</code>; phone <code>16px</code></td><td>500</td><td>-0.5%</td><td>1.35</td><td>“What you can do” bullets</td></tr>
+<tr><td><span style="font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#F79917">What you can do</span></td><td><code>13px</code> uppercase</td><td>700</td><td>+8%</td><td>–</td><td>List label</td></tr>
+<tr><td><span style="font-size:17px;font-weight:500">Button</span></td><td><code>17px</code>; closing buttons <code>19px</code></td><td>500</td><td>-1.2%</td><td>–</td><td>Pill buttons</td></tr>
+<tr><td><span style="font-size:17px;font-weight:600">Tile name / pills</span></td><td><code>16px – 17px</code></td><td>600</td><td>-1%</td><td>–</td><td>Capability tiles, brand pills</td></tr>
+<tr><td><span style="font-size:15px;font-weight:500;color:#6e6e73">Body / card text</span></td><td><code>17px</code></td><td>500</td><td>-1.2%</td><td>1.4</td><td>Card paragraphs</td></tr>
+<tr><td><span style="font-size:12px;color:#6e6e73">Footer</span></td><td><code>12px</code> (site footer 13px–14px)</td><td>400</td><td>-1.2%</td><td>–</td><td>© On Cue Home · links</td></tr></table></div></section>
+
+<section><div class="w"><h2>Colour</h2><p>Orange is the one accent; everything else is Apple-style neutral.</p>
+<div class="sw"><div><i style="background:#F79917"></i><b>Orange</b><span>#F79917 – buttons, eyebrows</span></div><div><i style="background:#ffb54a"></i><b>Orange 2</b><span>#ffb54a – hover</span></div><div><i style="background:#1d1d1f"></i><b>Ink</b><span>#1d1d1f – text</span></div><div><i style="background:#6e6e73"></i><b>Ink 2</b><span>#6e6e73 – secondary</span></div><div><i style="background:#f5f5f7"></i><b>Soft grey</b><span>#f5f5f7 – panels</span></div><div><i style="background:#000"></i><b>Black</b><span>#000 – hero and dark bands</span></div><div><i style="background:#161617"></i><b>Dark 2</b><span>#161617 – dark cards</span></div></div>
+<h3 style="margin:34px 0 10px;font-size:20px">Blended orange headline</h3>
+<div style="background:#000;border-radius:20px;padding:34px"><span class="grad" style="font-size:64px;font-weight:700;letter-spacing:-.045em;line-height:1">Every device.<br>One Home app.</span></div>
+<div class="note"><code>linear-gradient(92deg, #ffd27a 0%, #F79917 45%, #ff6a3d 100%)</code> clipped to the text. Each line carries the full gradient. Used on the home hero, “Every device. One Home app.”, the closing heading and the inner-page banners. No full stop on the hero, closing and banner headings (“Every device. One Home app.” keeps its full stops). Other section headings stay in plain ink or white.</div></div></section>
+
+<section><div class="w"><h2>Image sizes</h2><p>The sizes currently used on the site. Keep new images to the same shapes so the layouts and crops keep working.</p>
+<table><tr><th>Image</th><th>Size (px)</th><th>Format</th><th>Notes</th></tr>
+<tr><td>Capability screenshots (iPhone)</td><td>640 × 1320</td><td>WebP</td><td>Most tile screens. Cropped phone with frame.</td></tr>
+<tr><td>Wide iPad screens</td><td>1608 × 1156</td><td>WebP</td><td>Gate, Security and Family iPad screens.</td></tr>
+<tr><td>CarPlay</td><td>1042 × 578</td><td>WebP</td><td>Cropped; rounded frame with a 3px grey rim.</td></tr>
+<tr><td>Watch screens</td><td>560 × 880</td><td>WebP</td><td>Apple Watch with bezel.</td></tr>
+<tr><td>Home app hero phone</td><td>1164 × 1760</td><td>WebP</td><td>“One home, one app” phone.</td></tr>
+<tr><td>Raw Home app captures</td><td>1164 × 2400</td><td>PNG</td><td>Source screenshots per room. Not served on the page.</td></tr>
+<tr><td>Share card (link preview)</td><td>1200 × 630</td><td>JPG</td><td>Facebook, WhatsApp, iMessage previews.</td></tr>
+<tr><td>Brand photos</td><td>1800 × 1200</td><td>JPG</td><td>Living room, kitchen, house. Hero uses a dark gradient over the photo.</td></tr>
+<tr><td>Partner logos</td><td>603–900 wide</td><td>PNG</td><td>Ring, Google Home, Eufy, Shelly.</td></tr>
+<tr><td>Touch icon</td><td>180 × 180</td><td>PNG</td><td>Home-screen icon.</td></tr></table>
+<div class="note">Screenshots show with soft shadows and rounded corners; the notification crops (Siri, doorbell, leak) use zoomed snippets with a soft fade at the bottom edge. Cycling images change every 4 seconds.</div></div></section>
+<footer style="padding:40px 0;text-align:center;font-size:13px;color:var(--ink2)">© On Cue Home – internal brand reference</footer>
+</body></html>
