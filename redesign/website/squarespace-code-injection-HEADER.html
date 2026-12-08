@@ -17,7 +17,7 @@
 <style>
   /* ==========================================
      1. SITE HEADER (the On Cue redesign nav)
-     Frosted white bar: wordmark logo on the left, section links in the
+     Solid black bar: wordmark logo on the left, section links in the
      middle, orange "Get in touch" pill on the right. Built by the Footer
      injection script, so it appears on every page.
      ========================================== */
@@ -41,16 +41,14 @@
     align-items: center;
     justify-content: space-between;
     padding: 0 max(22px, calc((100% - 1080px) / 2));
-    background: rgba(255, 255, 255, 0.9);
-    -webkit-backdrop-filter: saturate(180%) blur(20px);
-    backdrop-filter: saturate(180%) blur(20px);
-    box-shadow: 0 1px 0 rgba(0, 0, 0, 0.08);
+    background: #000000;
+    box-shadow: 0 1px 0 rgba(255, 255, 255, 0.12);
     font-family: "Inter", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
     font-size: 14px;
     letter-spacing: -0.012em;
     line-height: 1.1;
   }
-  .oc-site-nav a { text-decoration: none !important; color: #1d1d1f !important; }
+  .oc-site-nav a { text-decoration: none !important; color: #f5f5f7 !important; }
   .oc-site-nav .brand { display: flex; align-items: center; }
   .oc-site-nav .brand img { height: 46px; width: auto; display: block; }
   .oc-site-nav ul { display: flex; gap: 28px; list-style: none; margin: 0; padding: 0; }
@@ -69,7 +67,7 @@
   .oc-site-nav .cta:active { transform: scale(0.97); }
   @media (max-width: 700px) { .oc-site-nav ul { display: none; } }
   @media (prefers-reduced-transparency: reduce) {
-    .oc-site-nav { background: #ffffff; -webkit-backdrop-filter: none; backdrop-filter: none; }
+    .oc-site-nav { background: #000000; }
   }
   @media (prefers-reduced-motion: reduce) {
     .oc-site-nav .cta:active { transform: none; }
@@ -85,8 +83,8 @@
   .oc-site-foot {
     box-sizing: border-box;
     width: 100%;
-    background: #f5f5f7;
-    color: #515154;
+    background: #000000;
+    color: #a1a1a6;
     font: 400 12px/1.4 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
     text-align: center;
     padding: 6px 16px !important;
@@ -97,7 +95,7 @@
     display: inline-block;
     margin: 0 8px;
     padding: 8px 0;
-    color: #515154;
+    color: #a1a1a6;
     text-decoration: none;
   }
   .oc-site-foot a:hover { text-decoration: underline; }
@@ -115,7 +113,7 @@
     border: 0 !important;
     border-radius: 0 !important;
     box-shadow: none !important;
-    color: #515154 !important;
+    color: #a1a1a6 !important;
     font: 400 12px/1.4 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif !important;
     letter-spacing: normal !important;
     text-transform: none !important;
