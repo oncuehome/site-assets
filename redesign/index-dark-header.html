@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>On Cue Home — The ultimate smart home</title>
+<meta name="description" content="The ultimate smart home. Powered by Apple. Designed for you. Supported by us.">
+<!--
+  PREVIEW FILE. To publish on Squarespace, copy everything between the
+  "BEGIN ON CUE BLOCK" and "END ON CUE BLOCK" markers into ONE Code Block
+  (see ../redesign/README.md). Everything is scoped under .oc so it will not
+  fight Squarespace's own styles.
+-->
+<style>html,body{margin:0;background:#fff}</style>
+</head>
+<body>
+<!-- ===================== BEGIN ON CUE BLOCK ===================== -->
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+<style>
+.oc{
+  --orange:#F79917; --orange-2:#ffb54a;
+  --ink:#1d1d1f; --ink-2:#6e6e73; --bg:#fff; --bg-2:#f5f5f7; --dark:#000; --dark-2:#161617;
+  font-family:"Inter",-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;
+  color:var(--ink); -webkit-font-smoothing:antialiased; text-rendering:optimizeLegibility;
+  line-height:1.1; letter-spacing:-.012em; overflow-x:clip;
+}
+.oc *,.oc *::before,.oc *::after{box-sizing:border-box}
+.oc a{color:inherit;text-decoration:none}
+.oc h1,.oc h2,.oc h3,.oc p{margin:0;font-family:inherit}
+.oc h1,.oc h2,.oc h3,.oc h4{color:inherit}
+.oc section{background:#fff;position:relative;padding:clamp(80px,12vw,160px) 22px}
+.oc .wrap{max-width:1080px;margin:0 auto}
+.oc .center{text-align:center}
+.oc .eyebrow{font-size:clamp(14px,1.6vw,19px);font-weight:600;color:var(--orange);letter-spacing:.01em;margin-bottom:14px}
+.oc .h2{font-size:clamp(34px,6vw,72px);font-weight:700;letter-spacing:-.03em;line-height:1.05}
+.oc .lede,.oc .h2{text-wrap:balance}
+.oc .lede{font-size:clamp(18px,2.2vw,26px);font-weight:500;line-height:1.3;color:var(--ink-2);max-width:760px;margin:22px auto 0;letter-spacing:-.01em}
+.oc .dark{background:var(--dark);color:#f5f5f7}
+.oc .dark .lede{color:#a1a1a6}
+.oc .grey{background:var(--bg-2)}
+.oc .grad{background:linear-gradient(92deg,#ffd27a 0%,#F79917 45%,#ff6a3d 100%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+
+/* buttons */
+.oc .btns{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:34px}
+.oc .btn{display:inline-flex;align-items:center;font-size:17px;font-weight:500;padding:12px 24px;border-radius:980px;transition:transform .25s,background .25s,color .25s;cursor:pointer;border:0}
+.oc .btn.primary{background:var(--orange);color:#1d1d1f}
+.oc .btn.primary:hover{background:var(--orange-2);transform:scale(1.03)}
+.oc .btn.ghost{color:var(--orange);padding-left:8px;padding-right:8px}
+.oc .btn.ghost:hover{text-decoration:underline}
+.oc .btn.ghost::after{content:"›";margin-left:6px;font-size:1.3em;line-height:.8}
+
+/* nav */
+.oc .nav{position:sticky;top:0;z-index:50;height:64px;display:flex;align-items:center;justify-content:space-between;padding:0 max(22px,calc((100% - 1080px)/2));background:rgba(0,0,0,.82);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);color:#f5f5f7;font-size:14px;box-shadow:0 1px 0 rgba(255,255,255,.12)}
+.oc .nav .brand{display:flex;align-items:center}
+.oc .nav .brand img{height:46px;width:auto;display:block}
+.oc .nav ul{display:flex;gap:28px;list-style:none;margin:0;padding:0}
+.oc .nav ul a{opacity:.72;transition:opacity .2s}.oc .nav ul a:hover{opacity:1}
+.oc .nav .cta{background:var(--orange);color:#1d1d1f;padding:8px 18px;border-radius:980px;font-weight:500}
+@media(max-width:700px){.oc .nav ul{display:none}}
+
+/* hero */
+.oc .hero{position:relative;background:linear-gradient(180deg,rgba(0,0,0,.68) 0%,rgba(0,0,0,.42) 45%,rgba(0,0,0,.9) 88%,#000 100%),#000 url(https://images.squarespace-cdn.com/content/v1/69d25b37a4854e48eb6451d5/a12831ea-807e-4189-9f53-3b0e5ba5c40a/IMG_7905.jpeg?format=2500w) center 30%/cover no-repeat;color:#f5f5f7;min-height:92vh;display:flex;align-items:center;justify-content:center;text-align:center;overflow:hidden;padding-top:90px}
+.oc .hero::before{content:"";position:absolute;left:50%;top:48%;width:min(1100px,140vw);aspect-ratio:1;transform:translate(-50%,-50%);background:radial-gradient(circle,rgba(247,153,23,.38) 0%,rgba(247,153,23,.12) 32%,transparent 62%);filter:blur(10px);animation:oc-breathe 7s ease-in-out infinite}
+@keyframes oc-breathe{50%{transform:translate(-50%,-50%) scale(1.14);opacity:.8}}
+.oc .hero .inner{position:relative}
+.oc .hero h1{font-size:clamp(46px,9.5vw,128px);font-weight:700;letter-spacing:-.045em;line-height:.98}
+.oc .hero .sub{font-size:clamp(19px,2.6vw,30px);font-weight:500;color:#c7c7cc;margin:26px auto 0;max-width:720px;line-height:1.25}
+.oc .trio{margin-top:56px;display:flex;justify-content:center;gap:clamp(14px,4vw,56px);flex-wrap:wrap;font-size:clamp(15px,1.8vw,21px);font-weight:600;color:#e8e8ed}
+.oc .trio span{display:flex;align-items:center;gap:10px}
+.oc .trio span::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--orange)}
+
+/* scroll reveal */
+.oc [data-r]{opacity:0;transform:translateY(40px) scale(.985);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0s)}
+.oc [data-r].in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.oc [data-r]{opacity:1;transform:none;transition:none}.oc .hero::before{animation:none}}
+
+/* capabilities */
+.oc .tiles{--tw:clamp(150px,18vw,190px);position:relative;display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;width:100vw;margin:42px 0 0 calc(50% - 50vw);padding:16px calc(50vw - var(--tw)/2) 22px;scrollbar-width:none;-webkit-overflow-scrolling:touch;-webkit-mask-image:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent);mask-image:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent);cursor:grab}
+.oc .tiles.drag{cursor:grabbing;scroll-snap-type:none;user-select:none}
+.oc .tiles::-webkit-scrollbar{display:none}
+.oc .tarrows{display:flex;gap:12px;justify-content:center;margin-bottom:8px}
+.oc .tarrows .arrow:disabled{opacity:.35;cursor:default;transform:none}
+.oc .tile{flex:0 0 var(--tw);scroll-snap-align:center;appearance:none;font:inherit;color:inherit;background:#fff;border:0;border-radius:22px;padding:22px 18px 20px;text-align:left;cursor:pointer;display:flex;flex-direction:column;gap:30px;min-height:130px;box-shadow:0 0 0 1px rgba(0,0,0,.04);transform:translateY(var(--y,0)) scale(var(--s,1));opacity:var(--o,1);transition:transform .14s linear,opacity .14s linear,box-shadow .35s,background .35s,color .35s}
+@media(hover:hover){.oc .tile:hover{--y:-4px;box-shadow:0 14px 34px rgba(0,0,0,.1)}}
+.oc .tile svg{width:30px;height:30px;stroke:var(--orange);fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;transition:stroke .3s}
+.oc .tile b{font-size:17px;font-weight:600;letter-spacing:-.01em}
+.oc .tile[aria-selected="true"]{background:var(--ink);color:#fff;--y:-4px;box-shadow:0 18px 40px rgba(0,0,0,.22)}
+.oc .tile[aria-selected="true"] svg{stroke:var(--orange-2)}
+.oc .panel{touch-action:pan-y pinch-zoom;text-align:left;max-width:1080px;margin:14px auto 0;background:#fff;border-radius:28px;padding:clamp(28px,5vw,64px);display:grid;grid-template-columns:1fr 1.25fr minmax(0,230px);gap:clamp(24px,5vw,64px);align-items:start;min-height:360px;box-shadow:0 0 0 1px rgba(0,0,0,.04)}
+@media(max-width:820px){.oc .panel{grid-template-columns:1fr}.oc .panel .shot{max-width:220px;margin:0 auto}}
+@media(min-width:821px){.oc .panel.tabp{width:min(1240px,calc(100vw - 44px));max-width:none;margin-left:calc(50% - min(620px,50vw - 22px));margin-right:0;grid-template-columns:minmax(min-content,.9fr) minmax(0,1.3fr) clamp(250px,34%,460px);align-items:center;padding-top:clamp(28px,3.5vw,48px);padding-bottom:clamp(28px,3.5vw,48px);min-height:clamp(500px,42.5vw,545px)}.oc .panel.tabp h3{font-size:clamp(28px,3.4vw,52px);overflow-wrap:normal;word-break:normal;hyphens:none}.oc .panel.tabp .shot{justify-self:end;width:100%}}
+
+.oc .panel .shot.pair{display:flex;align-items:flex-end;gap:4px}
+.oc .panel .shot.pair>img:first-child{flex:0 0 52%;width:52%}
+.oc .panel .shot.pair>img+img,.oc .panel .shot.pair>.duo,.oc .panel .shot.pair>.duo.ph+img,.oc .panel .shot.pair>.crop+.duo{flex:1 1 0;min-width:0;width:auto}
+@media(max-width:820px){.oc .panel .shot.pair,.oc .panel .shot.tab{width:100%;max-width:340px}}
+.oc .panel .shot.pair>.crop,.oc .panel .shot.pair>.duo.ph{flex:0 0 52%;width:52%;aspect-ratio:640/1170;overflow:hidden;-webkit-mask-image:linear-gradient(#000 92%,transparent);mask-image:linear-gradient(#000 92%,transparent)}
+.oc .panel .shot.pair.solo{justify-content:center;align-items:center}
+.oc .panel .shot.pair{filter:drop-shadow(0 14px 24px rgba(0,0,0,.18))}
+.oc .panel .shot.pair img,.oc .panel .shot.pair .duo img{filter:none}
+.oc .panel .shot.pair.solo>.duo.ph{flex:0 0 56%;width:56%}
+.oc .panel .duo.trio{margin:0;display:block;gap:0;flex-wrap:nowrap;font-size:inherit;font-weight:inherit;color:inherit}
+.oc .panel .duo.trio img:first-child{animation:oc-tri 12s infinite}
+.oc .panel .duo.trio img+img{position:absolute;left:0;top:0;animation:oc-tri 12s infinite}
+.oc .panel .duo.trio img:nth-child(2){animation-delay:-8s}
+.oc .panel .duo.trio img:nth-child(3){animation-delay:-4s}
+@keyframes oc-quint{0%,17.5%{opacity:1}20%,97.5%{opacity:0}100%{opacity:1}}
+.oc .panel .duo.dual img{animation-name:oc-duo-a!important;animation-duration:8s!important;animation-delay:0s!important}
+.oc .panel .duo.dual img:nth-child(2){animation-name:oc-duo-b!important}
+.oc .panel .duo.sept img{animation-name:oc-sept!important;animation-duration:28s!important}
+.oc .panel .duo.sept img:nth-child(2){animation-delay:-24s!important}
+.oc .panel .duo.sept img:nth-child(3){animation-delay:-20s!important}
+.oc .panel .duo.sept img:nth-child(4){animation-delay:-16s!important}
+.oc .panel .duo.sept img:nth-child(5){animation-delay:-12s!important}
+.oc .panel .duo.sept img:nth-child(6){animation-delay:-8s!important}
+.oc .panel .duo.sept img:nth-child(7){animation-delay:-4s!important}
+@keyframes oc-sept{0%,11.8%{opacity:1}14.3%,97.5%{opacity:0}100%{opacity:1}}
+.oc .panel .duo.quint img{animation-name:oc-quint!important;animation-duration:20s!important}
+.oc .panel .duo.quint img:nth-child(2){animation-delay:-16s!important}
+.oc .panel .duo.quint img:nth-child(3){animation-delay:-12s!important}
+.oc .panel .duo.quint img:nth-child(4){animation-delay:-8s!important}
+.oc .panel .duo.quint img:nth-child(5){animation-delay:-4s!important}
+@keyframes oc-quad{0%,21.5%{opacity:1}25%,96.5%{opacity:0}100%{opacity:1}}
+.oc .panel .duo.quad img{animation-name:oc-quad!important;animation-duration:16s!important}
+.oc .panel .duo.quad img:nth-child(2){animation-delay:-12s!important}
+.oc .panel .duo.quad img:nth-child(3){animation-delay:-8s!important}
+.oc .panel .duo.quad img:nth-child(4){animation-delay:-4s!important}
+@keyframes oc-tri{0%,29.5%{opacity:1}33.3%,95.8%{opacity:0}100%{opacity:1}}
+@media(prefers-reduced-motion:reduce){.oc .panel .duo.trio img:first-child{animation:none}.oc .panel .duo.trio img+img{display:none}}
+.oc .panel .duo.trio>img{position:absolute;left:0;top:0;width:100%}
+.oc .panel .duo.trio>img.w{left:7%;top:50%;width:86%;transform:translateY(-50%)}
+@media(min-width:0px){.oc .panel .shot.tab .duo.gate{position:relative;filter:drop-shadow(0 14px 24px rgba(0,0,0,.18))}}
+.oc .panel .duo.gate img{filter:none;animation:none!important}
+.oc .panel .duo.gate>.g1{animation:oc-duo-a 8s infinite}
+.oc .panel .duo.gate>.g2{position:absolute;left:0;top:50%;transform:translateY(-50%);width:100%;animation:oc-duo-b 8s infinite}
+@media(prefers-reduced-motion:reduce){.oc .panel .duo.gate>.g1{animation:none}.oc .panel .duo.gate>.g2{display:none}}
+.oc .panel .shot.tab .duo.sec{position:relative;filter:drop-shadow(0 14px 24px rgba(0,0,0,.18))}
+.oc .panel .duo.sec img{filter:none;animation:none!important}
+.oc .panel .duo.sec>.s2{position:absolute;left:0;top:50%;transform:translateY(-50%);width:100%}
+.oc .panel .duo.sec>.s1{position:relative;margin:15% 0}
+.oc .panel .duo.sec>.s1{animation:oc-duo-a 8s infinite}
+.oc .panel .duo.sec>.s2{left:15%;width:70%;height:0;padding-top:96.25%;overflow:hidden;-webkit-mask-image:linear-gradient(#000 92%,transparent);mask-image:linear-gradient(#000 92%,transparent);animation:oc-duo-b 8s infinite}
+@media(prefers-reduced-motion:reduce){.oc .panel .duo.sec>.s1{animation:none}.oc .panel .duo.sec>.s2{display:none}}
+.oc .panel .duo.sec.tri3>.s1{animation:oc-tri 12s infinite}
+.oc .panel .duo.sec.tri3>.s2{animation:oc-tri 12s infinite;animation-delay:-8s}
+.oc .panel .duo.sec.q4>.s1{animation:oc-quad 16s infinite}
+.oc .panel .duo.sec.q4>.s2{animation:oc-quad 16s infinite;animation-delay:-12s}
+.oc .panel .duo.sec.q4>.s3{animation:oc-quad 16s infinite;animation-delay:-8s}
+.oc .panel .duo.sec.q4>.s4{animation:oc-quad 16s infinite;animation-delay:-4s}
+@media(prefers-reduced-motion:reduce){.oc .panel .duo.sec.q4>.s1{animation:none}.oc .panel .duo.sec.q4>.s3{display:none}}
+.oc .panel .duo.sec.solo>.s1{animation:none}
+.oc .panel .duo.sec>.s5{position:absolute;left:0;top:50%;transform:translateY(-50%);width:100%}
+.oc .panel .duo.sec.gt5>.s1{animation:oc-quint 20s infinite;animation-delay:-12s}
+.oc .panel .duo.sec.gt5>.s5{animation:oc-quint 20s infinite}
+.oc .panel .duo.sec.gt5>.s2{animation:oc-quint 20s infinite;animation-delay:-8s}
+.oc .panel .duo.sec.gt5>.s3{animation:oc-quint 20s infinite;animation-delay:-4s}
+.oc .panel .duo.sec.gt5>.s4{animation:oc-quint 20s infinite;animation-delay:-16s}
+@media(prefers-reduced-motion:reduce){.oc .panel .duo.sec.gt5>.s1{animation:none}.oc .panel .duo.sec.gt5>.s3{display:none}}
+.oc .panel .duo.sec.gt>.s5{animation:oc-quad 16s infinite;animation-delay:-12s}
+.oc .panel .duo.sec.gt>.s2{animation:oc-quad 16s infinite;animation-delay:-8s}
+.oc .panel .duo.sec.gt>.s3{animation:oc-quad 16s infinite;animation-delay:-4s}
+@media(prefers-reduced-motion:reduce){.oc .panel .duo.sec>.s5{display:none}}
+.oc .panel .duo.sec>.s2.pr{left:24%;width:52%;padding-top:95.1%}
+.oc .panel .duo.sec>.s2.pr.cut2{padding-top:74.8%;-webkit-mask-image:linear-gradient(#000 95%,transparent);mask-image:linear-gradient(#000 95%,transparent)}
+.oc .panel .duo.sec>.s2.pr.s4{left:12%;width:76%;padding-top:65.8%}
+.oc .panel .shot.pair.has-sx{position:relative}
+.oc .panel .sx{position:absolute;left:0;top:50%;transform:translateY(-50%);width:100%;height:0;padding-top:var(--pt,86.6%);overflow:hidden;-webkit-mask-image:linear-gradient(#000 88%,transparent);mask-image:linear-gradient(#000 88%,transparent);pointer-events:none}
+.oc .panel .sx img{position:absolute;left:0;top:0;width:100%;height:auto;filter:none;transform:translateY(var(--ty,0))}
+.oc .panel .sx.nb{-webkit-mask-image:linear-gradient(transparent,#000 22%,#000 78%,transparent);mask-image:linear-gradient(transparent,#000 22%,#000 78%,transparent)}
+.oc .panel .sx.wl{left:22%;width:56%;padding-top:69%}
+.oc .panel .sx.q4a{animation:oc-quad 16s infinite}
+@media(max-width:820px){.oc .panel .sx.wl{left:11%;width:78%;padding-top:96.3%}}
+.oc .panel .sx.t3{animation:oc-tri 12s infinite;animation-delay:-4s}
+.oc .panel .sx.q4{animation:oc-quad 16s infinite;animation-delay:-4s}
+.oc .panel .sx.q5c{animation:oc-quint 20s infinite;animation-delay:-12s}
+.oc .panel .sx.q5{animation:oc-quint 20s infinite}
+.oc .panel .sx.s7{animation:oc-sept 28s infinite;animation-delay:-4s}
+@media(prefers-reduced-motion:no-preference){.oc .panel .duo.trio img.hid{visibility:hidden}}
+@media(prefers-reduced-motion:reduce){.oc .panel .sx{display:none}}
+.oc .panel .duo.sec>.s3{position:absolute;left:20%;top:50%;transform:translateY(-50%);width:60%;animation:oc-tri 12s infinite;animation-delay:-4s}
+@media(prefers-reduced-motion:reduce){.oc .panel .duo.sec.tri3>.s1{animation:none}.oc .panel .duo.sec>.s3{display:none}}
+.oc .panel .duo.sec>.s2 img{position:absolute;left:0;top:0;width:100%;height:auto}
+.oc .panel .duo{position:relative}
+.oc .panel .duo img:first-child{animation:oc-duo-a 8s infinite}
+.oc .panel .duo img+img{position:absolute;left:0;top:0;animation:oc-duo-b 8s infinite}
+@keyframes oc-duo-a{0%,45%{opacity:1}50%,95%{opacity:0}100%{opacity:1}}
+@keyframes oc-duo-b{0%,45%{opacity:0}50%,95%{opacity:1}100%{opacity:0}}
+@media(prefers-reduced-motion:reduce){.oc .panel .duo img:first-child{animation:none}.oc .panel .duo img+img{display:none}}
+.oc .panel .shot{animation:oc-in .6s both cubic-bezier(.2,.7,.2,1)}
+.oc .panel .shot img{width:100%;height:auto;display:block;filter:drop-shadow(0 14px 24px rgba(0,0,0,.18))}
+.oc .panel h3{font-size:clamp(34px,5vw,56px);font-weight:700;letter-spacing:-.03em}
+.oc .panel .tag{margin-top:14px;font-size:19px;color:var(--ink-2);font-weight:500;line-height:1.3}
+.oc .panel ul{list-style:none;margin:0;padding:0;display:grid;gap:0}
+.oc .panel li{padding:15px 0;border-bottom:1px solid #e5e5ea;font-size:18px;line-height:1.35;font-weight:500;letter-spacing:-.005em;animation:oc-in .5s both cubic-bezier(.2,.7,.2,1)}
+.oc .panel li:last-child{border:0}
+.oc .panel ul::before{content:"What you can do";display:block;font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--orange);padding-bottom:6px;border-bottom:1px solid #e5e5ea}
+@media(max-width:820px){
+.oc .panel{padding:30px 24px}
+.oc .panel h3{font-size:clamp(44px,13vw,56px);line-height:1}
+.oc .panel .tag{font-size:21px;font-weight:600;color:var(--ink);line-height:1.25;margin-top:12px}
+.oc .panel li{font-size:16px;font-weight:500;color:#3a3a3c;padding:13px 0}
+.oc .panel .shot{order:-1}
+.oc .panel .shot,.oc .panel .shot.pair,.oc .panel .shot.tab{width:100%;max-width:min(100%,460px)}
+.oc .panel .shot.pair.solo>.duo.ph{flex:0 0 78%;width:78%}
+}
+@keyframes oc-in{from{opacity:0;transform:translateX(14px)}to{opacity:1;transform:none}}
+
+/* single main phone */
+.oc .hero-phone{position:relative;margin:48px auto 0;width:clamp(290px,46vw,580px)}
+.oc .hero-phone::before{content:"";position:absolute;left:50%;top:50%;width:170%;aspect-ratio:1;transform:translate(-50%,-50%);background:radial-gradient(circle,rgba(247,153,23,.3),transparent 62%);animation:oc-breathe 8s ease-in-out infinite;pointer-events:none}
+.oc .hero-phone img{position:relative;width:100%;height:auto;display:block;filter:drop-shadow(0 30px 60px rgba(0,0,0,.6))}
+.oc .arrows{display:flex;gap:12px;justify-content:center;align-items:center;margin-top:8px}
+.oc .arrow.pp{font-size:15px;letter-spacing:-.1em;padding:0}
+.oc .arrow{width:44px;height:44px;border-radius:50%;border:0;background:#1d1d1f;color:#f5f5f7;font:inherit;font-size:26px;line-height:1;cursor:pointer;display:grid;place-items:center;padding:0 0 3px;transition:background .25s,transform .25s}
+.oc .arrow:hover{background:#333336;transform:scale(1.06)}
+.oc .split{display:grid;grid-template-columns:1fr minmax(0,540px);gap:clamp(32px,6vw,80px);align-items:center;text-align:left}
+.oc .split .lede{margin-left:0;margin-right:0}
+.oc .btns.left{justify-content:flex-start}
+.oc .photo.sq{aspect-ratio:1/1;margin:0;max-width:none}
+@media(max-width:820px){.oc .split{grid-template-columns:1fr;text-align:center}.oc .split .lede{margin-left:auto;margin-right:auto}.oc .btns.left{justify-content:center}.oc .photo.sq{max-width:460px;margin:0 auto}}
+.oc .collage{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:12px;aspect-ratio:1/1.08}
+.oc .collage .photo{margin:0;max-width:none;aspect-ratio:auto;border-radius:22px;height:100%}
+.oc .collage .k{grid-row:1/3}
+.oc .collage .l img{object-position:50% 40%}
+.oc .collage .k img{object-position:50% 78%}
+@media(max-width:820px){.oc .collage{max-width:460px;margin:0 auto}}
+.oc .photo{position:relative;border-radius:28px;overflow:hidden;margin:56px auto 0;max-width:1080px;aspect-ratio:16/9;background:#ddd}
+.oc .photo img{width:100%;height:100%;object-fit:cover;display:block;transform:scale(1.08);transition:transform 1.6s cubic-bezier(.2,.7,.2,1)}
+.oc .photo.in img{transform:scale(1)}
+@media(max-width:600px){.oc .photo{aspect-ratio:4/3;border-radius:22px}}
+
+/* problems */
+.oc .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:64px}
+@media(max-width:820px){.oc .cards{grid-template-columns:1fr}}
+.oc .card{background:var(--dark-2);border-radius:28px;padding:36px 30px 40px;min-height:260px;display:flex;flex-direction:column;justify-content:space-between;gap:40px;text-align:left}
+.oc .card .n{font-size:15px;font-weight:600;color:var(--orange)}
+.oc .card h3{font-size:30px;font-weight:700;letter-spacing:-.025em;margin-bottom:12px}
+.oc .card p{font-size:17px;line-height:1.4;color:#a1a1a6;font-weight:500}
+
+/* solution: sticky stack */
+.oc .steps{display:grid;gap:16px;margin-top:64px;text-align:left}
+.oc .step{display:grid;grid-template-columns:auto 1fr;gap:28px;align-items:center;background:#fff;border-radius:28px;padding:clamp(26px,4vw,46px);box-shadow:0 0 0 1px rgba(0,0,0,.04);position:sticky;top:calc(88px + var(--i)*14px);transform-origin:top center}
+.oc .step .big{font-size:clamp(44px,7vw,88px);font-weight:700;letter-spacing:-.04em;line-height:1}
+.oc .step p{font-size:clamp(19px,2.4vw,28px);font-weight:600;letter-spacing:-.02em;line-height:1.22}
+@media(max-width:600px){.oc .step{grid-template-columns:1fr;gap:12px}}
+
+/* why */
+.oc .stat{font-size:clamp(110px,24vw,300px);font-weight:700;letter-spacing:-.06em;line-height:.9}
+.oc .stat small{font-size:.4em;letter-spacing:-.03em}
+.oc .bgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;max-width:860px;margin:48px auto 0}
+.oc .bt{height:clamp(96px,11vw,128px);border-radius:22px;background:var(--bg-2);box-shadow:0 0 0 1px rgba(0,0,0,.05);display:grid;place-items:center;padding:14px;}
+.oc .bt img{height:var(--h);width:auto;max-width:82%;display:block;object-fit:contain}
+.oc .cats{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;max-width:860px;margin:24px auto 0}
+.oc .cats span{padding:10px 18px;border-radius:980px;background:var(--bg-2);font-weight:600;font-size:16px;box-shadow:0 0 0 1px rgba(0,0,0,.05)}
+.oc .cats span:last-child{background:transparent;box-shadow:none;color:var(--ink-2)}
+@media(max-width:640px){.oc .bgrid{grid-template-columns:repeat(2,1fr)}
+.oc .cats{display:grid;grid-template-columns:1fr 1fr;gap:10px;max-width:420px}
+.oc .cats span{padding:13px 8px;text-align:center;font-size:15px}
+.oc .cats span:nth-last-child(2){grid-column:1/-1}
+.oc .cats span:last-child{grid-column:1/-1;padding:6px 0 0;text-wrap:balance;font-size:16px}
+.oc .note{font-size:clamp(20px,5.4vw,24px);text-wrap:balance;line-height:1.25}}
+.oc .note{margin-top:28px;font-size:clamp(20px,2.4vw,28px);font-weight:600;letter-spacing:-.02em;color:var(--ink-2)}.oc .note a{color:#F79917;font-weight:600;text-decoration:none}.oc .note a:hover{text-decoration:underline}
+.oc .tm{margin-top:34px;font-size:13px;color:#a1a1a6}
+.oc .lede2{margin-top:28px;font-size:clamp(20px,2.4vw,28px);font-weight:600;letter-spacing:-.02em}
+.oc .brands{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:44px}
+.oc .brands span{padding:10px 20px;border-radius:980px;background:var(--bg-2);font-weight:600;font-size:16px;box-shadow:0 0 0 1px rgba(0,0,0,.05)}
+.oc .brands span.more{background:transparent;color:var(--ink-2);box-shadow:none}
+
+/* cta */
+.oc .cta-sec{position:relative;color:#f5f5f7;text-align:center;overflow:hidden;padding:clamp(110px,16vw,200px) 0;background:linear-gradient(180deg,rgba(0,0,0,.78) 0%,rgba(0,0,0,.62) 40%,rgba(0,0,0,.82) 100%),#000 url(https://oncuehome.github.io/site-assets/photos/living-room.jpg) center 45%/cover no-repeat}
+.oc .cta-sec::before{content:"";position:absolute;left:50%;top:50%;width:min(1100px,150vw);aspect-ratio:1;transform:translate(-50%,-50%);background:radial-gradient(circle,rgba(247,153,23,.32),transparent 60%);animation:oc-breathe 8s ease-in-out infinite}
+.oc .cta-sec .wrap{position:relative}
+.oc .cta-sec .h2{font-size:clamp(46px,8.5vw,112px);letter-spacing:-.045em;line-height:1}
+.oc .cta-sec .lede{color:#f5f5f7;text-shadow:0 2px 18px rgba(0,0,0,.7)}
+.oc .cta-sec .btns{display:flex;gap:14px;justify-content:center;align-items:center;flex-wrap:wrap;margin-top:34px}
+.oc .cta-sec .btn.primary{font-size:19px;padding:16px 34px;box-shadow:0 10px 40px rgba(247,153,23,.45)}
+.oc .cta-sec .btn.ghost{font-size:19px}
+.oc .cta-sec .trio{margin-top:44px}
+.oc .foot{background:var(--bg-2);color:var(--ink-2);font-size:12px;text-align:center;padding:28px 22px}
+.oc .foot a{color:var(--ink-2);margin:0 10px}.oc .foot a:hover{text-decoration:underline}
+</style>
+
+<div class="oc">
+
+  <nav class="nav" aria-label="Primary">
+    <a class="brand" href="/" aria-label="On Cue Home"><img src="https://oncuehome.github.io/site-assets/logos/on-cue-logo-white.png?v=1" alt="On Cue" width="114" height="46"></a>
+    <ul>
+      <li><a href="#oc-app">The app</a></li>
+      <li><a href="#oc-can">What it does</a></li>
+      <li><a href="#oc-why">Why it works</a></li>
+      <li><a href="#oc-us">Why On Cue</a></li>
+    </ul>
+    <a class="cta" href="/contact">Get in touch</a>
+  </nav>
+
+  <header class="hero">
+    <div class="inner">
+      <h1 data-r><span class="grad">The ultimate<br>smart home</span></h1>
+      <p class="sub" data-r style="--d:.12s">Every device. Every brand.<br>Effortlessly in sync.</p>
+      <div class="btns" data-r style="--d:.24s">
+        <a class="btn primary" href="/contact">Free consultation</a>
+        <a class="btn ghost" href="#oc-can">See what it can do</a>
+      </div>
+      <div class="trio" data-r style="--d:.36s">
+        <span>Powered by Apple</span><span>Designed for you</span><span>Supported by us</span>
+      </div>
+    </div>
+  </header>
+
+  <section class="dark" id="oc-app">
+    <div class="wrap center">
+      <p class="eyebrow" data-r>One home, one app</p>
+      <h2 class="h2" data-r><span class="grad">Every device.<br>One Home app.</span></h2>
+      <p class="lede" data-r>Lights, locks, cameras, heating, cooling, TV, music and more, together on the iPhone you already own — set up and supported by us at On Cue.</p>
+    </div>
+    <figure class="hero-phone" data-r><img src="https://oncuehome.github.io/site-assets/home-screenshots/home-main-crop.webp" alt="The Home app on iPhone showing scenes, entryway and garden controls" width="1164" height="1760" loading="lazy" decoding="async"></figure>
+  </section>
+
+  <section class="grey" id="oc-can">
+    <div class="wrap center">
+      <p class="eyebrow" data-r>What On Cue can do</p>
+      <h2 class="h2" data-r>Every part of your home.<br>Your way.</h2>
+      <p class="lede" data-r>Choose a tile to see how it works. Use your iPhone, iPad, Apple Watch, Mac, HomePod, Apple TV, HomeView, Siri, CarPlay or the switch on the wall — whatever suits the moment.</p>
+      <div class="tiles" role="tablist" aria-label="Home capabilities" id="oc-tiles"></div>
+      <div class="tarrows"><button class="arrow" id="oc-tprev" aria-label="Previous">‹</button><button class="arrow" id="oc-tnext" aria-label="Next">›</button></div>
+      <div class="panel" id="oc-panel" role="tabpanel" aria-live="polite" data-r></div>
+    </div>
+  </section>
+
+  <section id="oc-connect">
+    <div class="wrap center">
+      <h2 class="h2" data-r>We make the seemingly impossible, possible.</h2>
+      <p class="lede" data-r>Not all smart home products work natively with Apple Home. We bridge that gap, so you can choose the best product for every job — and it all appears, in sync, in your Home app.</p>
+      <div class="bgrid" data-r aria-label="Examples of brands we connect"><div class="bt"><img src="https://oncuehome.github.io/site-assets/logos/ring.png" alt="Ring" style="--h:48px" width="700" height="448" loading="lazy" decoding="async"></div><div class="bt"><img src="https://oncuehome.github.io/site-assets/logos/google-home.png" alt="Google Home" style="--h:64px" width="900" height="546" loading="lazy" decoding="async"></div><div class="bt"><img src="https://oncuehome.github.io/site-assets/logos/shelly.png" alt="Shelly" style="--h:38px" width="670" height="195" loading="lazy" decoding="async"></div><div class="bt"><img src="https://oncuehome.github.io/site-assets/logos/anker-eufy.png" alt="Anker eufy" style="--h:58px" width="603" height="304" loading="lazy" decoding="async"></div></div>
+
+      <div class="cats" data-r><span>Cameras</span><span>Doorbells</span><span>Gates</span><span>Garage doors</span><span>Irrigation</span><span>Blinds & curtains</span><span>Heating & cooling</span><span>Pool & spa</span><span>Appliances</span><span>Lighting</span><span>Door locks</span><span>TVs & audio</span><span>Alarms & sensors</span><span>thousands of devices across every category</span></div>
+      <p class="note" data-r>Not sure yours will work? <a href="/contact">Tell us what you have.</a></p>
+      <p class="tm" data-r>Logos are trademarks of their respective owners.</p>
+    </div>
+  </section>
+
+  <section class="dark" id="oc-why">
+    <div class="wrap center">
+      <p class="eyebrow" data-r>Sound familiar?</p>
+      <h2 class="h2" data-r>A smart home that's more work<br>than the one it replaced.</h2>
+      <p class="lede" data-r>Multiple apps, devices that won't talk to each other.</p>
+      <div class="cards">
+        <div class="card" data-r><span class="n">01</span><div><h3>Multiple apps</h3><p>Separate apps for the lights, the cameras, the heating — none of them talking to each other.</p></div></div>
+        <div class="card" data-r style="--d:.1s"><span class="n">02</span><div><h3>Flaky setups</h3><p>DIY installs that drop connection, need constant resetting, or never quite worked as promised.</p></div></div>
+        <div class="card" data-r style="--d:.2s"><span class="n">03</span><div><h3>No one to call</h3><p>When something breaks, you're on hold with three different manufacturers — or on your own.</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap center">
+      <p class="eyebrow" data-r>The solution</p>
+      <h2 class="h2" data-r>A smart home built around you<br>on the Apple devices you already own.</h2>
+      <div class="steps">
+        <div class="step" style="--i:0" data-r><span class="big grad">Just works.</span><p>Everything in your smart home works without you having to think about it.</p></div>
+        <div class="step" style="--i:1" data-r><span class="big grad">One app.</span><p>A single app controls everything, on the devices you know and love.</p></div>
+        <div class="step" style="--i:2" data-r><span class="big grad">Secure.</span><p>It runs on Apple Home, designed with privacy and security in mind.</p></div>
+        <div class="step" style="--i:3" data-r><span class="big grad">Supported.</span><p>Should things go wrong, we’re at hand to make things right.</p></div>
+      </div>
+
+    </div>
+  </section>
+
+  <section class="grey" id="oc-design">
+    <div class="wrap split">
+      <div class="splittext">
+        <p class="eyebrow" data-r>Designed for you</p>
+        <h2 class="h2" data-r>Every home is different.</h2>
+        <p class="lede" data-r>A brand-new build or a home you’ve loved for years — we design the system around the way you live, then look after it.</p>
+        <div class="btns left" data-r><a class="btn primary" href="/contact">Free consultation</a></div>
+      </div>
+      <div class="collage" data-r>
+        <figure class="photo k"><img src="https://oncuehome.github.io/site-assets/photos/kitchen-island.jpg" alt="A kitchen island with hidden appliance cabinets under a vaulted ceiling" width="1000" height="1200" loading="lazy" decoding="async"></figure>
+        <figure class="photo h"><img src="https://oncuehome.github.io/site-assets/photos/house-front.jpg" alt="A modern house with a glass balcony and gabled roof" width="886" height="886" loading="lazy" decoding="async"></figure>
+        <figure class="photo l"><img src="https://oncuehome.github.io/site-assets/photos/living-room.jpg" alt="A living room with a gabled glass wall looking out to the sea" width="1800" height="1200" loading="lazy" decoding="async"></figure>
+      </div>
+    </div>
+  </section>
+
+  <section id="oc-us">
+    <div class="wrap center">
+      <p class="eyebrow" data-r>Why On Cue?</p>
+      <h2 class="h2" data-r>Apple smart home specialists.</h2>
+      <div class="stat grad" data-r style="margin-top:40px"><span data-count="25">25</span><small>+ years</small></div>
+      <p class="lede" data-r>We've spent over 25 years making technology work. We know how to get everything connected, configured and ready to use — with support whenever you need it.</p>
+    </div>
+  </section>
+
+  <section class="cta-sec">
+    <div class="wrap">
+      <h2 class="h2" data-r><span class="grad">Ready when<br>you are</span></h2>
+      <p class="lede" data-r>Get in touch for a free consultation.</p>
+      <div class="btns" data-r><a class="btn primary" href="/contact">Get in touch</a><a class="btn ghost" href="#oc-can">See what it can do</a></div>
+      <div class="trio" data-r><span>Free consultation</span><span>Apple smart home specialists</span><span>25+ years’ experience</span></div>
+    </div>
+  </section>
+
+</div>
+
+<script>
+(function(){
+  var root=document.querySelector('.oc'); if(!root||root.dataset.ready) return; root.dataset.ready=1;
+  var I={ // simple line icons
+    Gates:'<path d="M3 20V7m18 13V7M3 11h18M3 16h18M8 7v13m4-13v13m4-13v13"/>',
+    Doors:'<rect x="6" y="3" width="12" height="18" rx="1.5"/><circle cx="15" cy="12" r=".8"/>',
+    Doorbells:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/>',
+    Security:'<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/>',
+    Lights:'<path d="M9 18h6M10 21h4M12 3a6 6 0 00-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.600 1-2.100A6 6 0 0012 3z"/>',
+    'Music & TV':'<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/>',
+    'Climate':'<path d="M14 14.800V5a2 2 0 10-4 0v9.800a4 4 0 104 0z"/>',
+    Blinds:'<path d="M4 4h16M4 8h16M4 12h16M4 16h16"/><path d="M12 16v4"/>',
+    Water:'<path d="M12 3s6 6.500 6 11a6 6 0 01-12 0c0-4.500 6-11 6-11z"/>',
+    Appliances:'<rect x="5" y="3" width="14" height="18" rx="2"/><circle cx="12" cy="14" r="4"/><path d="M8 7h.01M11 7h.01"/>'
+  };
+  var B='https://oncuehome.github.io/site-assets/home-screenshots/',IM={entry:'entryway.webp',garden:'garden.webp',kitchen:'kitchen.webp',family:'family-room.webp',halls:'hallways.webp',guest:'guest-master.webp',laundry:'appliances-laundry.webp',doors:'doors.webp',gate:'gate-ipad.webp',bell:'doorbell-watch.webp'};
+  var PH={Gates:'gate',Doors:'doors',Doorbells:'bell',Security:'security',Lights:'lights','Music & TV':'family','Climate':'halls',Blinds:'guest',Water:'garden',Appliances:'laundry'};
+  Object.keys(IM).forEach(function(k){(new Image()).src=B+IM[k]+'?v=68'});['doorbell-watch-list.webp','doors-watch.webp','doorbell-phone.webp','doors-phone2.webp','lights-kitchen.webp','lights-slider.webp','lights-colours.webp','gate-carplay.webp','security-ipad.webp','security-phone.webp','family-ipad.webp','lights-automation.webp','music-remote-phone.webp','music-remote-watch.webp','security-cam-phone.webp','doors-lock.webp','gates-siri.webp','blinds-scene.webp','blinds-room.webp','blinds-slider.webp','blinds-watch.webp','water-siri.webp','water-sprinklers.webp','water-garden.webp','water-leak.webp','water-valves.webp','appl-washer.webp','appl-kitchen.webp','appl-dishwasher.webp','appl-coffee.webp','appl-siri2.webp','security-cam-watch.webp','music-siri.webp','lights-siri.webp','climate-thermostat.webp','climate-towel.webp'].forEach(function(f){(new Image()).src=B+f+'?v=68'});
+  var D=[
+   ['Doors','Your phone, your finger, your key.',['Tap your iPhone or Apple Watch on the keypad at the door.','Press your finger on the fingerprint reader or enter your code on the keypad.','Tap the door lock in the Home app, from anywhere.','Get notified when a door is locked or unlocked.','Use your key – a normal key still works.']],
+   ['Gates','Tap a widget, say a word, flick a switch.',['Tap a widget on your CarPlay screen.','Ask Siri on any Apple device: “Siri, open the gate.”','Tap the gate in the Home app, from anywhere.','Flick a switch in the hallway or out in the garden.','Run a scene from your TV – “Someone’s Here” opens the gate.']],
+   ['Doorbells','See who’s there from anywhere.',['Get notified with a picture when someone rings the doorbell.','Hear the doorbell on every Sonos speaker in the house.','Talk to visitors on your iPhone, from anywhere.','See who’s at the door on your Apple TV, without stopping what you’re watching.']],
+   ['Security','Watching over things, quietly.',['Check any camera in the Home app, from anywhere.','Arm and disarm automatically – the alarm sets itself when everyone leaves and turns off as you arrive home.','Get notified with a picture when a camera sees unexpected movement.','Set an automation – when a camera sees someone after dark, the outside lights turn on.']],
+   ['Lights','The right light, without thinking.',['Ask Siri on any Apple device: “Siri, turn the master bedroom lights to 50%.”','Adjust the dimmer in the Home app, from anywhere.','Run a scene – “Good Morning” turns on the kitchen lights.','Set a schedule – at sunset each day, the outside lights turn on.','Use a wall switch – your normal switches still work.']],
+   ['Music & TV','The only box you need.',['Watch everything in one place – both free to air and streaming apps all together.','Your Siri Remote replaces all others and has voice controls.','Colour changing lights that sync with what you are watching.','Play music in every room on AirPlay speakers.','Ask Siri: “Turn off the Family Room TV.”']],
+   ['Climate','Comfortable before you arrive.',['Adjust the temperature in the Home app, from anywhere.','Ask Siri on any Apple device: “Siri, set the bedroom to 20 degrees.”','Set a schedule – the heating comes on at sunrise, and the gym air conditioning at 6am.','Use the thermostat in the room.','Use the remote – your air conditioning remote still works.']],
+   ['Blinds','Open, close, on schedule.',['Run a scene – “Good Morning” opens the blinds, turns on the kitchen lights and starts the coffee machine.','Set a schedule – at sunset each day, the blinds close.','Tap the blind in the Home app, from anywhere.','Ask Siri on any Apple device: “Siri, open the kitchen blind.”']],
+   ['Water','Smarter with every drop.',['Ask Siri on any Apple device: “Siri, turn on the back grass sprinkler.”','Turn on the sprinklers in the Home app or the irrigation app, from anywhere.','Get notified when a leak sensor finds water – and the water turns off automatically.','Turn off the water to the house in the Home app, from anywhere.','Set a schedule – watering follows the seasons and the weather, so you save water.']],
+   ['Appliances','Know before you walk in.',['See if the washing machine or dryer is still running in the Home app, from anywhere.','See if the dishwasher is still running in the Home app, from anywhere.','Run a scene – “Good Morning” starts the coffee machine, ready when you come down.','Ask Siri on any Apple device: “Siri, turn off the coffee machine.”','Turn appliances on or off in the Home app, from anywhere.']]
+  ];
+  var tiles=root.querySelector('#oc-tiles'), panel=root.querySelector('#oc-panel');
+  var cur=-1,lockUntil=0,tprev=root.querySelector('#oc-tprev'),tnext=root.querySelector('#oc-tnext');
+  function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;')}
+  function shotHTML(d){
+    var k=PH[d[0]],alt=esc(d[0]);
+    function imh(f,w,h,a){return im(f,w,h,a).replace('<img','<img class="hid"')}
+    function im(f,w,h,a){return '<img src="'+B+f+'?v=68" alt="'+a+'" width="'+w+'" height="'+h+'">'}
+    if(k==='gate')return '<div class="shot tab"><div class="duo sec gt5"><div class="s1">'+im(IM[k],1608,1156,'iPad: the Gate in the Home app')+'</div><div class="s5">'+im('gate-carplay.webp',1042,578,'CarPlay: open the gate')+'</div><div class="s2">'+im('security-phone.webp',640,1320,'iPhone widget: gate and door locks')+'</div><div class="s3">'+im('security-watch.webp',560,880,'Apple Watch: gate lock')+'</div><div class="s2 pr s4">'+im('gates-siri.webp',640,1320,'iPhone: Siri says the Gate is unlocked')+'</div></div></div>';
+    if(k==='bell')return '<div class="shot pair solo has-sx"><div class="duo ph trio">'+im('doorbell-watch-list.webp',560,880,'Apple Watch notification list').replace('<img','<img class="w"')+im(IM[k],560,880,'Apple Watch doorbell notification').replace('<img','<img class="w"')+imh('doorbell-phone.webp',640,1320,'iPhone lock screen: someone rang the doorbell')+'</div><div class="sx nb t3" style="--pt:56.3%;--ty:-62.9%">'+im('doorbell-phone.webp',640,1320,'iPhone lock screen: someone rang the doorbell')+'</div></div>';
+    if(k==='doors')return '<div class="shot pair solo has-sx"><div class="duo ph trio quad">'+imh('doors-phone2.webp',640,1320,'iPhone: hold near the lock')+im('doors-watch.webp',560,880,'Apple Watch: hold near the lock').replace('<img','<img class="w"')+im(IM[k],640,1320,'On Cue Home app: '+alt)+imh('doors-lock.webp',640,1320,'iPhone: Front Door was unlocked notification')+'</div><div class="sx nb q4" style="--pt:56.3%;--ty:-62.9%">'+im('doors-lock.webp',640,1320,'iPhone: Front Door was unlocked notification')+'</div><div class="sx wl q4a">'+im('doors-phone2.webp',640,1320,'iPhone: hold near the lock')+'</div></div>';
+    if(k==='security')return '<div class="shot tab"><div class="duo sec tri3"><div class="s1">'+im('security-ipad.webp',1608,1156,'iPad: cameras in the Home app')+'</div><div class="s2 pr cut2">'+im('security-cam-phone.webp',640,1320,'iPhone: cameras in the Home app')+'</div><div class="s3">'+im('security-cam-watch.webp',560,880,'Apple Watch: cameras')+'</div></div></div>';
+    if(k==='family')return '<div class="shot tab"><div class="duo sec q4"><div class="s1">'+im('family-ipad.webp',1608,1156,'iPad: Family Room in the Home app')+'</div><div class="s2 pr">'+im('music-remote-phone.webp',640,1320,'iPhone: Apple TV remote')+'</div><div class="s3">'+im('music-remote-watch.webp',560,880,'Apple Watch: Apple TV remote')+'</div><div class="s2 pr s4">'+im('music-siri.webp',640,1320,'iPhone: Siri turns the Family Room Apple TV off')+'</div></div></div>';
+    if(k==='guest')return '<div class="shot pair solo"><div class="duo ph trio quad">'+im('blinds-scene.webp',640,1320,'Home app: Good Morning scene')+im('blinds-room.webp',640,1320,'Home app: Guest room blind')+im('blinds-slider.webp',640,1320,'Home app: set the blind position')+im('blinds-watch.webp',560,880,'Apple Watch: blind opening').replace('<img','<img class="w"')+'</div></div>';
+    if(k==='garden')return '<div class="shot pair solo has-sx"><div class="duo ph trio quint">'+imh('water-siri.webp',640,1320,'iPhone: Siri turns on the Back Grass Sprinkler')+im('water-sprinklers.webp',640,1320,'Home app: turn on the sprinklers')+imh('water-leak.webp',640,1320,'iPhone: leak detected notification')+im('water-valves.webp',640,1320,'Home app: turn off the water to the house')+im('water-garden.webp',640,1320,'Home app: Garden scenes, lights and sprinklers')+'</div><div class="sx q5">'+im('water-siri.webp',640,1320,'iPhone: Siri turns on the Back Grass Sprinkler')+'</div><div class="sx q5c" style="--pt:62%;--ty:0">'+im('water-leak.webp',640,1320,'iPhone: leak detected notification')+'</div></div>';
+    if(k==='laundry')return '<div class="shot pair solo has-sx"><div class="duo ph trio sept">'+im(IM[k],640,1320,'Home app: Laundry')+im('appl-washer.webp',640,1320,'Home app: Washing Machine')+im('appl-kitchen.webp',640,1320,'Home app: Kitchen')+im('appl-dishwasher.webp',640,1320,'Home app: Main Dishwasher')+im('blinds-scene.webp',640,1320,'Home app: Good Morning scene')+im('appl-coffee.webp',640,1320,'Home app: Coffee Machine')+imh('appl-siri2.webp',640,1320,'iPhone: Siri turns off the Coffee Machine')+'</div><div class="sx s7">'+im('appl-siri2.webp',640,1320,'iPhone: Siri turns off the Coffee Machine')+'</div></div>';
+    if(k==='halls')return '<div class="shot pair solo"><div class="duo ph trio">'+im(IM[k],640,1320,'Home app: Hallways climate')+im('climate-thermostat.webp',640,1320,'Home app: set the temperature')+im('climate-towel.webp',640,1320,'Home app: towel rail schedule')+'</div></div>';
+    if(k==='lights')return '<div class="shot pair solo has-sx"><div class="duo ph trio quint">'+imh('lights-siri.webp',640,1320,'iPhone: Siri sets the Master Bedroom lights to 50%')+im('lights-slider.webp',640,1320,'Home app: dim a light')+im('lights-kitchen.webp',640,1320,'Home app: Kitchen lights')+im('lights-automation.webp',640,1320,'Home app: sunset automation for the outside lights')+im('lights-colours.webp',640,1320,'Home app: choose a colour')+'</div><div class="sx q5">'+im('lights-siri.webp',640,1320,'iPhone: Siri sets the Master Bedroom lights to 50%')+'</div></div>';
+    return '<div class="shot">'+im(IM[k],640,1320,'On Cue Home app: '+alt)+'</div>';
+  }
+  function show(i){
+    var d=D[i];cur=i;panel.classList.toggle('tabp',PH[d[0]]==='gate'||PH[d[0]]==='doors'||PH[d[0]]==='bell'||PH[d[0]]==='lights'||PH[d[0]]==='security'||PH[d[0]]==='family'||PH[d[0]]==='halls'||PH[d[0]]==='garden'||PH[d[0]]==='laundry'||PH[d[0]]==='guest');
+    [].forEach.call(tiles.children,function(t,k){t.setAttribute('aria-selected',k===i);t.tabIndex=k===i?0:-1});
+    tprev.disabled=i===0;tnext.disabled=i===D.length-1;
+    panel.innerHTML='<div><h3>'+esc(d[0])+'</h3><p class="tag">'+esc(d[1])+'</p></div><ul>'+
+      d[2].map(function(x,k){return '<li style="animation-delay:'+(k*60)+'ms">'+esc(x)+'</li>'}).join('')+'</ul>'+
+      shotHTML(d);
+  }
+  function center(i,smooth){
+    var t=tiles.children[i];lockUntil=performance.now()+800;
+    tiles.scrollTo({left:t.offsetLeft+t.offsetWidth/2-tiles.clientWidth/2,behavior:smooth?'smooth':'auto'});
+  }
+  function go(i){i=Math.max(0,Math.min(D.length-1,i));show(i);center(i,true)}
+  D.forEach(function(d,i){
+    var b=document.createElement('button'); b.className='tile'; b.setAttribute('role','tab');
+    b.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true">'+I[d[0]]+'</svg><b>'+esc(d[0])+'</b>';
+    b.onclick=function(){go(i)};
+    b.onkeydown=function(e){var n=e.key==='ArrowRight'?i+1:e.key==='ArrowLeft'?i-1:null;if(n!==null){e.preventDefault();go(n);tiles.children[Math.max(0,Math.min(D.length-1,n))].focus({preventScroll:true})}};
+    tiles.appendChild(b);
+  });
+  tprev.onclick=function(){go(cur-1)};tnext.onclick=function(){go(cur+1)};
+  // swipe the content card left / right to move to the next / previous tile (touch only)
+  (function(){
+    var sx=0,sy=0,st=0,on=false;
+    panel.addEventListener('touchstart',function(e){var t=e.touches[0];sx=t.clientX;sy=t.clientY;st=Date.now();on=e.touches.length===1},{passive:true});
+    panel.addEventListener('touchend',function(e){
+      if(!on)return;on=false;var t=e.changedTouches[0],dx=t.clientX-sx,dy=t.clientY-sy;
+      if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)*1.6&&Date.now()-st<700){go(cur+(dx<0?1:-1))}
+    },{passive:true});
+    panel.addEventListener('touchcancel',function(){on=false},{passive:true});
+  })();
+  var settle;
+  tiles.addEventListener('scroll',function(){
+    clearTimeout(settle);
+    settle=setTimeout(function(){
+      if(performance.now()<lockUntil)return;
+      var mid=tiles.scrollLeft+tiles.clientWidth/2,best=0,bd=1e9;
+      [].forEach.call(tiles.children,function(t,k){var dd=Math.abs(t.offsetLeft+t.offsetWidth/2-mid);if(dd<bd){bd=dd;best=k}});
+      if(best!==cur)show(best);
+    },120);
+  },{passive:true});
+  var fx=function(){
+    var mid=tiles.scrollLeft+tiles.clientWidth/2,unit=tiles.children[0].offsetWidth+12;
+    [].forEach.call(tiles.children,function(t){
+      var d=Math.abs(t.offsetLeft+t.offsetWidth/2-mid)/unit;
+      t.style.setProperty('--s',(1.04-Math.min(d,2.5)*0.055).toFixed(3));
+      t.style.setProperty('--o',(1-Math.min(d,3)*0.12).toFixed(3));
+    });
+  },fxTick=false;
+  tiles.addEventListener('scroll',function(){if(!fxTick){fxTick=true;requestAnimationFrame(function(){fxTick=false;fx()})}},{passive:true});
+  addEventListener('resize',fx);
+  // mouse drag to scroll (touch already scrolls natively)
+  var dragX=null,dragL=0,moved=false;
+  tiles.addEventListener('pointerdown',function(e){if(e.pointerType!=='mouse')return;dragX=e.clientX;dragL=tiles.scrollLeft;moved=false});
+  addEventListener('pointermove',function(e){if(dragX===null)return;var dx=e.clientX-dragX;if(Math.abs(dx)>4){moved=true;tiles.classList.add('drag')}if(moved)tiles.scrollLeft=dragL-dx});
+  addEventListener('pointerup',function(){
+    if(dragX===null)return;dragX=null;
+    if(moved){tiles.classList.remove('drag');
+      var mid=tiles.scrollLeft+tiles.clientWidth/2,best=0,bd=1e9;
+      [].forEach.call(tiles.children,function(t,k){var dd=Math.abs(t.offsetLeft+t.offsetWidth/2-mid);if(dd<bd){bd=dd;best=k}});
+      go(best);
+    }
+  });
+  tiles.addEventListener('click',function(e){if(moved){e.stopPropagation();e.preventDefault();moved=false}},true);
+  show(0);fx();
+  // one-time nudge so people see the row scrolls
+  if('IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion:reduce)').matches){
+    var nudged=false;
+    new IntersectionObserver(function(es,o){
+      if(es[0].isIntersecting&&!nudged){nudged=true;o.disconnect();
+        setTimeout(function(){if(cur!==0||tiles.scrollLeft>2)return;lockUntil=performance.now()+1500;tiles.scrollTo({left:70,behavior:'smooth'});
+          setTimeout(function(){if(tiles.scrollLeft<=80){lockUntil=performance.now()+900;tiles.scrollTo({left:0,behavior:'smooth'})}},650)},500)}
+    },{threshold:.6}).observe(tiles);
+  }
+
+  // scroll reveal
+  var els=root.querySelectorAll('[data-r]');
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.15,rootMargin:'0px 0px -6% 0px'});
+    els.forEach(function(e){io.observe(e)});
+  } else els.forEach(function(e){e.classList.add('in')});
+
+  // count-up
+  var c=root.querySelector('[data-count]');
+  if(c&&'IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion:reduce)').matches){
+    var t=+c.dataset.count; c.textContent='0';
+    new IntersectionObserver(function(es,o){if(es[0].isIntersecting){o.disconnect();var s=performance.now();(function f(n){var p=Math.min((n-s)/1400,1);c.textContent=Math.round(t*(1-Math.pow(1-p,4)));if(p<1)requestAnimationFrame(f)})(s)}},{threshold:.5}).observe(c);
+  }
+
+  // smooth anchors
+  root.querySelectorAll('a[href^="#"]').forEach(function(a){a.addEventListener('click',function(e){var t=document.querySelector(a.getAttribute('href'));if(t){e.preventDefault();t.scrollIntoView({behavior:'smooth'})}})});
+})();
+</script>
+<!-- ====================== END ON CUE BLOCK ====================== -->
+<!-- preview only: the live site footer comes from website/ footer injection -->
+<div class="oc"><footer class="foot">
+    © On Cue Home <a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="/cookies">Cookies</a>
+  </footer></div>
+</body>
+</html>
